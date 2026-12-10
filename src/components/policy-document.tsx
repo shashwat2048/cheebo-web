@@ -7,13 +7,26 @@ export function policyMetadata(slug: PolicySlug): Metadata {
   return { title, description: lede };
 }
 
+/** Policy text with any email address turned into a mailto link. */
+function Linked({ text }: { text: string }) {
+  return text.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/).map((part, index) =>
+    index % 2 ? (
+      <a key={index} href={`mailto:${part}`} className="font-semibold text-purple hover:text-purple-hover">
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 function Block({ block }: { block: PolicyBlock }) {
-  if (typeof block === "string") return <p>{block}</p>;
+  if (typeof block === "string") return <p><Linked text={block} /></p>;
   return (
     <div>
-      {block.intro && <p>{block.intro}</p>}
+      {block.intro && <p><Linked text={block.intro} /></p>}
       <ul className="mt-2 list-disc space-y-1.5 pl-5 marker:text-purple">
-        {block.items.map((item) => <li key={item}>{item}</li>)}
+        {block.items.map((item) => <li key={item}><Linked text={item} /></li>)}
       </ul>
     </div>
   );

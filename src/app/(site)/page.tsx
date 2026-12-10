@@ -21,11 +21,11 @@ export default function Home() {
     <main>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-12 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pt-6 lg:pb-16">
         <div>
-          <h1 className="text-5xl font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+          <h1 className="text-5xl leading-[1.02] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl sm:leading-[1.02] lg:text-[56px] lg:leading-[1.02] xl:text-[64px] xl:leading-[1.02]">
             Beyond the feed.
             <span className="block text-purple">Into the conversation.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
+          <p className="mt-6 max-w-xl text-lg leading-[1.5] text-muted lg:text-xl lg:leading-[1.5]">
             Chat, call or go live with creators you love. Real people, real
             conversations, privacy by design.
           </p>
@@ -59,7 +59,7 @@ export default function Home() {
           <ol className="grid gap-[22px] md:grid-cols-3 md:gap-4">
             {steps.map((step) => (
               <li key={step.index} className="flex flex-col gap-3.5 rounded-3xl bg-white p-6">
-                <Pill tone="white">{step.index}</Pill>
+                <Pill>{step.index}</Pill>
                 <h3 className="text-[25px] leading-[1.08] font-extrabold">{step.title}</h3>
                 <p className="text-base leading-[1.45] text-muted">{step.copy}</p>
               </li>

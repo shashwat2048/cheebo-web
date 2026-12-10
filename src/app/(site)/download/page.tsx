@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AppPreview, FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
-import { bifflePlayStore } from "@/components/google-play-link";
+import { bifflePlayStore, GooglePlayIcon } from "@/components/google-play-link";
 import { ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function DownloadPage() {
   // Until Cheebo has its own store listing, the button opens the Biffle listing and says so.
   const cheeboAppUrl = process.env.CHEEBO_APP_URL;
-  const cta = { href: cheeboAppUrl || bifflePlayStore, label: "Get it on Google Play" };
+  const cta = { href: cheeboAppUrl || bifflePlayStore, label: "Get it on Google Play", icon: <GooglePlayIcon /> };
 
   return (
     <main>
@@ -25,6 +25,7 @@ export default function DownloadPage() {
             <p className="text-[38px] leading-[1.1] font-extrabold tracking-[-0.03em] text-purple">Your next hello.</p>
             <p className="text-lg leading-[1.45] font-bold">Available on Android</p>
             <ButtonLink href={cta.href} size="lg" className="self-start">
+              {cta.icon}
               {cta.label}
             </ButtonLink>
             {!cheeboAppUrl && (

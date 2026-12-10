@@ -32,16 +32,20 @@ export async function PlatformStats({ variant = "home" }: { variant?: "home" | "
   return (
     <section aria-labelledby="platform-stats" className="mx-auto max-w-6xl px-5 py-12">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="platform-stats" className="text-2xl font-semibold tracking-tight">
+        <h2 id="platform-stats" className="text-[28px] leading-[1.1] font-extrabold tracking-[-0.03em] lg:text-[38px]">
           {variant === "home" ? "Cheebo so far" : "Creators on Cheebo"}
         </h2>
         <p className="text-sm text-muted">{formatAsOfCaption(stats.asOf)}</p>
       </div>
       <dl className={`mt-6 grid grid-cols-2 gap-4 ${tiles.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
-        {tiles.map((tile) => (
-          <div key={tile.label} className="rounded-[28px] bg-white p-6">
+        {tiles.map((tile, i) => (
+          <div
+            key={tile.label}
+            // An odd last tile spans the row on the two-column mobile grid.
+            className={`rounded-3xl bg-white p-6 ${tiles.length % 2 === 1 && i === tiles.length - 1 ? "col-span-2 md:col-span-1" : ""}`}
+          >
             <dt className="text-sm text-muted">{tile.label}</dt>
-            <dd className="mt-2 text-4xl font-semibold tracking-tight tabular-nums">{tile.value}</dd>
+            <dd className="mt-2 text-4xl leading-[1.1] font-extrabold tracking-[-0.03em] tabular-nums">{tile.value}</dd>
           </div>
         ))}
       </dl>

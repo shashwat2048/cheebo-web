@@ -17,3 +17,12 @@ export function GooglePlayLink({ href, appName = href ? "Cheebo" : "Biffle" }: {
     </a>
   );
 }
+
+/** Google Play logo in a white circle, sized to sit inside a pill button. */
+export function GooglePlayIcon() {
+  return (
+    <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white">
+      <Image src="/images/google-play.png" width={16} height={16} unoptimized alt="" />
+    </span>
+  );
+}

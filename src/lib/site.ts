@@ -1,9 +1,9 @@
 export const nav = [
   { href: "/explore", label: "Explore" },
   { href: "/products", label: "Features" },
-  { href: "/live", label: "Live" },
   { href: "/creators", label: "For creators" },
   { href: "/safety", label: "Safety" },
+  { href: "/support", label: "Support" },
   { href: "/pricing", label: "Pricing" },
 ] as const;
 
@@ -14,7 +14,6 @@ export const mobileNav = [
   { href: "/about", label: "About" },
   { href: "/download", label: "Download" },
   { href: "/help", label: "Help" },
-  { href: "/support", label: "Contact" },
   { href: "/legal/privacy", label: "Privacy" },
   { href: "/legal/terms", label: "Terms" },
   { href: "/legal/guidelines", label: "Guidelines" },
@@ -28,7 +27,10 @@ export const footer = [
   {
     title: "Quick links",
     links: [
-      ...nav.slice(0, 4),
+      { href: "/explore", label: "Explore" },
+      { href: "/products", label: "Features" },
+      { href: "/live", label: "Live" },
+      { href: "/creators", label: "For creators" },
       { href: "/pricing", label: "Pricing" },
       { href: "/about", label: "About us" },
     ],

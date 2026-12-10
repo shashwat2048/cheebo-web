@@ -36,48 +36,66 @@ const steps = [
 
 const action = "w-full rounded-2xl p-4 text-left text-[15px] leading-[1.45] font-bold transition";
 
-/** The three-screen product demo from the Figma "Product demo" frames. */
+/**
+ * The three-screen product demo from the Figma "Product demo" frames (390px).
+ * On desktop the same pieces sit in two columns: copy and actions left, photo right.
+ */
 export function DemoFlow() {
   const [index, setIndex] = useState(0);
   const step = steps[index];
   const last = index === steps.length - 1;
 
+  const photo = (
+    <div className="relative aspect-[342/365] overflow-hidden rounded-3xl lg:rounded-[30px]">
+      <Image
+        key={index}
+        src={step.photo}
+        alt={step.alt}
+        fill
+        sizes="(min-width: 64rem) 30rem, 342px"
+        className="object-cover object-[50%_20%]"
+      />
+    </div>
+  );
+
   return (
-    <main className="mx-auto flex w-full max-w-[390px] flex-1 flex-col gap-4 bg-cream px-6 pt-7 pb-6">
+    <main className="mx-auto flex w-full max-w-[390px] flex-1 flex-col bg-cream px-6 pt-7 pb-6 lg:max-w-6xl lg:px-5 lg:pt-6 lg:pb-16">
       <Link href="/" className="self-start">
         <CheeboLogo transparent />
       </Link>
-      <p className="text-xs leading-[1.45] font-bold text-purple uppercase">
-        Demo {String(index + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
-      </p>
-      <h1 aria-live="polite" className="text-[38px] leading-[1.08] font-extrabold tracking-[-0.03em]">
-        {step.title}
-      </h1>
-      <div className="relative aspect-[342/365] overflow-hidden rounded-3xl">
-        <Image
-          key={index}
-          src={step.photo}
-          alt={step.alt}
-          fill
-          sizes="342px"
-          preload={index === 0}
-          className="object-cover object-[50%_20%]"
-        />
+      <div className="mt-4 lg:my-auto lg:grid lg:grid-cols-[1fr_minmax(0,30rem)] lg:items-center lg:gap-16 lg:pt-10">
+        <div className="flex flex-col gap-4 lg:max-w-md lg:gap-5">
+          <div className="flex items-center gap-3">
+            <p className="text-xs leading-[1.45] font-bold text-purple uppercase">
+              Demo {String(index + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
+            </p>
+            <span className="flex gap-1.5" aria-hidden="true">
+              {steps.map((item, i) => (
+                <span key={item.title} className={`h-1.5 rounded-full transition-all ${i === index ? "w-6 bg-purple" : "w-1.5 bg-purple/25"}`} />
+              ))}
+            </span>
+          </div>
+          <h1 aria-live="polite" className="text-[38px] leading-[1.08] font-extrabold tracking-[-0.03em] lg:text-[62px]">
+            {step.title}
+          </h1>
+          <div className="lg:hidden">{photo}</div>
+          <div className={`rounded-3xl p-5 ${step.card}`}>
+            <p className="text-lg leading-[1.45] font-bold whitespace-pre-wrap">{step.heading}</p>
+            <p className="mt-2 text-[15px] leading-[1.45] text-muted">{step.copy}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIndex(last ? 0 : index + 1)}
+            className={`${action} bg-purple text-white hover:bg-purple-hover`}
+          >
+            {last ? "Replay demo" : "Next demo"}
+          </button>
+          <Link href="/" className={`${action} bg-lavender hover:bg-purple hover:text-white`}>
+            Back to Cheebo home
+          </Link>
+        </div>
+        <div className="hidden lg:block">{photo}</div>
       </div>
-      <div className={`rounded-3xl p-5 ${step.card}`}>
-        <p className="text-lg leading-[1.45] font-bold whitespace-pre-wrap">{step.heading}</p>
-        <p className="mt-2 text-[15px] leading-[1.45] text-muted">{step.copy}</p>
-      </div>
-      <button
-        type="button"
-        onClick={() => setIndex(last ? 0 : index + 1)}
-        className={`${action} bg-purple text-white hover:bg-purple-hover`}
-      >
-        {last ? "Replay demo" : "Next demo"}
-      </button>
-      <Link href="/" className={`${action} bg-lavender hover:bg-purple hover:text-white`}>
-        Back to Cheebo home
-      </Link>
     </main>
   );
 }

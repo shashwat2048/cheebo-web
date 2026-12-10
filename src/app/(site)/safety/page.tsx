@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AppPreview, AppPreviewCheck, FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
-import { PolicySections } from "@/components/policy-document";
+import { SafetyPolicy } from "@/components/safety-policy";
 import { policies } from "@/constants/policies";
 
 export const metadata: Metadata = {
@@ -53,7 +53,7 @@ export default function SafetyPage() {
       <GoodToKnow>Capture restrictions cannot prevent recording with an external device.</GoodToKnow>
 
       <section aria-labelledby="safety-policy" className="bg-white">
-        <div className="mx-auto max-w-6xl px-5 py-5 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 py-10 lg:py-20">
           <div className="max-w-[900px]">
             <h2
               id="safety-policy"
@@ -63,9 +63,9 @@ export default function SafetyPage() {
             </h2>
             <p className="mt-4 text-base leading-[1.45] text-muted lg:text-xl lg:leading-[1.45]">{policy.lede}</p>
             <p className="mt-2 text-sm text-muted lg:text-base">Last updated {policy.lastUpdated}</p>
-            <div className="mt-8">
-              <PolicySections policy={policy} headingLevel={3} divided />
-            </div>
+          </div>
+          <div className="mt-8 lg:mt-10">
+            <SafetyPolicy policy={policy} />
           </div>
         </div>
       </section>

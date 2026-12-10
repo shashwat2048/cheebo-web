@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { fieldClass, fieldLabelClass } from "@/components/ui";
+import { fieldClass, fieldLabelClass, selectClass } from "@/components/ui";
 
 const topics = ["A call", "A payment", "Safety", "Account deletion", "Something else"] as const;
 
@@ -42,7 +42,7 @@ export function SupportForm() {
       </div>
       <div className="flex w-full flex-col gap-2">
         <label className={fieldLabelClass} htmlFor="topic">Topic</label>
-        <select id="topic" name="topic" required defaultValue="" className={`${fieldClass} invalid:text-muted`}>
+        <select id="topic" name="topic" required defaultValue="" className={`${selectClass} invalid:text-muted`}>
           <option value="" disabled>Select a reason</option>
           {topics.map((topic) => (
             <option key={topic} className="text-ink">{topic}</option>

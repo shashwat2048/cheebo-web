@@ -83,8 +83,8 @@ export function LoginForm() {
       </button>
       <p className="text-sm leading-[1.45] text-muted">
         By continuing you agree to the{" "}
-        <Link href="/legal/terms" className="hover:text-ink">Terms of use</Link> and{" "}
-        <Link href="/legal/privacy" className="hover:text-ink">Privacy policy</Link>.
+        <Link href="/legal/terms" className="font-semibold text-ink underline underline-offset-2 hover:text-purple">Terms of service</Link> and{" "}
+        <Link href="/legal/privacy" className="font-semibold text-ink underline underline-offset-2 hover:text-purple">Privacy policy</Link>.
       </p>
     </form>
   );

@@ -10,7 +10,8 @@ import { ButtonLink, Pill } from "@/components/ui";
 
 const container = "mx-auto max-w-6xl px-5 py-5 lg:py-20";
 
-export type Cta = { href: string; label: string };
+/** icon renders before the label, e.g. a store logo. */
+export type Cta = { href: string; label: string; icon?: ReactNode };
 
 /** Cream hero with copy on the left and a product preview on the right. */
 export function SplitHero({
@@ -28,15 +29,17 @@ export function SplitHero({
 }) {
   return (
     <section className="bg-cream">
-      <div className={`${container} grid items-center gap-6 lg:grid-cols-2 lg:gap-10`}>
+      <div className={`${container} grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10`}>
         <div className="flex flex-col items-start gap-6 lg:gap-5">
           <Pill>{label}</Pill>
-          <h1 className="text-[40px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[48px] xl:text-[56px]">
+          <h1 className="text-[38px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[48px] xl:text-[56px]">
             {title}
           </h1>
           <p className="text-base leading-[1.45] text-muted lg:text-xl lg:leading-[1.45]">{copy}</p>
           <ButtonLink href={cta.href} size="lg">
-            {cta.label}
+            {cta.icon}
+            {cta.icon}
+          {cta.label}
           </ButtonLink>
         </div>
         {preview}
@@ -150,6 +153,7 @@ export function FinalCta({
           {title}
         </h2>
         <ButtonLink href={cta.href} size="lg" tone={purple ? "white" : "primary"}>
+          {cta.icon}
           {cta.label}
         </ButtonLink>
       </div>

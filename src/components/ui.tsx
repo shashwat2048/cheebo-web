@@ -52,6 +52,9 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 export const fieldClass =
   "h-14 w-full rounded-[14px] border border-[#e4dfd9] bg-cream px-4 text-[15px] leading-[1.45] placeholder:text-muted focus:border-purple focus:outline-none disabled:opacity-60";
 
+/** Select version of the field: native arrow replaced by a chevron that sits inside the padding. */
+export const selectClass = `${fieldClass} field-select`;
+
 export const fieldLabelClass = "text-[15px] leading-[1.45] font-bold";
 
 /** The Figma primary button (56px tall purple pill), for <button> and plain <a>. Links use ButtonLink size="lg". */
@@ -113,9 +116,12 @@ export function FaqList({
     <div className="flex flex-col gap-5">
       {items.map((item) => (
         <details key={item.q} className="group rounded-2xl bg-cream p-[18px]">
-          <summary className="flex cursor-pointer list-none items-baseline gap-2.5 text-left text-lg leading-[1.45] font-bold">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-lg leading-[1.45] font-bold">
             {item.q}
-            <span aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-45">
+            <span
+              aria-hidden="true"
+              className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-xl leading-none font-medium text-purple transition-transform group-open:rotate-45"
+            >
               +
             </span>
           </summary>

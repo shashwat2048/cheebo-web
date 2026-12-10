@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { API_PATHS } from "@/constants/api";
 import { BiffleApiError, biffleApi, type BiffleEnvelope } from "@/lib/biffle/client";
-import { fieldClass, fieldLabelClass, primaryButtonClass } from "@/components/ui";
+import { fieldClass, fieldLabelClass, primaryButtonClass, selectClass } from "@/components/ui";
 import { countryCodes } from "@/lib/biffle/country-codes";
 
 const field = "flex flex-col gap-2";
@@ -112,11 +112,11 @@ export function ApplyForm() {
         </div>
         <div className={`${field} sm:col-span-2`}>
           <label className={fieldLabelClass} htmlFor="phone">Mobile number</label>
-          <div className="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] sm:grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)] gap-2.5">
-            <select className={fieldClass} name="countryCode" aria-label="Country code" autoComplete="tel-country-code" defaultValue="+91" required>
+          <div className="grid grid-cols-[minmax(0,10.25rem)_minmax(0,1fr)] sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] gap-2.5">
+            <select className={selectClass} name="countryCode" aria-label="Country code" autoComplete="tel-country-code" defaultValue="+91" required>
               {countryCodes.map(({ code, label }) => <option key={label} value={code}>{label} ({code})</option>)}
             </select>
-            <input className={fieldClass} id="phone" name="phone" type="tel" autoComplete="tel-national" maxLength={20} required placeholder="Enter your mobile number" />
+            <input className={fieldClass} id="phone" name="phone" type="tel" autoComplete="tel-national" maxLength={20} required placeholder="00000 00000" />
           </div>
         </div>
         <div className={`${field} sm:col-span-2`}>
@@ -125,21 +125,21 @@ export function ApplyForm() {
         </div>
         <div className={field}>
           <label className={fieldLabelClass} htmlFor="gender">Gender</label>
-          <select className={`${fieldClass} invalid:text-muted`} id="gender" name="gender" defaultValue="" required>
+          <select className={`${selectClass} invalid:text-muted`} id="gender" name="gender" defaultValue="" required>
             <option value="" disabled>Select gender</option>
             {["Female", "Male", "Other"].map((gender) => <option key={gender} className="text-ink">{gender}</option>)}
           </select>
         </div>
         <div className={field}>
           <label className={fieldLabelClass} htmlFor="language">Preferred language</label>
-          <select className={`${fieldClass} invalid:text-muted`} id="language" name="language" defaultValue="" disabled={!choices} required>
+          <select className={`${selectClass} invalid:text-muted`} id="language" name="language" defaultValue="" disabled={!choices} required>
             <option value="" disabled>Select a language</option>
             {choices?.languages.map(({ code, name }) => <option key={code} value={code} className="text-ink">{name}</option>)}
           </select>
         </div>
         <div className={field}>
           <label className={fieldLabelClass} htmlFor="agency">Agency</label>
-          <select className={fieldClass} id="agency" name="agency" defaultValue="Others" disabled={!choices} required>
+          <select className={selectClass} id="agency" name="agency" defaultValue="Others" disabled={!choices} required>
             {(choices?.agencies ?? ["Others"]).map((agency) => <option key={agency}>{agency}</option>)}
           </select>
         </div>
