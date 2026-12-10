@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { HomeHero } from "@/components/home-hero";
-import { CreatorEarningsPreview, SafetyPreview } from "@/components/mockups";
+import { CreatorStudioVisual, PrivacyVisual } from "@/components/home-visuals";
+import { TickChips } from "@/components/page-sections";
 import { ButtonLink, FaqList, Pill, SectionHeading } from "@/components/ui";
 import { homeFaqs } from "@/lib/site";
 import { PlatformStats } from "@/components/platform-stats";
@@ -42,46 +44,59 @@ export default function Home() {
       </section>
 
       <section className="bg-purple text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-5 px-5 py-5 lg:grid-cols-[640fr_608fr] lg:gap-8 lg:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 lg:grid-cols-[640fr_608fr] lg:gap-12 lg:py-20">
           <div className="flex flex-col items-start gap-5">
             <Pill tone="lime">For creators</Pill>
             <h2 className="text-[40px] leading-[1.08] font-extrabold tracking-[-0.03em] lg:text-[44px] xl:text-[52px]">
               Good at connecting?
-              <span className="block">Make it count.</span>
+              <span className="block text-lime">Make it count.</span>
             </h2>
-            <p className="text-base leading-[1.45] lg:text-xl lg:leading-[1.45]">
+            <p className="text-base leading-[1.45] text-white/90 lg:text-xl lg:leading-[1.45]">
               Turn your conversations into earning opportunities. Connect with
               your audience through calls and live sessions, on your own terms.
             </p>
-            <ButtonLink href="/creators/apply" tone="lime" size="lgEven">
-              Become a creator
-            </ButtonLink>
-            <p className="text-xs leading-[1.45] font-medium">
+            <div className="text-ink">
+              <TickChips items={["Audio and video calls", "Live streams", "Your own community"]} />
+            </div>
+            <div className="flex w-full flex-col items-start gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-6">
+              <ButtonLink href="/creators/apply" tone="lime" size="lgEven" className="w-full sm:w-auto">
+                Become a creator
+              </ButtonLink>
+              <Link
+                href="/creators#how-it-works"
+                className="group inline-flex items-center gap-2 py-3 text-[15px] leading-[1.45] font-bold text-white hover:text-lime"
+              >
+                See how it works
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+            </div>
+            <p className="text-xs leading-[1.45] font-medium text-white/80">
               Earnings depend on activity and applicable creator terms.
             </p>
           </div>
-          <CreatorEarningsPreview />
+          <CreatorStudioVisual />
         </div>
       </section>
 
       <section className="bg-lime">
-        <div className="mx-auto grid max-w-6xl items-center gap-5 px-5 py-5 lg:grid-cols-[640fr_608fr] lg:gap-8 lg:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 lg:grid-cols-[640fr_608fr] lg:gap-12 lg:py-20">
           <div className="flex flex-col items-start gap-5">
             <Pill tone="plain">Privacy first</Pill>
-            <h2 className="text-[36px] leading-[1.08] font-extrabold tracking-[-0.03em] lg:text-[56px]">
+            <h2 className="text-[36px] leading-[1.08] font-extrabold tracking-[-0.03em] lg:text-[48px] xl:text-[56px]">
               Your moments.
-              <span className="block">Not someone else&apos;s screenshots.</span>
+              <span className="block text-purple">Not someone else&apos;s screenshots.</span>
             </h2>
             <p className="text-base leading-[1.45] lg:text-[19px]">
               In-call screenshots and screen recording are restricted on
               supported devices. Respectful conversations, clear
               boundaries and privacy-conscious design.
             </p>
-            <ButtonLink href="/safety" size="lg">
+            <TickChips items={["In-call screen capture restrictions", "Choose when to connect", "Report unwanted behaviour"]} />
+            <ButtonLink href="/safety" size="lg" className="w-full sm:w-auto">
               Explore our safety centre
             </ButtonLink>
           </div>
-          <SafetyPreview />
+          <PrivacyVisual />
         </div>
       </section>
 
