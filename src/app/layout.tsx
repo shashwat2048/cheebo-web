@@ -11,15 +11,34 @@ const geistSans = localFont({
 });
 
 const siteUrl = getSiteUrl();
+const appIcon = { url: "/images/cheebo-icon.png", type: "image/png" };
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  applicationName: "Cheebo",
   title: {
-    default: "Cheebo",
+    default: "Cheebo | Video Calls, Voice Chat & Live Streams",
     template: "%s | Cheebo",
   },
   description:
-    "Beyond the feed. Into the conversation. Video, voice, chat, and live with people you actually want to talk to.",
+    "Connect one-on-one with creators through private video calls, voice calls, and chats, or join live streams on Cheebo.",
+  alternates: siteUrl ? { canonical: "./" } : undefined,
+  icons: { apple: appIcon },
+  openGraph: {
+    type: "website",
+    siteName: "Cheebo",
+    ...(siteUrl && { url: "./" }),
+    images: [
+      {
+        url: "/images/cheebo-share.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Cheebo logo",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

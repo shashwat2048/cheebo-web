@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CheeboLogo } from "@/components/cheebo-logo";
 import { Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default function AboutPage() {
           </p>
         </article>
         <article className="rounded-[28px] bg-ink p-6 text-white">
-          <p className="text-sm text-white/60">cheebo.</p>
+          <CheeboLogo />
           <p className="mt-4 text-3xl font-semibold tracking-tight">
             Beyond the feed. Into the conversation.
           </p>

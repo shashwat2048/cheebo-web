@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CheeboLogo } from "@/components/cheebo-logo";
 import { footer } from "@/lib/site";
 
 function Column({
@@ -31,9 +32,7 @@ export function Footer() {
     <footer className="bg-ink text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="text-2xl font-semibold tracking-tight text-lavender">
-            cheebo.
-          </p>
+          <CheeboLogo />
           <p className="mt-3 max-w-xs text-sm leading-6 text-white/65">
             Beyond the feed. Into the conversation.
           </p>

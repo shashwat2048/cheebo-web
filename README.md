@@ -17,9 +17,9 @@ Open [http://localhost:3000](http://localhost:3000).
 - `npm start` — serve the production build
 - `npm run lint` — lint
 
-Set `SITE_URL` to the public Cheebo origin before a production build to include
-absolute public-page URLs in the sitemap. Account, checkout, and verification
-pages are excluded from indexing.
+Set `SITE_URL` to the public Cheebo origin before a production build so the
+sitemap, canonical URLs, and social previews use the deployed domain.
+Account, checkout, and verification pages are excluded from indexing.
 
 ## Site structure
 

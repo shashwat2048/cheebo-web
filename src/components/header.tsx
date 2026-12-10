@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
+import { CheeboLogo } from "@/components/cheebo-logo";
 import { nav } from "@/lib/site";
 
 export function Header() {
@@ -21,8 +22,8 @@ export function Header() {
       }}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Link href="/" className="text-xl font-semibold tracking-tight text-purple" onNavigate={closeMenu}>
-          cheebo.
+        <Link href="/" className="shrink-0" onNavigate={closeMenu}>
+          <CheeboLogo />
         </Link>
         <nav className="hidden items-center gap-7 text-sm text-ink/80 lg:flex">
           {nav.map((item) => {

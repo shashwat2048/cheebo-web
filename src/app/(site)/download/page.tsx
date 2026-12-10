@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { GooglePlayLink } from "@/components/google-play-link";
 import { ButtonLink, Eyebrow } from "@/components/ui";
 
@@ -26,6 +27,13 @@ export default function DownloadPage() {
         </div>
       </div>
       <div className="rounded-[32px] bg-ink p-8 text-white">
+        <Image
+          src="/images/cheebo-icon.png"
+          alt="Cheebo app icon"
+          width={80}
+          height={80}
+          className="mb-6 rounded-2xl"
+        />
         <ul className="space-y-4 text-lg">
           <li>Private video and voice calls</li>
           <li>One-to-one chat</li>

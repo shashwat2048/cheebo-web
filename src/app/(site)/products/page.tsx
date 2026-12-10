@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CheeboLogo } from "@/components/cheebo-logo";
 import { AudioCard, ChatCard, LiveCard } from "@/components/mockups";
 import { ButtonLink, Eyebrow } from "@/components/ui";
 
@@ -73,7 +74,7 @@ export default function ProductsPage() {
       <section className="px-5 pb-20">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 rounded-[32px] bg-ink px-8 py-12 text-white sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm text-white/60">cheebo.</p>
+            <CheeboLogo />
             <h2 className="mt-2 text-4xl font-semibold tracking-tight">
               Ready for your next hello?
             </h2>
