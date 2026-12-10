@@ -12,12 +12,13 @@ const steps = [
   { index: "03", title: "Start connecting", copy: "Call, chat or join a live stream." },
 ] as const;
 
-const highlights = ["Talk one-on-one", "Go live", "Earn as a creator", "Privacy first"] as const;
+/** The "Cheebo so far" stats block sits right under the hero. Off for now; set to true to bring it back. */
+const showStats = false;
 
 export default function Home() {
   return (
     <main>
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pt-10 lg:pb-20">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-12 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pt-6 lg:pb-16">
         <div>
           <h1 className="text-5xl font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
             Beyond the feed.
@@ -45,18 +46,7 @@ export default function Home() {
         />
       </section>
 
-      <section aria-label="What you can do on Cheebo" className="bg-ink text-white">
-        <ol className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-4 px-5 py-6 text-[13px] leading-[1.45] font-bold tracking-[0.04em] uppercase lg:grid-cols-4 lg:text-sm">
-          {highlights.map((item, i) => (
-            <li key={item} className="flex gap-2">
-              <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              {item}
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <PlatformStats />
+      {showStats && <PlatformStats />}
 
       <VibeSection />
 

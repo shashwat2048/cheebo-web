@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { EarningsAmount } from "@/components/earnings-amount";
 import creatorPhoto from "../../public/images/marketing/creator-photo.png";
 import creatorPortrait from "../../public/images/marketing/creator-portrait.png";
 import liveStream from "../../public/images/marketing/live-stream.png";
@@ -108,7 +109,7 @@ export function CreatorEarningsPreview() {
           Your earnings
         </p>
         <p className="text-[35px] leading-[1.08] font-extrabold tracking-[-0.03em] lg:text-[41px]">
-          ₹ —
+          <EarningsAmount />
         </p>
         <p className="mt-2 text-[11px] leading-[1.45] text-muted lg:mt-3 lg:text-[10px]">
           Illustrative preview
