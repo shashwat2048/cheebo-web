@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   applicationName: "Cheebo",
   title: {
-    default: "Cheebo | Video Calls, Voice Chat & Live Streams",
+    default: "Cheebo | Video Calls, Audio Calls, Chat & Live Streams",
     template: "%s | Cheebo",
   },
   description:
-    "Connect one-on-one with creators through private video calls, voice calls, and chats, or join live streams on Cheebo.",
+    "Connect one-on-one with creators through private video calls, audio calls, and chat, or join their live streams on Cheebo.",
   alternates: siteUrl ? { canonical: "./" } : undefined,
   icons: { apple: appIcon },
   openGraph: {

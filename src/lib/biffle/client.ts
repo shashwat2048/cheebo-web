@@ -19,7 +19,12 @@ export async function readBiffleResponse(response: Response) {
 
 export function biffleRequest(
   operation: string,
-  { body, token, signal }: { body?: object; token?: string; signal?: AbortSignal } = {},
+  { body, token, signal, keepalive }: {
+    body?: object;
+    token?: string;
+    signal?: AbortSignal;
+    keepalive?: boolean;
+  } = {},
 ) {
   const headers = new Headers();
   if (token) headers.set("Authorization", `Bearer ${token}`);
@@ -30,6 +35,7 @@ export function biffleRequest(
     body: body ? JSON.stringify(body) : undefined,
     cache: "no-store",
     signal,
+    keepalive,
   });
 }
 

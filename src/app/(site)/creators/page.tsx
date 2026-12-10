@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CreatorPortrait, EarningsCard } from "@/components/mockups";
+import { PlatformStats } from "@/components/platform-stats";
 import { ButtonLink, Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -55,6 +56,7 @@ export default function CreatorsPage() {
           </article>
         ))}
       </section>
+      <PlatformStats variant="creators" />
     </main>
   );
 }

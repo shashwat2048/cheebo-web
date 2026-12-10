@@ -83,12 +83,18 @@ function CameraAccessBlockedPanel({
   );
 }
 
+type CameraSource = "permissions_api" | "get_user_media_fallback" | "liveness_component";
+
 export type CreatorVerificationLivenessViewProps = {
   token?: string;
   sessionId: string;
   onAnalysisComplete: () => Promise<void>;
   onCancel: () => void;
   onError: (error: unknown) => void;
+  onEvent?: (
+    eventName: "camera_permission_granted" | "camera_permission_denied" | "selfie_clicked",
+    extraParams: Record<string, unknown>,
+  ) => void;
 };
 
 /**
@@ -101,8 +107,25 @@ export default function CreatorVerificationLivenessView({
   onAnalysisComplete,
   onCancel,
   onError,
+  onEvent,
 }: CreatorVerificationLivenessViewProps) {
   const livenessRootRef = useRef<HTMLDivElement>(null);
+  // Each outcome is reported once; a denial never follows a grant.
+  const reported = useRef({ granted: false, denied: false, selfie: false });
+  const onEventRef = useRef(onEvent);
+  useEffect(() => {
+    onEventRef.current = onEvent;
+  });
+
+  const reportCamera = useCallback((outcome: "granted" | "denied", source: CameraSource) => {
+    const sent = reported.current;
+    if (sent.granted || (outcome === "denied" && sent.denied)) return;
+    sent[outcome] = true;
+    onEventRef.current?.(
+      outcome === "granted" ? "camera_permission_granted" : "camera_permission_denied",
+      { source },
+    );
+  }, []);
 
   const [cameraGate, setCameraGate] = useState<CameraGateState>("probing");
   const [permissionProbeNonce, setPermissionProbeNonce] = useState(0);
@@ -168,8 +191,10 @@ export default function CreatorVerificationLivenessView({
           const outcome = await tryGetUserMediaPermissionOutcome();
           if (cancelled) return;
           if (outcome === "granted") {
+            reportCamera("granted", "get_user_media_fallback");
             setCameraGate("ready");
           } else if (outcome === "denied") {
+            reportCamera("denied", "get_user_media_fallback");
             setCameraGate("blocked");
           } else {
             setCameraGate("ready");
@@ -181,10 +206,12 @@ export default function CreatorVerificationLivenessView({
         });
         if (cancelled) return;
         if (permissionStatus.state === "granted") {
+          reportCamera("granted", "permissions_api");
           setCameraGate("ready");
           return;
         }
         if (permissionStatus.state === "denied") {
+          reportCamera("denied", "permissions_api");
           setCameraGate("blocked");
           return;
         }
@@ -193,9 +220,11 @@ export default function CreatorVerificationLivenessView({
           if (!permissionStatus || cancelled) return;
           if (permissionStatus.state === "granted") {
             removePermissionListener();
+            reportCamera("granted", "permissions_api");
             setCameraGate("ready");
           } else if (permissionStatus.state === "denied") {
             removePermissionListener();
+            reportCamera("denied", "permissions_api");
             setCameraGate("blocked");
           }
         };
@@ -205,8 +234,10 @@ export default function CreatorVerificationLivenessView({
         const outcome = await tryGetUserMediaPermissionOutcome();
         if (cancelled) return;
         if (outcome === "granted") {
+          reportCamera("granted", "get_user_media_fallback");
           setCameraGate("ready");
         } else if (outcome === "denied") {
+          reportCamera("denied", "get_user_media_fallback");
           setCameraGate("blocked");
         } else {
           setCameraGate("ready");
@@ -220,7 +251,7 @@ export default function CreatorVerificationLivenessView({
       cancelled = true;
       removePermissionListener();
     };
-  }, [permissionProbeNonce]);
+  }, [permissionProbeNonce, reportCamera]);
 
   const isCameraAccessLivenessError = (livenessError: unknown): boolean =>
     typeof livenessError === "object" &&
@@ -257,12 +288,19 @@ export default function CreatorVerificationLivenessView({
               sessionId={sessionId}
               region={awsRegion}
               config={{ credentialProvider }}
-              onAnalysisComplete={onAnalysisComplete}
+              onAnalysisComplete={async () => {
+                if (!reported.current.selfie) {
+                  reported.current.selfie = true;
+                  onEventRef.current?.("selfie_clicked", { liveness_complete: true });
+                }
+                await onAnalysisComplete();
+              }}
               onUserCancel={onCancel}
               onError={(
                 livenessError: { state?: string; error?: { message?: string } }
               ) => {
                 if (isCameraAccessLivenessError(livenessError)) {
+                  reportCamera("denied", "liveness_component");
                   setCameraGate("blocked");
                   return;
                 }

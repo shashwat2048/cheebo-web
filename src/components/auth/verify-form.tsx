@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { biffleApi } from "@/lib/biffle/client";
 import { loginDestination, pendingLoginKey } from "@/lib/biffle/login";
+import { queueLinkrunnerLogin } from "@/lib/linkrunner";
 
 function pendingPhone() {
   const saved = sessionStorage.getItem(pendingLoginKey);
@@ -31,6 +32,8 @@ export function VerifyForm() {
       if (otp) {
         await biffleApi("login", { body: { ...phone, provider: "phone", otp } });
         sessionStorage.removeItem(pendingLoginKey);
+        // The session works without the profile; it is only read for attribution.
+        await biffleApi("user-details").then(queueLinkrunnerLogin, () => {});
         // Request the destination with the new session cookie after sign-in.
         window.location.replace(destination);
       } else {

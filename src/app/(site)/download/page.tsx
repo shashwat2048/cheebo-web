@@ -5,7 +5,7 @@ import { ButtonLink, Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Download",
-  description: "Get the app for video calls, voice calls, chat, and live rooms.",
+  description: "Get the app for video calls, audio calls, chat, and live streams.",
 };
 
 export default function DownloadPage() {

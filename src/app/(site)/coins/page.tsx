@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getBiffleToken } from "@/lib/biffle";
-import { signOut } from "@/lib/session-actions";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import { CoinCatalog } from "@/components/coins/coin-catalog";
 import { Eyebrow } from "@/components/ui";
 
@@ -13,11 +13,7 @@ export const metadata: Metadata = {
 
 async function SignOut() {
   if (!await getBiffleToken()) return null;
-  return (
-    <form action={signOut} className="mt-6">
-      <button type="submit" className="text-sm font-semibold text-purple">Log out</button>
-    </form>
-  );
+  return <SignOutButton />;
 }
 
 export default function CoinsPage() {

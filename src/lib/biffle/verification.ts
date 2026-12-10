@@ -1,5 +1,10 @@
 import { BiffleApiError, biffleRequest, readBiffleResponse } from "./client";
 import { parseVerifyResponse } from "./verification-errors";
+import {
+  buildVerificationEventBody,
+  type VerificationAnalyticsContext,
+  type VerificationEventName,
+} from "./verification-analytics";
 
 export type VerifyResult = {
   passed: boolean;
@@ -51,7 +56,30 @@ export async function fetchRekognitionStreamCredentials(token: string | undefine
   };
 }
 
-export async function verifyLiveness(sessionId: string, token?: string) {
-  const response = await biffleRequest("verification-result", { body: { sessionId }, token });
+export async function verifyLiveness(
+  sessionId: string,
+  token?: string,
+  context?: VerificationAnalyticsContext,
+) {
+  const deviceId = context?.deviceInfo.device_id;
+  const analytics = context && { userId: context.userId, deviceId: deviceId == null ? null : String(deviceId) };
+  const response = await biffleRequest("verification-result", { body: { sessionId, analytics }, token });
   return parseVerifyResponse(response.status, await readBiffleResponse(response));
+}
+
+/** Fire and forget: analytics never interrupts verification. */
+export function sendVerificationEvent(
+  token: string | undefined,
+  context: VerificationAnalyticsContext,
+  event: { eventName: VerificationEventName; sessionId: string; extraParams?: Record<string, unknown> },
+) {
+  try {
+    void biffleRequest("verification-event", {
+      body: buildVerificationEventBody(context, event),
+      token,
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // Analytics is best effort.
+  }
 }

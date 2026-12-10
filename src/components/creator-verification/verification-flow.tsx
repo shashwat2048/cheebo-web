@@ -3,11 +3,18 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BiffleApiError } from "@/lib/biffle/client";
-import { createVerificationSession, verifyLiveness } from "@/lib/biffle/verification";
+import { createVerificationSession, sendVerificationEvent, verifyLiveness } from "@/lib/biffle/verification";
 import type { VerifyResult } from "@/lib/biffle/verification";
+import {
+  postVerifyEvent,
+  readVerificationAnalyticsContext,
+  type VerificationAnalyticsContext,
+  type VerificationEventName,
+} from "@/lib/biffle/verification-analytics";
 import { getVerifyFailureUi, type VerifyFailureUi } from "@/lib/biffle/verification-errors";
+import { logFemaleVerification } from "@/lib/firebase-analytics";
 import ScreenLayout from "./screen-layout";
 
 const LivenessCamera = dynamic(() => import("./liveness-camera"), {
@@ -41,11 +48,24 @@ export function VerificationMessage({ title, children }: { title: string; childr
 
 const actionClass = "inline-flex rounded-full bg-purple px-5 py-3 text-sm font-semibold text-white";
 
-function VerificationSession({ token }: { token?: string }) {
+function VerificationSession({ token, analytics }: { token?: string; analytics: VerificationAnalyticsContext }) {
   const router = useRouter();
   const [state, setState] = useState<State>({ stage: "loading" });
   const [attempt, setAttempt] = useState(0);
   const verifying = useRef(false);
+  // One post-verify outcome is reported per liveness session.
+  const reportedSession = useRef<string | null>(null);
+
+  function track(eventName: VerificationEventName, sessionId: string, extraParams?: Record<string, unknown>) {
+    sendVerificationEvent(token, analytics, { eventName, sessionId, extraParams });
+  }
+
+  function reportOnce(eventName: VerificationEventName, sessionId: string, extraParams: Record<string, unknown>) {
+    if (reportedSession.current === sessionId) return false;
+    reportedSession.current = sessionId;
+    track(eventName, sessionId, extraParams);
+    return true;
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -84,11 +104,22 @@ function VerificationSession({ token }: { token?: string }) {
     verifying.current = true;
     setState({ stage: "verifying" });
     try {
-      const result = await verifyLiveness(sessionId, token);
+      const result = await verifyLiveness(sessionId, token, analytics);
+      const { eventName, extraParams } = postVerifyEvent(result);
+      if (reportOnce(eventName, sessionId, extraParams) && eventName === "female_verification_complete") {
+        logFemaleVerification(result, sessionId, analytics.userId);
+      }
       setState({ stage: "complete", result });
       notifyApp("VERIFICATION_COMPLETE", result);
     } catch (error) {
       const failure = getVerifyFailureUi(error);
+      const extraParams = {
+        failure_reason: failure.errorCode ?? "verify_api_error",
+        error_code: failure.errorCode,
+      };
+      // A retryable verify can fail more than once for the same session.
+      if (failure.retry === "retry_verify") track("verification_failed", sessionId, extraParams);
+      else reportOnce("verification_failed", sessionId, extraParams);
       setState({ stage: "error", failure, sessionId });
       notifyApp("VERIFICATION_FAILED", { error: { message: failure.message, error_code: failure.errorCode } });
     } finally {
@@ -132,6 +163,7 @@ function VerificationSession({ token }: { token?: string }) {
         token={token}
         sessionId={sessionId}
         onAnalysisComplete={() => verify(sessionId)}
+        onEvent={(eventName, extraParams) => track(eventName, sessionId, extraParams)}
         onCancel={() => {
           if (!notifyApp("CLOSE")) router.replace("/creators");
         }}
@@ -181,6 +213,9 @@ export function VerificationFlow() {
     return () => document.documentElement.classList.remove("creator-verification-flow");
   }, []);
 
-  const token = useSearchParams().get("token")?.trim() || undefined;
-  return <VerificationSession key={token ?? ""} token={token} />;
+  const search = useSearchParams();
+  const token = search.get("token")?.trim() || undefined;
+  const query = search.toString();
+  const analytics = useMemo(() => readVerificationAnalyticsContext(new URLSearchParams(query)), [query]);
+  return <VerificationSession key={token ?? ""} token={token} analytics={analytics} />;
 }

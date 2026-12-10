@@ -2,6 +2,7 @@ import Image from "next/image";
 import homeHero from "../../../public/images/marketing/home-hero.png";
 import { CreatorPortrait, EarningsCard } from "@/components/mockups";
 import { ButtonLink, Eyebrow, FaqList } from "@/components/ui";
+import { PlatformStats } from "@/components/platform-stats";
 import { VibeSection } from "@/components/vibe-section";
 
 export default function Home() {
@@ -34,6 +35,8 @@ export default function Home() {
           className="h-auto w-full"
         />
       </section>
+
+      <PlatformStats />
 
       <VibeSection />
 

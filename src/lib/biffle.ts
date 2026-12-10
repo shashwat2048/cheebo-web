@@ -18,18 +18,24 @@ export class BiffleError extends Error {
   }
 }
 
+export type BiffleService = "api" | "verification" | "events";
+
+function serviceOrigin(service: BiffleService) {
+  const api = process.env.BIFFLE_API_URL || "https://prod.biffle.ai";
+  if (service === "verification") return process.env.BIFFLE_VERIFICATION_API_URL || api;
+  if (service === "events") return process.env.BIFFLE_EVENTS_API_URL || "https://events.biffle.ai";
+  return api;
+}
+
 export function requestBiffleResponse(
   path: string,
-  { authorization, body, verification }: {
+  { authorization, body, service = "api" }: {
     authorization?: string | null;
     body?: string;
-    verification?: boolean;
+    service?: BiffleService;
   } = {},
 ) {
-  const defaultOrigin = process.env.BIFFLE_API_URL || "https://prod.biffle.ai";
-  const origin = verification
-    ? process.env.BIFFLE_VERIFICATION_API_URL || defaultOrigin
-    : defaultOrigin;
+  const origin = serviceOrigin(service);
   return fetch(new URL(`/api/v1/${path}`, origin), {
     method: body ? "POST" : "GET",
     headers: {

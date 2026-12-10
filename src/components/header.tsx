@@ -23,7 +23,7 @@ export function Header() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <Link href="/" className="shrink-0" onNavigate={closeMenu}>
-          <CheeboLogo />
+          <CheeboLogo transparent />
         </Link>
         <nav className="hidden items-center gap-7 text-sm text-ink/80 lg:flex">
           {nav.map((item) => {
