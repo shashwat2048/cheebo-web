@@ -117,7 +117,28 @@ html.creator-verification-flow body::-webkit-scrollbar-thumb:hover {
   padding-bottom: 0.25rem;
 }
 
+/* Result icon entrance on the status screens. */
+@keyframes verification-pop {
+  from {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.verification-pop {
+  animation: verification-pop 0.4s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .verification-pop {
+    animation: none;
+  }
+
   [data-amplify-theme="cheebo-liveness"] .amplify-liveness-fade-out {
     animation: none;
     opacity: 1;

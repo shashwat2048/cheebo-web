@@ -5,6 +5,9 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BiffleApiError, biffleApi, type BiffleEnvelope } from "@/lib/biffle/client";
 import { type CoinPack, formatPackPrice, getCoinPacks } from "@/lib/biffle/coins";
+import { getAuthToken } from "@/lib/biffle/session";
+import { primaryButtonClass } from "@/components/ui";
+import { API_PATHS } from "@/constants/api";
 
 type PayUOrder = {
   actionURL: string;
@@ -65,7 +68,10 @@ export function Checkout({ stage }: { stage: "summary" | "payment" }) {
     setProcessing(true);
     setPaymentError("");
     try {
-      const { data } = await biffleApi<BiffleEnvelope<PayUOrder>>("purchase-coins", { body: { coin_pack_id: Number(pack.id) } });
+      const { data } = await biffleApi<BiffleEnvelope<PayUOrder>>(API_PATHS.purchaseCoins, {
+        body: { coin_pack_id: Number(pack.id) },
+        token: getAuthToken(),
+      });
       submitPayUOrder(data);
     } catch (error) {
       setPaymentError(error instanceof Error ? error.message : "Could not start payment.");
@@ -90,16 +96,16 @@ export function Checkout({ stage }: { stage: "summary" | "payment" }) {
   }
   if (!pack || String(pack.id) !== id) return <p role="status" className="mt-6">Loading your pack…</p>;
 
-  const action = "mt-6 inline-flex w-full justify-center rounded-full bg-purple px-5 py-3 text-sm font-semibold text-white disabled:opacity-50";
+  const action = `${primaryButtonClass} mt-6 w-full`;
 
   return (
-    <div className="mt-8 rounded-[28px] bg-white p-6">
+    <div className="mt-6 rounded-[30px] bg-white p-6">
       <div className="flex items-center justify-between">
-        <p className="font-semibold">{pack.coin_value} coins</p>
-        <p className="text-2xl font-semibold">{formatPackPrice(pack)}</p>
+        <p className="text-lg leading-[1.45] font-bold">{pack.coin_value} coins</p>
+        <p className="text-[28px] leading-[1.1] font-extrabold tracking-[-0.03em]">{formatPackPrice(pack)}</p>
       </div>
       {stage === "summary" ? (
-        <Link href={`/pay/checkout?pack=${pack.id}`} className={action}>Continue to checkout</Link>
+        <Link href={`/pay/checkout?pack=${pack.id}`} className={action}>Continue to checkout <span aria-hidden="true">↗</span></Link>
       ) : (
         <>
           <p className="mt-3 text-sm text-muted">Choose how to pay on PayU.</p>
@@ -109,7 +115,7 @@ export function Checkout({ stage }: { stage: "summary" | "payment" }) {
             </p>
           )}
           <button type="button" className={action} disabled={processing} onClick={() => void pay()}>
-            {processing ? "Opening PayU…" : "Continue to PayU"}
+            {processing ? "Opening PayU…" : <>Continue to PayU <span aria-hidden="true">↗</span></>}
           </button>
         </>
       )}

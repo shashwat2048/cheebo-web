@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { biffleApi } from "@/lib/biffle/client";
+import { getAuthToken } from "@/lib/biffle/session";
+import { Pill, primaryButtonClass } from "@/components/ui";
+import { API_PATHS } from "@/constants/api";
 import { pendingTransactionKey } from "./checkout";
 
 type Result = { status?: string; payment_status?: string };
@@ -23,7 +26,11 @@ export function PaymentResult() {
         return;
       }
       try {
-        const result = await biffleApi<PaymentReply>("payment-result", { body: fields, signal: controller.signal });
+        const result = await biffleApi<PaymentReply>(API_PATHS.payuVerify, {
+          body: fields,
+          token: getAuthToken(),
+          signal: controller.signal,
+        });
         if (controller.signal.aborted) return;
         const transaction = result.data?.transaction_details?.[id] ?? result.transaction_details?.[id] ?? result.data ?? result;
         const status = (transaction.payment_status ?? transaction.status)?.toString().toLowerCase();
@@ -52,15 +59,16 @@ export function PaymentResult() {
   };
 
   return (
-    <div className="rounded-[28px] bg-white p-8">
-      <h1 aria-live="polite" className="text-4xl font-semibold tracking-tight">{titles[state]}</h1>
+    <div className="flex flex-col items-start gap-5 rounded-[30px] bg-white p-6">
+      <Pill>Payment status</Pill>
+      <h1 aria-live="polite" className="text-[36px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[44px]">{titles[state]}</h1>
       {state === "unconfirmed" && (
-        <p className="mt-3 text-muted">Check your coin balance before trying again. If you were charged, contact support with your payment reference.</p>
+        <p className="text-base leading-[1.45] text-muted">Check your coin balance before trying again. If you were charged, contact support with your payment reference.</p>
       )}
       {state !== "checking" && (
-        <div className="mt-6 flex gap-5 text-sm font-semibold text-purple">
-          <Link href="/coins">Back to coins</Link>
-          <Link href="/support">Contact support</Link>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link href="/coins" className={primaryButtonClass}>Back to coins <span aria-hidden="true">↗</span></Link>
+          <Link href="/support" className="text-[15px] leading-[1.45] font-bold text-purple hover:text-purple-hover">Contact support</Link>
         </div>
       )}
     </div>

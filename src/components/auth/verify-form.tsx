@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { biffleApi } from "@/lib/biffle/client";
+import { fieldClass, fieldLabelClass } from "@/components/ui";
+import { API_PATHS } from "@/constants/api";
+import { biffleApi, BiffleApiError } from "@/lib/biffle/client";
 import { loginDestination, pendingLoginKey } from "@/lib/biffle/login";
+import { saveAuthToken } from "@/lib/biffle/session";
 import { queueLinkrunnerLogin } from "@/lib/linkrunner";
 
 function pendingPhone() {
@@ -30,14 +33,19 @@ export function VerifyForm() {
     try {
       const phone = pendingPhone();
       if (otp) {
-        await biffleApi("login", { body: { ...phone, provider: "phone", otp } });
+        const login = await biffleApi<{ token?: string; data?: { token?: string } }>(API_PATHS.login, {
+          body: { provider: "phone", ...phone, otp },
+        });
+        const token = login.token ?? login.data?.token;
+        if (!token) throw new BiffleApiError("Login did not return a session. Please try again.", 502);
+        saveAuthToken(token);
         sessionStorage.removeItem(pendingLoginKey);
         // The session works without the profile; it is only read for attribution.
-        await biffleApi("user-details").then(queueLinkrunnerLogin, () => {});
-        // Request the destination with the new session cookie after sign-in.
+        await biffleApi(API_PATHS.userDetails, { token }).then(queueLinkrunnerLogin, () => {});
+        // A full load so server-rendered pages see the new session.
         window.location.replace(destination);
       } else {
-        await biffleApi("request-code", { body: phone });
+        await biffleApi(API_PATHS.requestOtp, { body: phone });
         setNotice("We sent you a new code.");
       }
     } catch (failure) {
@@ -48,28 +56,44 @@ export function VerifyForm() {
   }
 
   return (
-    <form method="post" className="mt-8 rounded-[28px] bg-white p-6" onSubmit={(event) => {
-      event.preventDefault();
-      void submit(String(new FormData(event.currentTarget).get("code")));
-    }}>
-      <label className="text-sm font-semibold" htmlFor="code">One-time code</label>
-      <input
-        id="code"
-        name="code"
-        inputMode="numeric"
-        autoComplete="one-time-code"
-        pattern="[0-9]{6}"
-        maxLength={6}
-        required
+    <form
+      method="post"
+      className="flex w-full flex-col items-start gap-5"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void submit(String(new FormData(event.currentTarget).get("code")));
+      }}
+    >
+      <div className="flex w-full flex-col gap-2">
+        <label className={fieldLabelClass} htmlFor="code">Verification code</label>
+        <input
+          id="code"
+          name="code"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          pattern="[0-9]{6}"
+          maxLength={6}
+          required
+          disabled={busy}
+          placeholder="— — — — — —"
+          className={`${fieldClass} bg-white tracking-[0.4em]`}
+        />
+        {error && <p role="alert" className="rounded-xl bg-pink px-3 py-2 text-sm text-ink">{error}</p>}
+        {notice && <p role="status" className="text-sm text-muted">{notice}</p>}
+      </div>
+      <button
+        type="submit"
         disabled={busy}
-        className="mt-2 w-full rounded-2xl border border-muted bg-cream px-4 py-3 tracking-[0.4em]"
-      />
-      {error && <p role="alert" className="mt-2 rounded-lg bg-pink px-3 py-2 text-sm text-ink">{error}</p>}
-      {notice && <p role="status" className="mt-2 text-sm text-muted">{notice}</p>}
-      <button type="submit" disabled={busy} className="mt-5 w-full rounded-full bg-ink py-3 text-sm font-semibold text-white disabled:opacity-50">Verify</button>
-      <div className="mt-4 flex justify-between gap-3 text-sm font-semibold text-purple">
-        <button type="button" disabled={busy} onClick={() => void submit()}>Resend code</button>
-        <Link href={`/login?next=${encodeURIComponent(destination)}`}>Change phone number</Link>
+        className="inline-flex items-center gap-2 rounded-full bg-purple px-6 py-[17px] text-[15px] leading-[1.45] font-bold text-white transition hover:bg-purple-hover disabled:opacity-50"
+      >
+        Verify &amp; continue <span aria-hidden="true">↗</span>
+      </button>
+      <div className="flex items-center gap-3 text-[15px] leading-[1.45] text-purple">
+        <button type="button" disabled={busy} className="hover:underline disabled:opacity-50" onClick={() => void submit()}>
+          Resend code
+        </button>
+        <span aria-hidden="true">·</span>
+        <Link href={`/login?next=${encodeURIComponent(destination)}`} className="hover:underline">Change number</Link>
       </div>
     </form>
   );

@@ -2,26 +2,41 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { CheeboLogo } from "@/components/cheebo-logo";
+import { getAuthToken } from "@/lib/biffle/session";
+import { clearLinkrunnerUser } from "@/lib/linkrunner";
+import { signOut } from "@/lib/session-actions";
 import { mobileNav, nav } from "@/lib/site";
+
+const subscribeToNothing = () => () => {};
+
+/**
+ * Whether a login token is stored. The header is prerendered signed-out, so the
+ * cookie is only read in the browser; it is re-read on every navigation.
+ */
+function useSignedIn() {
+  return useSyncExternalStore(subscribeToNothing, () => Boolean(getAuthToken()), () => false);
+}
 
 export function Header() {
   const pathname = usePathname();
+  const signedIn = useSignedIn();
+  const account = signedIn ? { href: "/coins", label: "Buy coins" } : { href: "/login", label: "Log in" };
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setOpen(false);
 
   return (
     <header
-      className="sticky top-0 z-40 border-b border-ink/5 bg-cream/90 backdrop-blur-md"
+      className="sticky top-0 z-40 border-b border-ink/5 bg-cream/90 backdrop-blur-md lg:static lg:border-b-0 lg:bg-cream lg:backdrop-blur-none"
       onKeyDown={(event) => {
         if (!open || event.key !== "Escape") return;
         closeMenu();
         menuButton.current?.focus();
       }}
     >
-      <div className="mx-auto flex h-[77px] max-w-6xl items-center justify-between gap-6 px-5 lg:h-20">
+      <div className="mx-auto flex h-[77px] max-w-6xl items-center justify-between gap-6 px-5 lg:h-[184px]">
         <Link href="/" className="shrink-0" onNavigate={closeMenu}>
           <CheeboLogo transparent />
         </Link>
@@ -40,18 +55,23 @@ export function Header() {
             );
           })}
           <Link
-            href="/login"
-            aria-current={pathname === "/login" ? "page" : undefined}
-            className={pathname === "/login" ? "text-purple" : "hover:text-purple"}
+            href={account.href}
+            aria-current={pathname === account.href ? "page" : undefined}
+            className={pathname === account.href ? "text-purple" : "hover:text-purple"}
           >
-            Log in
+            {account.label}
           </Link>
+          {signedIn ? (
+            <form action={signOut} onSubmit={clearLinkrunnerUser}>
+              <button type="submit" className="font-bold hover:text-purple">Log out</button>
+            </form>
+          ) : null}
         </nav>
         <div className="flex items-center gap-2">
           <Link
             href="/download"
             onNavigate={closeMenu}
-            className="hidden rounded-full bg-purple px-5 py-3 text-[15px] leading-[1.45] font-bold text-white transition hover:bg-purple-hover sm:inline-flex lg:px-6"
+            className="hidden rounded-full bg-purple px-5 py-3 text-[15px] leading-[1.45] font-bold text-white transition hover:bg-purple-hover sm:inline-flex lg:px-6 lg:py-[17px]"
           >
             Get the app <span aria-hidden="true">&nbsp;↗</span>
           </Link>
@@ -88,14 +108,26 @@ export function Header() {
             ))}
             <li>
               <Link
-                href="/login"
-                aria-current={pathname === "/login" ? "page" : undefined}
+                href={account.href}
+                aria-current={pathname === account.href ? "page" : undefined}
                 className="block rounded-2xl bg-lavender p-4 text-[15px] leading-[1.45] font-bold hover:bg-purple hover:text-white"
                 onNavigate={closeMenu}
               >
-                Log in
+                {account.label}
               </Link>
             </li>
+            {signedIn ? (
+              <li>
+                <form action={signOut} onSubmit={clearLinkrunnerUser}>
+                  <button
+                    type="submit"
+                    className="block w-full rounded-2xl bg-lavender p-4 text-left text-[15px] leading-[1.45] font-bold hover:bg-purple hover:text-white"
+                  >
+                    Log out
+                  </button>
+                </form>
+              </li>
+            ) : null}
           </ul>
         </nav>
       ) : null}

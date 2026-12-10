@@ -1,69 +1,76 @@
 import type { Metadata } from "next";
+import { AppPreview, AppPreviewCheck, FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
 import { PolicySections } from "@/components/policy-document";
-import { ButtonLink, Eyebrow } from "@/components/ui";
 import { policies } from "@/constants/policies";
 
 export const metadata: Metadata = {
   title: "Safety",
-  description: "Private by design. Your moments, your boundaries.",
+  description: "Cheebo is designed with privacy in mind. In-call screenshots and screen recording are restricted on supported Android devices.",
 };
 
-const points = [
-  {
-    title: "Private by design",
-    copy: "A call is between the people on it. It does not become a post, a clip, or a recommendation.",
-  },
-  {
-    title: "Leave whenever you want",
-    copy: "End the call, block the account, or report it. You do not have to explain yourself first.",
-  },
-  {
-    title: "Creators hold the line",
-    copy: "Creators can decline, mute, or end a session. Payment does not override a boundary.",
-  },
-  {
-    title: "Reports go to a person",
-    copy: "Safety reports are reviewed. Repeat harm is removed from the product.",
-  },
-];
+const cta = { href: "/legal/guidelines", label: "Read community guidelines" };
 
 export default function SafetyPage() {
+  const policy = policies.safety;
+
   return (
     <main>
-      <section className="mx-auto max-w-6xl px-5 py-16">
-        <Eyebrow>Safety</Eyebrow>
-        <h1 className="mt-4 max-w-3xl text-5xl font-semibold tracking-tight sm:text-6xl">
-          Private by design.
-        </h1>
-        <p className="mt-5 max-w-xl text-lg leading-8 text-muted">
-          Your moments. Your boundaries. The product is built so a conversation
-          can stay a conversation.
-        </p>
-      </section>
-      <section className="bg-lime">
-        <div className="mx-auto grid max-w-6xl gap-4 px-5 py-14 md:grid-cols-2">
-          {points.map((point) => (
-            <article key={point.title} className="rounded-[28px] bg-white p-6">
-              <h2 className="text-2xl font-semibold">{point.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-muted">{point.copy}</p>
-            </article>
-          ))}
+      <SplitHero
+        label="Privacy comes first"
+        title="Good vibes need safe spaces."
+        copy="Cheebo is designed with privacy in mind. In-call screenshots and screen recording are restricted on supported Android devices."
+        cta={cta}
+        preview={
+          <AppPreview subtitle="Privacy controls">
+            <AppPreviewCheck>In-call screen capture restrictions</AppPreviewCheck>
+            <AppPreviewCheck>Choose when to connect</AppPreviewCheck>
+            <AppPreviewCheck>Report unwanted behaviour</AppPreviewCheck>
+          </AppPreview>
+        }
+      />
+
+      <NumberedCards
+        title="Your comfort comes first."
+        cards={[
+          {
+            title: "Screen capture restrictions",
+            copy: "Supported Android devices restrict in-call screenshots and screen recording.",
+            className: "bg-lavender",
+          },
+          {
+            title: "Respect boundaries",
+            copy: "Never share personal information you aren't comfortable sharing.",
+            className: "bg-lime",
+          },
+          {
+            title: "Speak up",
+            copy: "Use available reporting and blocking tools to flag unwanted behaviour.",
+            className: "bg-pink",
+          },
+        ]}
+      />
+
+      <GoodToKnow>Capture restrictions cannot prevent recording with an external device.</GoodToKnow>
+
+      <section aria-labelledby="safety-policy" className="bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-5 lg:py-20">
+          <div className="max-w-[900px]">
+            <h2
+              id="safety-policy"
+              className="text-[32px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[46px]"
+            >
+              {policy.title}
+            </h2>
+            <p className="mt-4 text-base leading-[1.45] text-muted lg:text-xl lg:leading-[1.45]">{policy.lede}</p>
+            <p className="mt-2 text-sm text-muted lg:text-base">Last updated {policy.lastUpdated}</p>
+            <div className="mt-8">
+              <PolicySections policy={policy} headingLevel={3} divided />
+            </div>
+          </div>
         </div>
       </section>
-      <section aria-labelledby="safety-policy" className="mx-auto max-w-3xl px-5 py-16">
-        <h2 id="safety-policy" className="text-4xl font-semibold tracking-tight">{policies.safety.title}</h2>
-        <p className="mt-4 text-lg leading-8 text-muted">{policies.safety.lede}</p>
-        <p className="mt-3 text-sm text-muted">Last updated {policies.safety.lastUpdated}</p>
-        <div className="mt-10">
-          <PolicySections policy={policies.safety} headingLevel={3} />
-        </div>
-      </section>
-      <section className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-5 pb-16">
-        <h2 className="text-3xl font-semibold tracking-tight">Need a hand now?</h2>
-        <ButtonLink href="/support" tone="dark">
-          Contact support
-        </ButtonLink>
-      </section>
+
+      <FinalCta cta={cta} />
     </main>
   );
 }

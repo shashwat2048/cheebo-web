@@ -1,11 +1,16 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { APP_EVENTS, leaveVerification, postToApp } from "@/lib/biffle/app-bridge";
 import { BiffleApiError } from "@/lib/biffle/client";
-import { createVerificationSession, sendVerificationEvent, verifyLiveness } from "@/lib/biffle/verification";
+import {
+  createVerificationSession,
+  reportFemaleVerification,
+  sendVerificationEvent,
+  verifyLiveness,
+} from "@/lib/biffle/verification";
 import type { VerifyResult } from "@/lib/biffle/verification";
 import {
   postVerifyEvent,
@@ -15,11 +20,22 @@ import {
 } from "@/lib/biffle/verification-analytics";
 import { getVerifyFailureUi, type VerifyFailureUi } from "@/lib/biffle/verification-errors";
 import { logFemaleVerification } from "@/lib/firebase-analytics";
-import ScreenLayout from "./screen-layout";
+import {
+  AlreadyVerifiedScreen,
+  DuplicateFaceScreen,
+  ErrorScreen,
+  IneligibleScreen,
+  InvalidTokenScreen,
+  LoadingScreen,
+  LoginScreen,
+  ResultSummaryScreen,
+  VerifyingScreen,
+} from "./screens";
 
+// Separate chunk: the liveness detector pulls in TensorFlow and wasm.
 const LivenessCamera = dynamic(() => import("./liveness-camera"), {
   ssr: false,
-  loading: () => <VerificationMessage title="Loading camera…" />,
+  loading: () => <LoadingScreen />,
 });
 
 type State =
@@ -28,28 +44,7 @@ type State =
   | { stage: "complete"; result: VerifyResult }
   | { stage: "error"; failure: VerifyFailureUi; sessionId?: string };
 
-function notifyApp(type: string, payload: object = {}) {
-  const bridge = (window as Window & { ReactNativeWebView?: { postMessage(message: string): void } })
-    .ReactNativeWebView;
-  bridge?.postMessage(JSON.stringify({ type, payload }));
-  return Boolean(bridge);
-}
-
-export function VerificationMessage({ title, children }: { title: string; children?: React.ReactNode }) {
-  return (
-    <ScreenLayout>
-      <div className="mx-auto w-full max-w-md space-y-4 rounded-[28px] bg-white p-8 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {children}
-      </div>
-    </ScreenLayout>
-  );
-}
-
-const actionClass = "inline-flex rounded-full bg-purple px-5 py-3 text-sm font-semibold text-white";
-
 function VerificationSession({ token, analytics }: { token?: string; analytics: VerificationAnalyticsContext }) {
-  const router = useRouter();
   const [state, setState] = useState<State>({ stage: "loading" });
   const [attempt, setAttempt] = useState(0);
   const verifying = useRef(false);
@@ -77,7 +72,7 @@ function VerificationSession({ token, analytics }: { token?: string; analytics: 
           setState({ stage: "camera", sessionId: result.sessionId });
         } else {
           setState({ stage: result.kind });
-          notifyApp(result.kind === "verified" ? "ALREADY_VERIFIED" : "INELIGIBLE");
+          postToApp(result.kind === "verified" ? APP_EVENTS.ALREADY_VERIFIED : APP_EVENTS.INELIGIBLE);
         }
       } catch (error) {
         if (controller.signal.aborted) return;
@@ -104,13 +99,14 @@ function VerificationSession({ token, analytics }: { token?: string; analytics: 
     verifying.current = true;
     setState({ stage: "verifying" });
     try {
-      const result = await verifyLiveness(sessionId, token, analytics);
+      const result = await verifyLiveness(sessionId, token);
       const { eventName, extraParams } = postVerifyEvent(result);
       if (reportOnce(eventName, sessionId, extraParams) && eventName === "female_verification_complete") {
         logFemaleVerification(result, sessionId, analytics.userId);
+        reportFemaleVerification(token, sessionId, analytics);
       }
       setState({ stage: "complete", result });
-      notifyApp("VERIFICATION_COMPLETE", result);
+      postToApp(APP_EVENTS.VERIFICATION_COMPLETE, result);
     } catch (error) {
       const failure = getVerifyFailureUi(error);
       const extraParams = {
@@ -121,7 +117,9 @@ function VerificationSession({ token, analytics }: { token?: string; analytics: 
       if (failure.retry === "retry_verify") track("verification_failed", sessionId, extraParams);
       else reportOnce("verification_failed", sessionId, extraParams);
       setState({ stage: "error", failure, sessionId });
-      notifyApp("VERIFICATION_FAILED", { error: { message: failure.message, error_code: failure.errorCode } });
+      postToApp(APP_EVENTS.VERIFICATION_FAILED, {
+        error: { message: failure.message, error_code: failure.errorCode },
+      });
     } finally {
       verifying.current = false;
     }
@@ -129,33 +127,15 @@ function VerificationSession({ token, analytics }: { token?: string; analytics: 
 
   switch (state.stage) {
     case "loading":
-      return <VerificationMessage title="Starting verification…" />;
+      return <LoadingScreen />;
     case "login":
-      return (
-        <VerificationMessage title="Log in to verify your identity">
-          <p className="text-muted">Use your account or open your verification link from the app.</p>
-          <Link className={actionClass} href="/login?next=/creators/verify">Log in</Link>
-        </VerificationMessage>
-      );
+      return <LoginScreen />;
     case "invalid":
-      return (
-        <VerificationMessage title="Invalid verification link">
-          <p className="text-muted">Open a fresh link from the app or contact support.</p>
-          <Link className={actionClass} href="/support">Contact support</Link>
-        </VerificationMessage>
-      );
+      return <InvalidTokenScreen />;
     case "ineligible":
-      return (
-        <VerificationMessage title="This account is ineligible for creator verification">
-          <Link className={actionClass} href="/support">Contact support</Link>
-        </VerificationMessage>
-      );
+      return <IneligibleScreen />;
     case "verified":
-      return (
-        <VerificationMessage title="You’re already verified">
-          <Link className={actionClass} href="/creators" onClick={() => notifyApp("CLOSE")}>Back to creators</Link>
-        </VerificationMessage>
-      );
+      return <AlreadyVerifiedScreen />;
     case "camera": {
       const { sessionId } = state;
       return <LivenessCamera
@@ -164,45 +144,37 @@ function VerificationSession({ token, analytics }: { token?: string; analytics: 
         sessionId={sessionId}
         onAnalysisComplete={() => verify(sessionId)}
         onEvent={(eventName, extraParams) => track(eventName, sessionId, extraParams)}
-        onCancel={() => {
-          if (!notifyApp("CLOSE")) router.replace("/creators");
-        }}
+        onCancel={() => leaveVerification(APP_EVENTS.CLOSE, undefined, "/creators")}
         onError={(error) => {
           const message = (error as { error?: { message?: string } })?.error?.message;
-          const failure = getVerifyFailureUi(new Error(message || "The camera check could not be completed."));
+          const failure: VerifyFailureUi = {
+            stage: "error",
+            retry: "new_session",
+            title: "Liveness check failed",
+            message: message || "Liveness check failed",
+            errorCode: null,
+          };
           setState({ stage: "error", failure });
-          notifyApp("VERIFICATION_FAILED", { error: { message: failure.message } });
+          postToApp(APP_EVENTS.VERIFICATION_FAILED, { error: { message: failure.message } });
         }}
       />;
     }
     case "verifying":
-      return <VerificationMessage title="Checking the verification result…" />;
+      return <VerifyingScreen />;
     case "complete":
-      return (
-        <VerificationMessage title={state.result.passed ? "Verification complete" : "Verification was unsuccessful"}>
-          <p className="text-muted">{state.result.message}</p>
-          {state.result.passed ? (
-            <Link className={actionClass} href="/creators" onClick={() => notifyApp("CLOSE")}>Done</Link>
-          ) : (
-            <button className={actionClass} type="button" onClick={retrySession}>Try again</button>
-          )}
-        </VerificationMessage>
-      );
+      return <ResultSummaryScreen result={state.result} />;
     case "error": {
       const { failure, sessionId } = state;
-      return (
-        <VerificationMessage title={failure.title}>
-          <p role="alert" className="text-muted">{failure.message}</p>
-          {failure.retry === "none" ? (
-            <Link className={actionClass} href="/support">Contact support</Link>
-          ) : (
-            <button className={actionClass} type="button" onClick={() => {
-              if (failure.retry === "retry_verify" && sessionId) void verify(sessionId);
-              else retrySession();
-            }}>Try again</button>
-          )}
-        </VerificationMessage>
-      );
+      if (failure.stage === "duplicate_face") return <DuplicateFaceScreen />;
+      // Only a known hard block has no retry; everything else starts a new session,
+      // except a temporary outage, which re-checks the session already recorded.
+      const onRetry =
+        failure.retry === "none"
+          ? undefined
+          : failure.retry === "retry_verify" && sessionId
+            ? () => void verify(sessionId)
+            : retrySession;
+      return <ErrorScreen title={failure.title} message={failure.message} onRetry={onRetry} />;
     }
   }
 }

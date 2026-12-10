@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BandHero } from "@/components/page-sections";
 import { type Policy, type PolicyBlock, type PolicySection, policies, type PolicySlug } from "@/constants/policies";
 
 export function policyMetadata(slug: PolicySlug): Metadata {
@@ -20,15 +21,37 @@ function Block({ block }: { block: PolicyBlock }) {
 
 const headings = { 2: "h2", 3: "h3", 4: "h4" } as const;
 
-function Section({ section, level, top }: { section: PolicySection; level: 2 | 3 | 4; top: boolean }) {
+function Section({
+  section,
+  level,
+  top,
+  number,
+  divided = false,
+}: {
+  section: PolicySection;
+  level: 2 | 3 | 4;
+  top: boolean;
+  number?: number;
+  divided?: boolean;
+}) {
   const Heading = headings[level];
   return (
-    <section id={section.id} className="scroll-mt-24">
-      <Heading className={top ? "text-2xl font-semibold" : "text-lg font-semibold"}>
+    <section
+      id={section.id}
+      className={`scroll-mt-24 ${divided ? "border-b border-[#e4dfd9] pb-6" : ""}`}
+    >
+      <Heading
+        className={
+          top
+            ? "text-[23px] leading-[1.2] font-bold tracking-[-0.01em] lg:text-[28px]"
+            : "text-lg leading-[1.3] font-bold"
+        }
+      >
+        {number !== undefined && `${String(number).padStart(2, "0")} / `}
         {section.title}
       </Heading>
       {section.content && (
-        <div className="mt-2 space-y-3 text-base leading-7 text-muted">
+        <div className="mt-3 space-y-3 text-base leading-[1.55] text-muted lg:text-lg lg:leading-[1.55]">
           {section.content.map((block, index) => <Block key={index} block={block} />)}
         </div>
       )}
@@ -41,27 +64,95 @@ function Section({ section, level, top }: { section: PolicySection; level: 2 | 3
   );
 }
 
-/** headingLevel is the level of each top-level section heading. */
-export function PolicySections({ policy, headingLevel = 2 }: { policy: Policy; headingLevel?: 2 | 3 }) {
+/**
+ * headingLevel is the level of each top-level section heading. `numbered` adds
+ * the "01 / " prefix; `divided` draws the rule under each section.
+ */
+export function PolicySections({
+  policy,
+  headingLevel = 2,
+  numbered = false,
+  divided = numbered,
+}: {
+  policy: Policy;
+  headingLevel?: 2 | 3;
+  numbered?: boolean;
+  divided?: boolean;
+}) {
   return (
-    <div className="space-y-10">
-      {policy.sections.map((section) => (
-        <Section key={section.id} section={section} level={headingLevel} top />
+    <div className={divided ? "space-y-8" : "space-y-10"}>
+      {policy.sections.map((section, i) => (
+        <Section
+          key={section.id}
+          section={section}
+          level={headingLevel}
+          top
+          number={numbered ? i + 1 : undefined}
+          divided={divided}
+        />
       ))}
     </div>
   );
 }
 
+/** Lavender hero + white content column, shared by every legal page. */
+export function LegalLayout({
+  label,
+  title,
+  lede,
+  lastUpdated,
+  children,
+}: {
+  label: string;
+  title: string;
+  lede: string;
+  lastUpdated?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <main>
+      <BandHero
+        label={label}
+        title={title}
+        copy={
+          <>
+            <p>{lede}</p>
+            {lastUpdated && <p className="mt-2 text-sm lg:text-base">Last updated {lastUpdated}</p>}
+          </>
+        }
+      />
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-5 lg:py-20">
+          <div className="max-w-[900px]">{children}</div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+/** Hero wording per policy page. Guidelines has its own headline and un-numbered sections. */
+const policyHeroes: Record<PolicySlug, { label: string; title?: string; lede?: string; numbered: boolean }> = {
+  privacy: { label: "Legal / Privacy", numbered: true },
+  guidelines: {
+    label: "Community / Safety",
+    title: "Keep the good vibes going.",
+    lede: "Respect is the foundation of every conversation on Cheebo.",
+    numbered: false,
+  },
+  safety: { label: "Community / Safety", numbered: false },
+};
+
 export function PolicyDocument({ slug }: { slug: PolicySlug }) {
   const policy = policies[slug];
+  const hero = policyHeroes[slug];
   return (
-    <main className="mx-auto max-w-3xl px-5 py-16">
-      <h1 className="text-5xl font-semibold tracking-tight">{policy.title}</h1>
-      <p className="mt-4 text-lg leading-8 text-muted">{policy.lede}</p>
-      <p className="mt-3 text-sm text-muted">Last updated {policy.lastUpdated}</p>
-      <div className="mt-10">
-        <PolicySections policy={policy} />
-      </div>
-    </main>
+    <LegalLayout
+      label={hero.label}
+      title={hero.title ?? policy.title}
+      lede={hero.lede ?? policy.lede}
+      lastUpdated={policy.lastUpdated}
+    >
+      <PolicySections policy={policy} numbered={hero.numbered} divided />
+    </LegalLayout>
   );
 }

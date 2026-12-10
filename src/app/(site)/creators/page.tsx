@@ -1,62 +1,64 @@
 import type { Metadata } from "next";
-import { CreatorPortrait, EarningsCard } from "@/components/mockups";
+import Link from "next/link";
+import { Arrow, FinalCta, GoodToKnow, NumberedCards, PhonePreview, SplitHero } from "@/components/page-sections";
 import { PlatformStats } from "@/components/platform-stats";
-import { ButtonLink, Eyebrow } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
+import creatorPhoto from "../../../../public/images/marketing/creator-photo.png";
 
 export const metadata: Metadata = {
   title: "For creators",
-  description: "Set up your Cheebo profile, go available or go live, and get paid for eligible interactions.",
+  description: "Build connections on Cheebo, talk to your audience and earn through eligible interactions.",
 };
 
-const steps = [
-  { n: "01", title: "Apply", copy: "Send your contact details and preferred language for review." },
-  { n: "02", title: "Verify", copy: "Follow the instructions from the app to complete your camera check." },
-  { n: "03", title: "Go available", copy: "Open for calls, or go live when you want a room." },
-];
+const cta = { href: "/creators/apply", label: "Apply to become a creator" };
 
 export default function CreatorsPage() {
   return (
     <main>
-      <section className="bg-ink text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
-          <div>
-            <Eyebrow>For creators</Eyebrow>
-            <h1 className="mt-4 text-5xl font-semibold tracking-tight sm:text-6xl">
-              Be yourself. Make it count.
-            </h1>
-            <p className="mt-5 max-w-lg text-lg leading-8 text-white/75">
-              Turn conversations into earning opportunities. Set up your
-              profile, go available or go live, and get paid for eligible
-              interactions.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <ButtonLink href="/creators/apply" tone="white">
-                Apply as a creator
-              </ButtonLink>
-              <ButtonLink href="/creators/verify" tone="white" className="ring-1 ring-white/50">Verify your identity</ButtonLink>
-            </div>
-            <p className="mt-4 text-xs text-white/60">
-              Earnings and eligibility are subject to creator terms.
+      <SplitHero
+        label="Make your time count"
+        title="Good conversations. Real earning potential."
+        copy="Build connections on Cheebo, talk to your audience and earn through eligible interactions. Bring your personality. We'll bring the platform."
+        cta={cta}
+        preview={<PhonePreview src={creatorPhoto} alt="Smiling creator in a lilac top" title="Creator mode  •  Online" />}
+      />
+
+      <NumberedCards
+        title="Make it yours."
+        cards={[
+          { title: "Connect one-on-one", copy: "Earn through eligible audio and video interactions.", className: "bg-lavender" },
+          { title: "Build your community", copy: "Meet your audience and share your personality.", className: "bg-lime" },
+          { title: "Go live", copy: "Bring your community together in real time.", className: "bg-pink" },
+        ]}
+      />
+
+      <GoodToKnow>No guaranteed earnings. Earnings and eligibility are subject to creator terms.</GoodToKnow>
+
+      <NumberedCards
+        tone="cream"
+        title="Apply. Get reviewed. Start connecting."
+        cards={[
+          { title: "Apply", copy: "Share your basic information and creator interests.", className: "bg-lavender" },
+          { title: "Review", copy: "The team checks your application and eligibility.", className: "bg-lime" },
+          { title: "Get started", copy: "Follow your onboarding instructions.", className: "bg-pink" },
+        ]}
+        after={
+          <div className="flex flex-col items-start gap-4">
+            <ButtonLink href="/creators/apply" size="lg">
+              Start creator application <Arrow />
+            </ButtonLink>
+            <p className="text-[15px] leading-[1.45] text-muted">
+              Already applied?{" "}
+              <Link href="/creators/verify" className="font-bold text-purple hover:text-purple-hover">
+                Verify your identity
+              </Link>
             </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-[1fr_0.85fr]">
-            <CreatorPortrait />
-            <div className="self-end">
-              <EarningsCard />
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="mx-auto grid max-w-6xl gap-4 px-5 py-16 md:grid-cols-3">
-        {steps.map((step) => (
-          <article key={step.n} className="rounded-[28px] bg-white p-6">
-            <p className="text-sm font-semibold text-purple">{step.n}</p>
-            <h2 className="mt-3 text-2xl font-semibold">{step.title}</h2>
-            <p className="mt-2 text-sm leading-6 text-muted">{step.copy}</p>
-          </article>
-        ))}
-      </section>
+        }
+      />
+
       <PlatformStats variant="creators" />
+      <FinalCta title="Ready to make it count?" cta={cta} />
     </main>
   );
 }

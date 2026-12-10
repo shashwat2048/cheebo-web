@@ -1,25 +1,28 @@
 import type { Metadata } from "next";
+import { BandHero } from "@/components/page-sections";
 import { SupportForm } from "@/components/support-form";
-import { Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Support",
-  description: "Ask Cheebo support about a call, a payment, or your account.",
+  title: "Contact",
+  description: "Need a hand with Cheebo? Send a message to the team.",
 };
 
 export default function SupportPage() {
   return (
-    <main className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[0.8fr_1.2fr]">
-      <div>
-        <Eyebrow>Support</Eyebrow>
-        <h1 className="mt-4 text-5xl font-semibold tracking-tight">
-          We are here.
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-muted">
-          Tell support about a call, payment, or account issue. The form opens an email draft for you to review and send.
-        </p>
-      </div>
-      <SupportForm />
+    <main>
+      <BandHero
+        label="Let's talk"
+        title="We're listening."
+        copy="Need a hand with Cheebo? Send a message to the team. Please don't share passwords or payment credentials."
+      />
+      <section className="bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-[22px] px-5 py-5 lg:py-20">
+          <h2 className="text-[29px] leading-[1.1] font-extrabold tracking-[-0.03em] lg:text-[40px]">
+            Send us a message
+          </h2>
+          <SupportForm />
+        </div>
+      </section>
     </main>
   );
 }

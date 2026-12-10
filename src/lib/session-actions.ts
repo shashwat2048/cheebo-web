@@ -2,9 +2,12 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { sessionCookie } from "./biffle";
+import { legacySessionCookie } from "./biffle";
+import { authTokenCookie } from "./biffle/session";
 
 export async function signOut() {
-  (await cookies()).delete(sessionCookie);
+  const jar = await cookies();
+  jar.delete(authTokenCookie);
+  jar.delete(legacySessionCookie);
   redirect("/");
 }

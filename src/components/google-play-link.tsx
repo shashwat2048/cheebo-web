@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const bifflePlayStore = "https://play.google.com/store/apps/details?id=ai.biffle";
+export const bifflePlayStore = "https://play.google.com/store/apps/details?id=ai.biffle";
 
 export function GooglePlayLink({ href, appName = href ? "Cheebo" : "Biffle" }: { href?: string; appName?: string }) {
   return (

@@ -1,4 +1,6 @@
-import { biffleApi, type BiffleEnvelope } from "./client";
+import { API_PATHS } from "@/constants/api";
+import { BiffleApiError, biffleApi, type BiffleEnvelope } from "./client";
+import { getAuthToken } from "./session";
 
 export type CoinPack = {
   id: number | string;
@@ -20,7 +22,9 @@ export function formatPackPrice(pack: CoinPack) {
 }
 
 export async function getCoinPacks(signal?: AbortSignal) {
-  const { data } = await biffleApi<BiffleEnvelope<CoinPack[]>>("coin-packs", { signal });
+  const token = getAuthToken();
+  if (!token) throw new BiffleApiError("Log in to continue.", 401);
+  const { data } = await biffleApi<BiffleEnvelope<CoinPack[]>>(API_PATHS.coinPacks, { token, signal });
   if (!Array.isArray(data)) throw new Error("Coin packs are unavailable right now.");
   return data.filter((pack) =>
     /^\d+$/.test(String(pack.id)) &&

@@ -48,6 +48,16 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
+/** Text input / select style from the Figma form fields. */
+export const fieldClass =
+  "h-14 w-full rounded-[14px] border border-[#e4dfd9] bg-cream px-4 text-[15px] leading-[1.45] placeholder:text-muted focus:border-purple focus:outline-none disabled:opacity-60";
+
+export const fieldLabelClass = "text-[15px] leading-[1.45] font-bold";
+
+/** The Figma primary button (56px tall purple pill), for <button> and plain <a>. Links use ButtonLink size="lg". */
+export const primaryButtonClass =
+  "inline-flex items-center justify-center gap-2 rounded-full bg-purple px-6 py-[17px] text-[15px] leading-[1.45] font-bold text-white transition hover:bg-purple-hover disabled:opacity-50";
+
 const pillTones = {
   lavender: "bg-lavender text-purple",
   white: "bg-white text-purple",

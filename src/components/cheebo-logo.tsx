@@ -8,9 +8,9 @@ export function CheeboLogo({ transparent = false }: { transparent?: boolean }) {
         alt="Cheebo"
         width={390}
         height={120}
-        sizes="104px"
+        sizes="(min-width: 64rem) 137px, 104px"
         preload
-        className="h-8 w-auto"
+        className="h-8 w-auto lg:h-[42px]"
       />
     );
   }

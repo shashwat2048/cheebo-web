@@ -8,7 +8,7 @@ export type VerificationAnalyticsContext = {
   appInfo: Record<string, unknown>;
 };
 
-/** Event names the events proxy accepts. Anything else is refused. */
+/** Creator verification events sent to the events store. */
 export const verificationEventNames = [
   "camera_permission_granted",
   "camera_permission_denied",
@@ -76,8 +76,8 @@ export function buildVerificationEventBody(
   };
 }
 
-/** Matches the eligibility copy shown after verification ("score below 90"). */
-const minimumLivenessScore = 90;
+/** Lowest liveness score that counts; the result screen quotes it. */
+export const LIVENESS_SCORE_MIN = 90;
 
 function detectedGender(gender: string | null | undefined) {
   return typeof gender === "string" ? gender.trim().toLowerCase() : "";
@@ -104,7 +104,7 @@ export function postVerifyEvent(result: VerifyResult): {
 } {
   const base = verifyResultParams(result);
   const score = Number(result.score);
-  if (!Number.isFinite(score) || score < minimumLivenessScore) {
+  if (!Number.isFinite(score) || score < LIVENESS_SCORE_MIN) {
     return { eventName: "verification_failed", extraParams: { ...base, failure_reason: "low_liveness_score" } };
   }
   const gender = detectedGender(result.gender);

@@ -1,4 +1,6 @@
+import { API_PATHS, EVENTS_API_HOST, VERIFICATION_API_HOST } from "@/constants/api";
 import { BiffleApiError, biffleRequest, readBiffleResponse } from "./client";
+import { getAuthToken } from "./session";
 import { parseVerifyResponse } from "./verification-errors";
 import {
   buildVerificationEventBody,
@@ -14,8 +16,19 @@ export type VerifyResult = {
   message: string;
 };
 
+/** The token from the app's verification link, else the signed-in user's. */
+function verificationToken(token?: string) {
+  const resolved = token || getAuthToken();
+  if (!resolved) throw new BiffleApiError("Log in to continue.", 401);
+  return resolved;
+}
+
+function verificationRequest(path: string, token: string | undefined, body?: object, signal?: AbortSignal) {
+  return biffleRequest(path, { body, token: verificationToken(token), signal, host: VERIFICATION_API_HOST });
+}
+
 export async function createVerificationSession(token?: string, signal?: AbortSignal) {
-  const response = await biffleRequest("verification-session", { body: {}, token, signal });
+  const response = await verificationRequest(API_PATHS.verificationSession, token, {}, signal);
   const result = await readBiffleResponse(response);
   const message = result?.error_message ?? result?.message ?? result?.success_message;
   if (typeof message === "string" && message.includes("Males cannot")) {
@@ -33,7 +46,7 @@ export async function createVerificationSession(token?: string, signal?: AbortSi
 }
 
 export async function fetchRekognitionStreamCredentials(token: string | undefined, sessionId: string) {
-  const response = await biffleRequest("verification-stream", { body: { sessionId }, token });
+  const response = await verificationRequest(API_PATHS.verificationStreamCredentials, token, { sessionId });
   const result = await readBiffleResponse(response);
   if (!response.ok || result?.success === false) {
     throw new Error(result?.error_message || "Could not connect to the verification service.");
@@ -56,15 +69,26 @@ export async function fetchRekognitionStreamCredentials(token: string | undefine
   };
 }
 
-export async function verifyLiveness(
-  sessionId: string,
-  token?: string,
-  context?: VerificationAnalyticsContext,
-) {
-  const deviceId = context?.deviceInfo.device_id;
-  const analytics = context && { userId: context.userId, deviceId: deviceId == null ? null : String(deviceId) };
-  const response = await biffleRequest("verification-result", { body: { sessionId, analytics }, token });
+export async function verifyLiveness(sessionId: string, token?: string) {
+  const response = await verificationRequest(API_PATHS.verificationVerify, token, { sessionId });
   return parseVerifyResponse(response.status, await readBiffleResponse(response));
+}
+
+/**
+ * Asks this site's server to report a female verification to the Meta
+ * Conversions API bridge. The server confirms it against the verification
+ * status before sending, and keeps the bridge credential private.
+ */
+export function reportFemaleVerification(token: string | undefined, sessionId: string, context: VerificationAnalyticsContext) {
+  const resolved = token || getAuthToken();
+  if (!resolved) return;
+  const deviceId = context.deviceInfo.device_id;
+  void fetch("/api/meta-conversion", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${resolved}` },
+    body: JSON.stringify({ sessionId, userId: context.userId, deviceId: deviceId == null ? null : String(deviceId) }),
+    keepalive: true,
+  }).catch(() => {});
 }
 
 /** Fire and forget: analytics never interrupts verification. */
@@ -74,9 +98,12 @@ export function sendVerificationEvent(
   event: { eventName: VerificationEventName; sessionId: string; extraParams?: Record<string, unknown> },
 ) {
   try {
-    void biffleRequest("verification-event", {
+    const resolved = token || getAuthToken();
+    if (!resolved) return;
+    void biffleRequest(API_PATHS.storeEvent, {
       body: buildVerificationEventBody(context, event),
-      token,
+      token: resolved,
+      host: EVENTS_API_HOST,
       keepalive: true,
     }).catch(() => {});
   } catch {

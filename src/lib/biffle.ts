@@ -1,16 +1,20 @@
 import { cookies } from "next/headers";
-import { BIFFLE_API_BASE_URL, BIFFLE_EVENTS_BASE_URL } from "@/constants/api";
+import { BIFFLE_API_BASE_URL } from "@/constants/api";
+import { authTokenCookie } from "@/lib/biffle/session";
 
-export const sessionCookie = "cheebo_session";
-export const cookieOptions = {
-  path: "/",
-  httpOnly: true,
-  sameSite: "lax",
-  secure: process.env.NODE_ENV === "production",
-} as const;
+/**
+ * Server-side calls to {{HOST}}: server-rendered pages (explore, live,
+ * fbredirect, platform stats) and the Meta conversion check. Everything a
+ * visitor does — login, coins, creator applications, verification — is
+ * called from the browser, as on biffle.ai, so the backend sees the
+ * visitor's own IP address.
+ */
+
+/** Cookie the earlier server proxy used; cleared on sign-out. */
+export const legacySessionCookie = "cheebo_session";
 
 export async function getBiffleToken() {
-  return (await cookies()).get(sessionCookie)?.value;
+  return (await cookies()).get(authTokenCookie)?.value || undefined;
 }
 
 export class BiffleError extends Error {
@@ -19,12 +23,14 @@ export class BiffleError extends Error {
   }
 }
 
-export type BiffleService = "api" | "verification" | "events";
+export type BiffleService = "api" | "verification";
 
 function serviceOrigin(service: BiffleService) {
-  const api = process.env.BIFFLE_API_URL?.trim() || BIFFLE_API_BASE_URL;
-  if (service === "verification") return process.env.BIFFLE_VERIFICATION_API_URL?.trim() || api;
-  if (service === "events") return process.env.BIFFLE_EVENTS_API_URL?.trim() || BIFFLE_EVENTS_BASE_URL;
+  const api = process.env.BIFFLE_API_URL?.trim() || process.env.NEXT_PUBLIC_BIFFLE_API_URL?.trim() || BIFFLE_API_BASE_URL;
+  if (service === "verification") {
+    return process.env.BIFFLE_VERIFICATION_API_URL?.trim() ||
+      process.env.NEXT_PUBLIC_BIFFLE_VERIFICATION_API_URL?.trim() || api;
+  }
   return api;
 }
 
@@ -36,8 +42,7 @@ export function requestBiffleResponse(
     service?: BiffleService;
   } = {},
 ) {
-  const origin = serviceOrigin(service);
-  return fetch(new URL(`/api/v1/${path}`, origin), {
+  return fetch(new URL(`/api/v1/${path}`, serviceOrigin(service)), {
     method: body ? "POST" : "GET",
     headers: {
       Accept: "application/json",
@@ -47,7 +52,7 @@ export function requestBiffleResponse(
     body,
     cache: "no-store",
     redirect: "error",
-    signal: AbortSignal.timeout(8_000),
+    signal: AbortSignal.timeout(15_000),
   });
 }
 

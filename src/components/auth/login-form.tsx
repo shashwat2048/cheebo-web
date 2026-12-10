@@ -1,7 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { fieldClass, fieldLabelClass } from "@/components/ui";
+import { API_PATHS } from "@/constants/api";
 import { biffleApi } from "@/lib/biffle/client";
 import { loginDestination, pendingLoginKey } from "@/lib/biffle/login";
 
@@ -15,7 +18,8 @@ export function LoginForm() {
     event.preventDefault();
     if (busy) return;
     const form = new FormData(event.currentTarget);
-    const phone = String(form.get("phone")).replace(/\D/g, "");
+    // Accept "+91 98765 43210" as well as the bare 10-digit number.
+    const phone = String(form.get("phone")).replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
     if (!/^\d{10}$/.test(phone)) {
       setError("Enter a 10-digit phone number.");
       return;
@@ -25,7 +29,7 @@ export function LoginForm() {
     setBusy(true);
     setError("");
     try {
-      await biffleApi("request-code", { body });
+      await biffleApi(API_PATHS.requestOtp, { body });
       sessionStorage.setItem(pendingLoginKey, JSON.stringify(body));
       const destination = loginDestination(search.get("next"));
       router.push(`/login/verify?next=${encodeURIComponent(destination)}`);
@@ -37,24 +41,35 @@ export function LoginForm() {
   }
 
   return (
-    <form method="post" className="mt-8 rounded-[28px] bg-white p-6" onSubmit={submit}>
-      <label className="text-sm font-semibold" htmlFor="phone">Indian phone number (+91)</label>
-      <input
-        id="phone"
-        name="phone"
-        type="tel"
-        inputMode="numeric"
-        autoComplete="tel-national"
-        placeholder="98XXXXXXXX"
-        required
-        maxLength={16}
+    <form method="post" className="flex w-full flex-col items-start gap-5" onSubmit={submit}>
+      <div className="flex w-full flex-col gap-2">
+        <label className={fieldLabelClass} htmlFor="phone">Mobile number</label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          inputMode="numeric"
+          autoComplete="tel-national"
+          placeholder="+91 00000 00000"
+          required
+          maxLength={16}
+          disabled={busy}
+          className={`${fieldClass} bg-white`}
+        />
+        {error && <p role="alert" className="rounded-xl bg-pink px-3 py-2 text-sm text-ink">{error}</p>}
+      </div>
+      <button
+        type="submit"
         disabled={busy}
-        className="mt-2 w-full rounded-2xl border border-muted bg-cream px-4 py-3"
-      />
-      {error && <p role="alert" className="mt-2 rounded-lg bg-pink px-3 py-2 text-sm text-ink">{error}</p>}
-      <button type="submit" disabled={busy} className="mt-5 w-full rounded-full bg-purple py-3 text-sm font-semibold text-white disabled:opacity-50">
-        {busy ? "Sending…" : "Send code"}
+        className="inline-flex items-center gap-2 rounded-full bg-purple px-6 py-[17px] text-[15px] leading-[1.45] font-bold text-white transition hover:bg-purple-hover disabled:opacity-50"
+      >
+        {busy ? "Sending…" : <>Send OTP <span aria-hidden="true">↗</span></>}
       </button>
+      <p className="text-sm leading-[1.45] text-muted">
+        By continuing you agree to the{" "}
+        <Link href="/legal/terms" className="hover:text-ink">Terms of use</Link> and{" "}
+        <Link href="/legal/privacy" className="hover:text-ink">Privacy policy</Link>.
+      </p>
     </form>
   );
 }

@@ -1,89 +1,47 @@
 import type { Metadata } from "next";
-import { CheeboLogo } from "@/components/cheebo-logo";
-import { AudioCard, ChatCard, LiveCard } from "@/components/mockups";
-import { ButtonLink, Eyebrow } from "@/components/ui";
+import { AppPreview, AppPreviewRow, FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
+import { AudioCallPreview, ChatPreview, LiveStreamPreview, VideoCallPreview } from "@/components/vibe-section";
 
 export const metadata: Metadata = {
-  title: "Products & services",
-  description: "Everything on Cheebo: chat, audio, video, live, coins, and creator earnings.",
+  title: "Features",
+  description: "Video, audio, chat or live. Choose the way you feel most comfortable connecting with creators.",
 };
 
-const services = [
-  {
-    title: "Chat",
-    copy: "A message that can turn into a call, without the performance of a post.",
-  },
-  {
-    title: "Audio calls",
-    copy: "Just your voice, just your vibe. Headphones on, camera off.",
-  },
-  {
-    title: "Video calls",
-    copy: "A private room. You see who you are talking to, and nobody else does.",
-  },
-  {
-    title: "Live streams",
-    copy: "Be there in the moment when a creator opens the room.",
-  },
-  {
-    title: "Cheebo coins",
-    copy: "A balance for eligible time. You see the price before a call starts.",
-  },
-  {
-    title: "Creator earnings",
-    copy: "Go available or go live and get paid for eligible interactions.",
-  },
-];
+const cta = { href: "/download", label: "Get Cheebo" };
 
-export default function ProductsPage() {
+export default function FeaturesPage() {
   return (
     <main>
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
-        <div>
-          <Eyebrow>Products</Eyebrow>
-          <h1 className="mt-4 text-5xl font-semibold tracking-tight sm:text-6xl">
-            Everything on Cheebo.
-          </h1>
-          <p className="mt-5 max-w-md text-lg leading-8 text-muted">
-            Six ways to be in the room. None of them is a feed.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <ChatCard />
-          <LiveCard />
-        </div>
-      </section>
+      <SplitHero
+        label="More ways to say hello"
+        title="Your conversation. Your way."
+        copy="Video, audio, chat or live. Choose the way you feel most comfortable connecting with creators."
+        cta={cta}
+        preview={
+          <AppPreview subtitle="Connect your way">
+            <AppPreviewRow title="Video call" />
+            <AppPreviewRow title="Audio call" className="bg-lime" />
+            <AppPreviewRow title="Messages" className="bg-pink" />
+            <AppPreviewRow title="Live streams" className="bg-cream">
+              <LiveStreamPreview sizes="(min-width: 64rem) 34rem, calc(100vw - 7rem)" />
+            </AppPreviewRow>
+          </AppPreview>
+        }
+      />
 
-      <section className="mx-auto max-w-6xl px-5 pb-16">
-        <h2 className="text-4xl font-semibold tracking-tight">
-          Made for meaningful connections.
-        </h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <article key={service.title} className="rounded-[28px] bg-white p-6">
-              <h3 className="text-xl font-semibold">{service.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted">{service.copy}</p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-6">
-          <AudioCard />
-        </div>
-      </section>
+      <NumberedCards
+        title="Four ways to make it personal."
+        columns={4}
+        cards={[
+          { title: "Video calls", copy: "Talk face to face, one on one.", className: "bg-lavender", media: <VideoCallPreview /> },
+          { title: "Audio calls", copy: "Keep it simple and connect by voice.", className: "bg-lime", media: <AudioCallPreview /> },
+          { title: "Chat", copy: "Send a message when a call isn't right.", className: "bg-pink", media: <ChatPreview /> },
+          { title: "Live streams", copy: "Be part of a creator's shared moment.", className: "bg-cream", media: <LiveStreamPreview /> },
+        ]}
+      />
 
-      <section className="px-5 pb-20">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 rounded-[32px] bg-ink px-8 py-12 text-white sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <CheeboLogo />
-            <h2 className="mt-2 text-4xl font-semibold tracking-tight">
-              Ready for your next hello?
-            </h2>
-          </div>
-          <ButtonLink href="/download" tone="primary">
-            Get the app
-          </ButtonLink>
-        </div>
-      </section>
+      <GoodToKnow>Calls and chats are available in the app; pricing and availability may vary.</GoodToKnow>
+      <FinalCta cta={cta} />
     </main>
   );
 }

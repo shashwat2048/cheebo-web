@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PayResultPage() {
   return (
-    <main className="mx-auto max-w-lg px-5 py-16">
+    <main className="mx-auto max-w-[830px] px-5 py-5 lg:py-16">
       <Suspense fallback={<p className="text-sm text-muted">Loading the result…</p>}>
         <PaymentResult />
       </Suspense>

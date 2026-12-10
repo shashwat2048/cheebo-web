@@ -1,0 +1,239 @@
+import Image, { type StaticImageData } from "next/image";
+import type { ReactNode } from "react";
+import { ButtonLink, Pill } from "@/components/ui";
+
+/*
+ * Building blocks shared by the inner marketing pages (Explore, Features, Live,
+ * Pricing, Help, Contact, legal). Sizes follow the Figma 1440 / 390 frames:
+ * 80px section padding on desktop, 20px on mobile.
+ */
+
+const container = "mx-auto max-w-6xl px-5 py-5 lg:py-20";
+
+export function Arrow() {
+  return <span aria-hidden="true">↗</span>;
+}
+
+export type Cta = { href: string; label: string };
+
+/** Cream hero with copy on the left and a product preview on the right. */
+export function SplitHero({
+  label,
+  title,
+  copy,
+  cta,
+  preview,
+}: {
+  label: string;
+  title: ReactNode;
+  copy: ReactNode;
+  cta: Cta;
+  preview: ReactNode;
+}) {
+  return (
+    <section className="bg-cream">
+      <div className={`${container} grid items-center gap-6 lg:grid-cols-2 lg:gap-10`}>
+        <div className="flex flex-col items-start gap-6 lg:gap-5">
+          <Pill>{label}</Pill>
+          <h1 className="text-[40px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[48px] xl:text-[56px]">
+            {title}
+          </h1>
+          <p className="text-base leading-[1.45] text-muted lg:text-xl lg:leading-[1.45]">{copy}</p>
+          <ButtonLink href={cta.href} size="lg">
+            {cta.label} <Arrow />
+          </ButtonLink>
+        </div>
+        {preview}
+      </div>
+    </section>
+  );
+}
+
+/** Lavender hero band used by Help, Contact and the legal pages. */
+export function BandHero({
+  label,
+  title,
+  copy,
+  children,
+}: {
+  label: string;
+  title: ReactNode;
+  copy: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="bg-lavender">
+      <div className={`${container} flex flex-col items-start gap-[18px]`}>
+        <Pill tone="white">{label}</Pill>
+        <h1 className="text-[38px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[62px]">
+          {title}
+        </h1>
+        <div className="max-w-[900px] text-base leading-[1.45] text-muted lg:text-xl lg:leading-[1.45]">
+          {copy}
+        </div>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export type NumberedCard = {
+  title: string;
+  copy: ReactNode;
+  className: string;
+  media?: ReactNode;
+};
+
+/** White section with a headline and numbered colour cards. */
+export function NumberedCards({
+  title,
+  cards,
+  columns = 3,
+  tone = "white",
+  after,
+}: {
+  title: string;
+  cards: readonly NumberedCard[];
+  columns?: 3 | 4;
+  tone?: "white" | "cream";
+  after?: ReactNode;
+}) {
+  return (
+    <section className={tone === "cream" ? "bg-cream" : "bg-white"}>
+      <div className={`${container} flex flex-col gap-6`}>
+        <h2 className="text-[32px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[46px]">
+          {title}
+        </h2>
+        <ol
+          className={`grid gap-6 md:gap-4 ${columns === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}
+        >
+          {cards.map((card, i) => (
+            <li key={card.title} className={`flex flex-col gap-3.5 rounded-3xl p-6 ${card.className}`}>
+              <Pill tone="white">{String(i + 1).padStart(2, "0")}</Pill>
+              <h3 className="text-2xl leading-[1.1] font-extrabold">{card.title}</h3>
+              <p className="text-base leading-[1.45] text-muted">{card.copy}</p>
+              {card.media && <div className="mt-auto">{card.media}</div>}
+            </li>
+          ))}
+        </ol>
+        {after}
+      </div>
+    </section>
+  );
+}
+
+/** Lime "Good to know." band. */
+export function GoodToKnow({ children }: { children: ReactNode }) {
+  return (
+    <section className="bg-lime">
+      <div className={`${container} flex flex-col gap-4`}>
+        <h2 className="text-[28px] leading-[1.1] font-extrabold tracking-[-0.03em] lg:text-[38px]">
+          Good to know.
+        </h2>
+        <p className="text-[15px] leading-[1.45] lg:text-lg lg:leading-[1.45]">{children}</p>
+      </div>
+    </section>
+  );
+}
+
+/** Closing call to action. Lavender with a purple button, or purple with a white one. */
+export function FinalCta({
+  title = "Your next hello starts here.",
+  cta,
+  tone = "lavender",
+}: {
+  title?: string;
+  cta: Cta;
+  tone?: "lavender" | "purple";
+}) {
+  const purple = tone === "purple";
+  return (
+    <section className={purple ? "bg-purple text-white" : "bg-lavender"}>
+      <div className={`${container} flex flex-col items-start gap-4`}>
+        <h2 className="text-[32px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[44px]">
+          {title}
+        </h2>
+        <ButtonLink href={cta.href} size="lg" tone={purple ? "white" : "primary"}>
+          {cta.label} <Arrow />
+        </ButtonLink>
+      </div>
+    </section>
+  );
+}
+
+/** Lavender panel that mimics the app: a "cheebo." top bar, then rows. */
+export function AppPreview({
+  subtitle,
+  children,
+  decorative = true,
+}: {
+  subtitle: string;
+  children: ReactNode;
+  /** Set to false when the panel holds a real link or other content people should reach. */
+  decorative?: boolean;
+}) {
+  return (
+    <div className="flex flex-col gap-3.5 rounded-[30px] bg-lavender p-6" aria-hidden={decorative || undefined}>
+      <div className="flex flex-col gap-2 rounded-[18px] bg-white p-4">
+        <p className="text-[30px] leading-[1.1] font-extrabold text-purple">cheebo.</p>
+        <p className="text-base leading-[1.45] font-bold">{subtitle}</p>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+export function AppPreviewRow({
+  title,
+  caption,
+  className = "bg-white",
+  children,
+}: {
+  title: string;
+  caption?: string;
+  className?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className={`flex flex-col ${caption ? "gap-2 rounded-[18px] p-4" : "gap-1.5 rounded-2xl p-[15px]"} ${className}`}>
+      <p className="text-lg leading-[1.45] font-bold">{title}</p>
+      {caption && <p className="text-xs leading-[1.45] text-muted">{caption}</p>}
+      {children}
+    </div>
+  );
+}
+
+/** Lavender panel holding a phone frame with a photo and a caption bar. */
+export function PhonePreview({
+  src,
+  alt,
+  title,
+}: {
+  src: StaticImageData;
+  alt: string;
+  title: string;
+}) {
+  return (
+    <div className="flex h-[340px] items-center justify-center rounded-[30px] bg-lavender lg:h-[450px]">
+      <div className="relative h-[298px] w-[270px] rounded-[28px] bg-ink p-1.5 lg:h-[408px]">
+        <div className="relative h-full overflow-hidden rounded-[23px]">
+          <Image src={src} alt={alt} fill sizes="16rem" className="object-cover" />
+        </div>
+        <div className="absolute inset-x-3 bottom-3 flex h-[65px] flex-col justify-center rounded-[18px] bg-ink px-3">
+          <p className="text-[15px] leading-[1.45] font-bold whitespace-pre text-white">{title}</p>
+          <p className="text-[11px] leading-[1.45] font-medium text-lime">Illustrative app preview</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** White row with a tick, for the "Privacy controls" style previews. */
+export function AppPreviewCheck({ children }: { children: ReactNode }) {
+  return (
+    <p className="rounded-2xl bg-white p-[15px] text-[15px] leading-[1.45] font-bold">
+      <span aria-hidden="true">✓ </span>
+      {children}
+    </p>
+  );
+}

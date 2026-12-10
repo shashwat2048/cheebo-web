@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { VerificationFlow, VerificationMessage } from "@/components/creator-verification/verification-flow";
+import { LoadingScreen } from "@/components/creator-verification/screens";
+import { VerificationFlow } from "@/components/creator-verification/verification-flow";
 import "@/styles/creator-verification-liveness.css";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export const viewport: Viewport = { viewportFit: "cover" };
 export default function CreatorVerifyPage() {
   return (
     <div className="creator-verification-flow">
-      <Suspense fallback={<VerificationMessage title="Starting verification…" />}>
+      <Suspense fallback={<LoadingScreen />}>
         <VerificationFlow />
       </Suspense>
     </div>

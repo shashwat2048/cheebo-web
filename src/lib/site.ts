@@ -13,7 +13,7 @@ export const mobileNav = [
   ...nav.slice(0, 5),
   { href: "/about", label: "About" },
   { href: "/download", label: "Download" },
-  { href: "/support", label: "Help" },
+  { href: "/help", label: "Help" },
   { href: "/support", label: "Contact" },
   { href: "/legal/privacy", label: "Privacy" },
   { href: "/legal/terms", label: "Terms" },
@@ -31,7 +31,7 @@ export const footer = {
     { href: "/pricing", label: "Pricing" },
   ],
   company: [
-    { href: "/support", label: "Help" },
+    { href: "/help", label: "Help" },
     { href: "/support", label: "Contact" },
     { href: "/download", label: "Download" },
   ],
@@ -121,8 +121,8 @@ export const legalPages = {
     ],
   },
   terms: {
-    title: "Terms of use",
-    lede: "These terms cover the Cheebo website and the app. Using Cheebo means you agree to them.",
+    title: "Terms of service",
+    lede: "The rules that govern use of Cheebo and the creator ecosystem. Using Cheebo means you agree to them.",
     sections: [
       {
         heading: "The service",
@@ -140,7 +140,7 @@ export const legalPages = {
   },
   refunds: {
     title: "Refund policy",
-    lede: "If a payment fails or a call never connects, you should not be left paying for nothing.",
+    lede: "Understand payment-related support and the conditions that apply to refund requests.",
     sections: [
       {
         heading: "Failed payments",
@@ -157,11 +157,19 @@ export const legalPages = {
     ],
   },
   "account-deletion": {
-    title: "Account deletion",
-    lede: "You can leave Cheebo. Deletion closes the account and removes it from discovery.",
+    title: "Delete your Cheebo account.",
+    lede: "You can ask us to delete your Cheebo account and its data at any time, even if you no longer have the app.",
     sections: [
       {
-        heading: "What goes away",
+        heading: "Request deletion",
+        body: "Use the account deletion option in the app if available, or submit a request below.",
+      },
+      {
+        heading: "Verification",
+        body: "The team may need to verify account ownership before processing your request.",
+      },
+      {
+        heading: "What happens next",
         body: "Your profile, chat history, and creator availability leave the product. People you talked to will no longer see you as available.",
       },
       {

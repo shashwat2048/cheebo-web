@@ -1,45 +1,50 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { GooglePlayLink } from "@/components/google-play-link";
-import { ButtonLink, Eyebrow } from "@/components/ui";
+import { AppPreview, Arrow, FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
+import { bifflePlayStore } from "@/components/google-play-link";
+import { ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Download",
-  description: "Get the app for video calls, audio calls, chat, and live streams.",
+  description: "Download Cheebo on your Android phone. Create a profile, discover creators and start connecting.",
 };
 
 export default function DownloadPage() {
+  // Until Cheebo has its own store listing, the button opens the Biffle listing and says so.
   const cheeboAppUrl = process.env.CHEEBO_APP_URL;
+  const cta = { href: cheeboAppUrl || bifflePlayStore, label: "Get it on Google Play" };
 
   return (
-    <main className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
-      <div>
-        <Eyebrow>Download</Eyebrow>
-        <h1 className="mt-4 text-5xl font-semibold tracking-tight">
-          Your next hello is one tap away.
-        </h1>
-        <p className="mt-4 max-w-md text-lg leading-8 text-muted">
-          Open the app for private calls, chats, and live rooms.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <GooglePlayLink href={cheeboAppUrl} />
-          <ButtonLink href="/explore" tone="ghost">Explore creators</ButtonLink>
-        </div>
-      </div>
-      <div className="rounded-[32px] bg-ink p-8 text-white">
-        <Image
-          src="/images/cheebo-icon.png"
-          alt="Cheebo app icon"
-          width={80}
-          height={80}
-          className="mb-6 rounded-2xl"
-        />
-        <ul className="space-y-4 text-lg">
-          <li>Private video and voice calls</li>
-          <li>One-to-one chat</li>
-          <li>Live streams with creators</li>
-        </ul>
-      </div>
+    <main>
+      <SplitHero
+        label="Android first"
+        title="One tap closer to your next hello."
+        copy="Download Cheebo on your Android phone. Create a profile, discover creators and start connecting."
+        cta={cta}
+        preview={
+          <AppPreview subtitle="Android download" decorative={false}>
+            <p className="text-[38px] leading-[1.1] font-extrabold tracking-[-0.03em] text-purple">Your next hello.</p>
+            <p className="text-lg leading-[1.45] font-bold">Available on Android</p>
+            <ButtonLink href={cta.href} size="lg" className="self-start">
+              {cta.label} <Arrow />
+            </ButtonLink>
+            {!cheeboAppUrl && (
+              <p className="text-xs leading-[1.45] text-muted">Opens the Biffle listing on Google Play.</p>
+            )}
+          </AppPreview>
+        }
+      />
+
+      <NumberedCards
+        title="Get started in three steps."
+        cards={[
+          { title: "Install Cheebo", copy: "Open the Android store listing.", className: "bg-lavender" },
+          { title: "Create your profile", copy: "Follow the in-app setup.", className: "bg-lime" },
+          { title: "Find a creator", copy: "Explore calls, chats and live streams.", className: "bg-pink" },
+        ]}
+      />
+
+      <GoodToKnow>Cheebo is an Android app. Calls, chats and live streams all happen in the app.</GoodToKnow>
+      <FinalCta cta={cta} />
     </main>
   );
 }
