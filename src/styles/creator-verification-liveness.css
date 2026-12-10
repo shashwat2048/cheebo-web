@@ -1,0 +1,132 @@
+/**
+ * Calmer chrome around AWS Face Liveness. Challenge colors on the freshness
+ * canvas come from Rekognition and cannot be restyled without failing checks.
+ *
+ * Start screen: pin the CTA, darken the scrollbar, and auto-scroll to the
+ * button (see useLivenessStartScreenLayout).
+ */
+
+.creator-verification-liveness-scroll,
+html.creator-verification-flow,
+html.creator-verification-flow body {
+  scrollbar-width: auto;
+  scrollbar-color: var(--ink) var(--lavender);
+  scroll-padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.creator-verification-liveness-scroll::-webkit-scrollbar,
+html.creator-verification-flow::-webkit-scrollbar,
+html.creator-verification-flow body::-webkit-scrollbar {
+  width: 10px;
+}
+
+.creator-verification-liveness-scroll::-webkit-scrollbar-track,
+html.creator-verification-flow::-webkit-scrollbar-track,
+html.creator-verification-flow body::-webkit-scrollbar-track {
+  background: var(--lavender);
+}
+
+.creator-verification-liveness-scroll::-webkit-scrollbar-thumb,
+html.creator-verification-flow::-webkit-scrollbar-thumb,
+html.creator-verification-flow body::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border-radius: 999px;
+}
+
+.creator-verification-liveness-scroll::-webkit-scrollbar-thumb:hover,
+html.creator-verification-flow::-webkit-scrollbar-thumb:hover,
+html.creator-verification-flow body::-webkit-scrollbar-thumb:hover {
+  background: var(--purple);
+}
+
+[data-amplify-theme="cheebo-liveness"] {
+  --amplify-components-liveness-camera-module-background-color: var(--cream);
+}
+
+[data-amplify-theme="cheebo-liveness"] .amplify-liveness-camera-module {
+  border-color: color-mix(in srgb, var(--ink) 10%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+[data-amplify-theme="cheebo-liveness"] .amplify-liveness-cancel-button {
+  background-color: color-mix(in srgb, var(--white) 94%, transparent);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  font-weight: 500;
+}
+
+[data-amplify-theme="cheebo-liveness"] .amplify-liveness-recording-icon {
+  background-color: color-mix(in srgb, var(--white) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+[data-amplify-theme="cheebo-liveness"] .amplify-liveness-toast--primary {
+  background-color: var(--ink);
+}
+
+[data-amplify-theme="cheebo-liveness"] .amplify-liveness-toast--primary .amplify-liveness-toast__message {
+  color: var(--white);
+}
+
+[data-amplify-theme="cheebo-liveness"] .amplify-liveness-connecting-loader {
+  background-color: var(--cream);
+}
+
+[data-amplify-theme="cheebo-liveness"] .amplify-liveness-countdown-container {
+  background-color: var(--white);
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+[data-amplify-theme="cheebo-liveness"] .amplify-liveness-start-screen-header__heading {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+[data-amplify-theme="cheebo-liveness"] .amplify-liveness-start-screen-header__body {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Primary CTA (e.g. “Start verification”) */
+[data-amplify-theme="cheebo-liveness"] .liveness-detector .amplify-button--primary:not(:disabled) {
+  background-color: var(--purple);
+  border-color: var(--purple);
+  color: var(--white);
+}
+
+[data-amplify-theme="cheebo-liveness"]
+  .liveness-detector
+  .amplify-button--primary:not(:disabled):hover {
+  background-color: var(--purple-hover);
+  border-color: var(--purple-hover);
+  color: var(--white);
+}
+
+[data-amplify-theme="cheebo-liveness"]
+  .liveness-detector-check
+  > .amplify-flex:has(> .amplify-button--primary) {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  flex-shrink: 0;
+  justify-content: center;
+  background: var(--cream);
+  padding-top: 0.5rem;
+  padding-bottom: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-amplify-theme="cheebo-liveness"] .amplify-liveness-fade-out {
+    animation: none;
+    opacity: 1;
+  }
+
+  [data-amplify-theme="cheebo-liveness"] .amplify-liveness-match-indicator__bar,
+  [data-amplify-theme="cheebo-liveness"] .amplify-liveness-match-indicator__pin,
+  [data-amplify-theme="cheebo-liveness"] .amplify-liveness-match-indicator__bar::after,
+  [data-amplify-theme="cheebo-liveness"] .amplify-liveness-match-indicator__pin::after {
+    transition-duration: 0.01ms !important;
+  }
+}

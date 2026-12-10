@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #faf7f0;
+  --ink: #20182a;
+  --muted: #655c70;
+  --purple: #6334da;
+  --lavender: #e6dbff;
+  --lime: #ddf59d;
+  --pink: #ffdad7;
+  --white: #ffffff;
+  --purple-hover: color-mix(in srgb, var(--purple) 85%, var(--ink));
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-purple: var(--purple);
+  --color-purple-hover: var(--purple-hover);
+  --color-lavender: var(--lavender);
+  --color-lime: var(--lime);
+  --color-pink: var(--pink);
+  --color-white: var(--white);
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--lavender);
+  color: var(--ink);
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}

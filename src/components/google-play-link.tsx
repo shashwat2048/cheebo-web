@@ -1,0 +1,19 @@
+import Image from "next/image";
+
+const bifflePlayStore = "https://play.google.com/store/apps/details?id=ai.biffle";
+
+export function GooglePlayLink({ href, appName = href ? "Cheebo" : "Biffle" }: { href?: string; appName?: string }) {
+  return (
+    <a
+      href={href || bifflePlayStore}
+      aria-label={`Get ${appName} on Google Play`}
+      className="inline-flex items-center gap-3 rounded-2xl bg-ink px-4 py-2.5 leading-tight text-white"
+    >
+      <Image src="/images/google-play.png" width={28} height={28} unoptimized alt="" />
+      <span>
+        <span className="block text-xs text-white/75">Get {appName} on</span>
+        <span className="text-base font-semibold">Google Play</span>
+      </span>
+    </a>
+  );
+}
