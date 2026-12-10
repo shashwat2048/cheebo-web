@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BiffleApiError, biffleApi, type BiffleEnvelope } from "@/lib/biffle/client";
 import { type CoinPack, formatPackPrice, getCoinPacks } from "@/lib/biffle/coins";
 import { clearAuthToken, getAuthToken } from "@/lib/biffle/session";
 import { API_PATHS } from "@/constants/api";
+import coin from "../../../public/images/cheebo_coin.png";
 
 export function CoinCatalog({ webCheckoutEnabled }: { webCheckoutEnabled: boolean }) {
   const [packs, setPacks] = useState<CoinPack[]>();
@@ -29,40 +31,54 @@ export function CoinCatalog({ webCheckoutEnabled }: { webCheckoutEnabled: boolea
     return () => controller.abort();
   }, [attempt]);
 
+  const row = "flex items-center gap-3 rounded-[22px] border border-[#e4dfd9] bg-white p-4 text-lg leading-[1.45] font-bold transition";
+
   return (
-    <div className="mt-10 grid gap-4 md:grid-cols-[1.1fr_0.9fr]">
-      <div className="rounded-[30px] bg-lavender p-6">
-        <p className="text-[15px] leading-[1.45] font-bold">Your balance</p>
-        <p className="mt-3 text-6xl leading-[1.1] font-extrabold tracking-[-0.03em]">{balance?.toLocaleString("en-IN") ?? "—"}</p>
-        {issue === "login" && <Link href="/login?next=/coins" className="mt-5 inline-flex text-[15px] leading-[1.45] font-bold text-purple">Log in to see your balance and available packs</Link>}
+    <div className="mt-8 lg:mt-10">
+      <div className="relative overflow-hidden rounded-[30px] bg-lavender p-6 lg:p-9">
+        <Image src={coin} alt="" sizes="16rem" className="pointer-events-none absolute -right-8 -bottom-12 h-auto w-40 rotate-12 opacity-90 lg:-right-6 lg:-bottom-20 lg:w-64" />
+        <Image src={coin} alt="" sizes="6rem" className="pointer-events-none absolute top-5 right-24 hidden h-auto w-16 -rotate-12 sm:block lg:right-56 lg:w-20" />
+        <div className="relative max-w-[70%] lg:max-w-xl">
+          <p className="text-[15px] leading-[1.45] font-bold">Your balance</p>
+          <p className="mt-3 flex items-center gap-3 text-6xl leading-[1.1] font-extrabold tracking-[-0.03em] lg:text-7xl">
+            <Image src={coin} alt="" sizes="4rem" className="size-12 lg:size-16" />
+            {balance?.toLocaleString("en-IN") ?? "—"}
+          </p>
+          {issue === "login" && <Link href="/login?next=/coins" className="mt-5 inline-flex text-[15px] leading-[1.45] font-bold text-purple">Log in to see your balance and available packs</Link>}
+          {!webCheckoutEnabled && <p className="mt-5 text-[15px] leading-[1.45] text-muted">
+            To buy coins, <Link className="font-bold text-purple" href="/download">open the app</Link>.
+          </p>}
+        </div>
       </div>
-      <div className="space-y-3">
-        {!webCheckoutEnabled && <p className="rounded-2xl bg-white px-5 py-4">
-          To buy coins, <Link className="font-semibold text-purple" href="/download">open the app</Link>.
-        </p>}
-        {issue === "error" && <p role="alert">Coin packs are unavailable.{" "}
-          <button type="button" className="font-semibold text-purple" onClick={() => {
-            setIssue(undefined);
-            setAttempt((value) => value + 1);
-          }}>Try again</button>
-        </p>}
-        {!issue && !packs && <p role="status">Loading coin packs…</p>}
-        {packs?.length === 0 && <p>No coin packs are available for this account.</p>}
-        {packs?.map((pack) => {
-          const price = (
-            <>
-              <span>{pack.coin_value} coins</span>
-              <span>{formatPackPrice(pack)}</span>
-            </>
-          );
-          const row = "flex items-center justify-between rounded-[18px] bg-white p-[18px] text-lg leading-[1.45] font-bold";
-          return webCheckoutEnabled ? (
-            <Link key={pack.id} href={`/pay?pack=${pack.id}`} className={row}>{price}</Link>
-          ) : (
-            <div key={pack.id} className={row}>{price}</div>
-          );
-        })}
-      </div>
+      {issue === "error" && <p role="alert" className="mt-6">Coin packs are unavailable.{" "}
+        <button type="button" className="font-semibold text-purple" onClick={() => {
+          setIssue(undefined);
+          setAttempt((value) => value + 1);
+        }}>Try again</button>
+      </p>}
+      {!issue && !packs && <p role="status" className="mt-6">Loading coin packs…</p>}
+      {packs?.length === 0 && <p className="mt-6">No coin packs are available for this account.</p>}
+      {!!packs?.length && <>
+        <h2 className="mt-10 text-2xl leading-[1.2] font-extrabold tracking-[-0.02em]">Coin packs</h2>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          {packs.map((pack) => {
+            const content = (
+              <>
+                <Image src={coin} alt="" sizes="2.5rem" className="size-10 shrink-0" />
+                <span className="min-w-0">
+                  {Number(pack.coin_value).toLocaleString("en-IN")} <span className="font-medium text-muted">coins</span>
+                </span>
+                <span className="ml-auto rounded-full bg-lavender px-4 py-1.5 text-base whitespace-nowrap">{formatPackPrice(pack)}</span>
+              </>
+            );
+            return webCheckoutEnabled ? (
+              <Link key={pack.id} href={`/pay?pack=${pack.id}`} className={`${row} hover:border-purple hover:shadow-[0_8px_24px_rgba(99,52,218,0.12)]`}>{content}</Link>
+            ) : (
+              <div key={pack.id} className={row}>{content}</div>
+            );
+          })}
+        </div>
+      </>}
     </div>
   );
 }

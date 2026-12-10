@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import homeHero from "../../../public/images/marketing/home-hero.png";
 import { CreatorEarningsPreview, SafetyPreview } from "@/components/mockups";
 import { ButtonLink, FaqList, Pill, SectionHeading } from "@/components/ui";
@@ -33,7 +34,8 @@ export default function Home() {
             <ButtonLink href="/creators/apply" size="lg">Become a creator</ButtonLink>
           </div>
           <p className="mt-5 text-sm leading-[1.45] text-muted">
-            Android only · In-call screen capture restrictions
+            Android only · In-call screen capture restrictions ·{" "}
+            <Link href="/demo" className="font-bold text-purple hover:text-purple-hover">Watch the demo</Link>
           </p>
         </div>
         <Image

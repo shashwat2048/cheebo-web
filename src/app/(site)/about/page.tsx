@@ -13,7 +13,7 @@ export default function AboutPage() {
     <main>
       <SplitHero
         label="The Cheebo story"
-        title="More human than a feed."
+        title={<>More human <span className="text-purple">than a feed.</span></>}
         copy="We're building a social experience where conversations take centre stage. Connect with creators, discover people and find moments that feel real."
         cta={cta}
         preview={

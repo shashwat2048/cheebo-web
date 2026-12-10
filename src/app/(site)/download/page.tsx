@@ -17,7 +17,7 @@ export default function DownloadPage() {
     <main>
       <SplitHero
         label="Android first"
-        title="One tap closer to your next hello."
+        title={<>One tap closer to <span className="text-purple">your next hello.</span></>}
         copy="Download Cheebo on your Android phone. Create a profile, discover creators and start connecting."
         cta={cta}
         preview={

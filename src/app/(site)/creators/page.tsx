@@ -17,7 +17,7 @@ export default function CreatorsPage() {
     <main>
       <SplitHero
         label="Make your time count"
-        title="Good conversations. Real earning potential."
+        title={<>Good conversations. <span className="text-purple">Real earning potential.</span></>}
         copy="Build connections on Cheebo, talk to your audience and earn through eligible interactions. Bring your personality. We'll bring the platform."
         cta={cta}
         preview={<PhonePreview src={creatorPhoto} alt="Smiling creator in a lilac top" title="Creator mode  •  Online" />}

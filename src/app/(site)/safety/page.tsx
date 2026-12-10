@@ -17,7 +17,7 @@ export default function SafetyPage() {
     <main>
       <SplitHero
         label="Privacy comes first"
-        title="Good vibes need safe spaces."
+        title={<>Good vibes need <span className="text-purple">safe spaces.</span></>}
         copy="Cheebo is designed with privacy in mind. In-call screenshots and screen recording are restricted on supported Android devices."
         cta={cta}
         preview={

@@ -105,7 +105,7 @@ export default function ExplorePage() {
     <main>
       <SplitHero
         label="Find your people"
-        title="Find creators who get your vibe."
+        title={<>Find creators who <span className="text-purple">get your vibe.</span></>}
         copy="Discover interesting people, shared interests and fresh conversations. Find someone you'd love to talk to, then connect in the app."
         cta={cta}
         preview={

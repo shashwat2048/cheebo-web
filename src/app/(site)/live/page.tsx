@@ -63,7 +63,7 @@ export default function LivePage() {
     <main>
       <SplitHero
         label="In the moment"
-        title="The good vibes are live."
+        title={<>The good vibes are <span className="text-purple">live.</span></>}
         copy="Drop into live streams, discover creators and share moments as they happen. Never just another scroll."
         cta={cta}
         preview={<PhonePreview src={liveStreamPhoto} alt="Creator smiling on a live stream" title="● LIVE  •  Creator session" />}

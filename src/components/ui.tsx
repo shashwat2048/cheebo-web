@@ -4,7 +4,7 @@ import { faqs } from "@/lib/site";
 
 const tones = {
   primary: "bg-purple text-white hover:bg-purple-hover",
-  dark: "bg-ink text-white hover:bg-purple",
+  dark: "bg-ink text-white hover:bg-plum",
   light: "bg-white text-ink hover:bg-cream",
   ghost: "bg-white/0 text-ink ring-1 ring-ink/10 hover:bg-white",
   white: "bg-white text-ink hover:bg-cream",

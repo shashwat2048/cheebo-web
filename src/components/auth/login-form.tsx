@@ -26,10 +26,6 @@ export function LoginForm() {
       setError(`Enter your ${phoneDigits}-digit mobile number.`);
       return;
     }
-    if (!/^[6-9]/.test(phone)) {
-      setError("Enter a valid Indian mobile number.");
-      return;
-    }
 
     const body = { country_code: "91", phone_number: phone };
     setBusy(true);

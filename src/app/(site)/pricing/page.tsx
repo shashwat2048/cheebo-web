@@ -1,3 +1,5 @@
+import Image from "next/image";
+import coin from "../../../../public/images/cheebo_coin.png";
 import type { Metadata } from "next";
 import { FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
 
@@ -17,7 +19,11 @@ function CoinsPreview() {
           Your conversations.
           <span className="block text-purple">Your choice.</span>
         </p>
-        <p className="mt-auto pt-8 text-[15px] leading-[1.45] text-muted">
+        <div className="relative mt-auto flex items-end justify-end pt-6 pr-2">
+          <Image src={coin} alt="" sizes="6rem" className="-mr-5 mb-1 h-auto w-16 -rotate-12 lg:w-24" />
+          <Image src={coin} alt="" sizes="11rem" className="h-auto w-28 rotate-6 lg:w-44" />
+        </div>
+        <p className="pt-4 text-[15px] leading-[1.45] text-muted">
           Choose a coin pack. See the total before paying.
         </p>
       </div>
@@ -30,7 +36,7 @@ export default function PricingPage() {
     <main>
       <SplitHero
         label="Pay as you talk"
-        title="Simple, pay-as-you-talk pricing."
+        title={<>Simple, <span className="text-purple">pay-as-you-talk</span> pricing.</>}
         copy="Choose how you connect and see applicable coin rates in the app before starting."
         cta={cta}
         preview={<CoinsPreview />}

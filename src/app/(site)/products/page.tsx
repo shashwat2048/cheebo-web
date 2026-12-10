@@ -14,7 +14,7 @@ export default function FeaturesPage() {
     <main>
       <SplitHero
         label="More ways to say hello"
-        title="Your conversation. Your way."
+        title={<>Your conversation. <span className="text-purple">Your way.</span></>}
         copy="Video, audio, chat or live. Choose the way you feel most comfortable connecting with creators."
         cta={cta}
         preview={
