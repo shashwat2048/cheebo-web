@@ -1,0 +1,299 @@
+{
+  "title": "Community guidelines",
+  "lede": "Cheebo is for conversations people can leave feeling okay. These are the rules of the room.",
+  "lastUpdated": "December 10, 2026",
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "content": [
+        "Welcome to Cheebo. These Community Guidelines (\"Guidelines\") set the standard for respectful, responsible behaviour on calls, chats, live streams, and everywhere else on the Platform. Read them alongside our Privacy Policy and Terms of Use (together, the \"Platform Policies\"). Capitalised terms not defined here have the meaning given in the Terms of Use.",
+        "By using Cheebo, you agree to follow these Guidelines. We may update them from time to time, and continuing to use Cheebo means you accept the changes."
+      ]
+    },
+    {
+      "id": "compliance",
+      "title": "Follow the law",
+      "content": [
+        {
+          "intro": "Everything you share on Cheebo must comply with applicable law, including:",
+          "items": [
+            "The Bharatiya Nyaya Sanhita, 2023",
+            "The Information Technology Act, 2000",
+            "The Consumer Protection Act, 2019",
+            "Other relevant laws and regulations"
+          ]
+        },
+        {
+          "intro": "Prohibited content includes, but is not limited to, content that:",
+          "items": [
+            "Threatens national security, public order, or India's sovereignty",
+            "Incites violence, hatred, or illegal activity",
+            "Insults or harms the reputation of other nations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calls-and-live",
+      "title": "Calls, chats, and live streams",
+      "content": [
+        {
+          "intro": "Private time is still shared time. On every call, chat, and live stream:",
+          "items": [
+            "Talk to the person on the other side with respect.",
+            "Do not record, screenshot, or share a private call unless everyone on it agrees.",
+            "Leave when someone asks you to. A creator can end a call, block an account, or decline a request at any time.",
+            "Paying coins for time does not buy permission to cross a boundary."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platform-safety",
+      "title": "Platform safety",
+      "content": [
+        {
+          "intro": "We keep the Platform safe with:",
+          "items": [
+            "Automated tools that detect harmful or inappropriate content in real time.",
+            "A moderation team that reviews flagged content and user reports around the clock."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enforcement",
+      "title": "Enforcement",
+      "content": [
+        {
+          "items": [
+            "Critical offences: illegal activity, threats of harm, or severe violations can lead to immediate, permanent suspension.",
+            "Repeated violations: accounts that keep breaking these Guidelines can be permanently restricted.",
+            "Temporary suspensions: some users may return to the Platform after a suspension ends."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content-rights",
+      "title": "Your content and our rights",
+      "content": [
+        "You keep ownership of what you share on Cheebo. By sharing it, you give us a worldwide, non-exclusive, royalty-free licence to use, modify, distribute, and display it to run and improve the Platform, for marketing, and for other purposes.",
+        "You are responsible for having the rights to what you share, including third-party material such as music or video. We may remove or change content that breaks the Platform Policies or infringes someone else's rights."
+      ]
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Platform ownership and intellectual property",
+      "content": [
+        "Cheebo owns the Platform's visuals, features, design, and software, excluding user and third-party content. These are protected by intellectual property laws worldwide.",
+        "You may not copy, modify, or distribute them without permission from the owner."
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Feedback and suggestions",
+      "content": [
+        {
+          "intro": "We welcome feedback. When you send ideas or suggestions, you agree that:",
+          "items": [
+            "Your feedback does not include confidential or proprietary information.",
+            "We do not have to keep your feedback confidential.",
+            "We may use your feedback without paying you or owing you anything."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting",
+      "content": [
+        "Report a violation in the app, or email our Grievance Officer at grievance@biffle.ai. We review every report and act within legal timelines. Using reports to harass someone can get your account suspended.",
+        "We cooperate with law enforcement in cases involving harm, threats to public safety, or breaches of the law."
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "Payments and virtual items",
+      "content": [
+        {
+          "intro": "Cheebo offers premium features and virtual items, such as coins and subscriptions. When you buy them, you agree that:",
+          "items": [
+            "Transactions are final and non-refundable, except as described in our Refund policy.",
+            "You will use only authorised payment channels.",
+            "You will follow the Platform Policies on paid features."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prohibited",
+      "title": "Prohibited content and behaviour",
+      "subsections": [
+        {
+          "id": "violence",
+          "title": "Violence and harmful content",
+          "content": [
+            {
+              "intro": "We prohibit content that:",
+              "items": [
+                "Promotes violence, dangerous activities, or harmful behaviour.",
+                "Shows graphic violence or cruelty to animals, or glorifies suffering.",
+                "Supports terrorism, extremist groups, or criminal organisations.",
+                "Explains how to make weapons or dangerous materials."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sexual-content",
+          "title": "Sexual content and exploitation",
+          "content": [
+            {
+              "intro": "We strictly prohibit:",
+              "items": [
+                "Pornographic, sexually explicit, or sexually suggestive material.",
+                "Non-consensual sexual content, revenge pornography, or sexual exploitation.",
+                "Anything that harms minors, including child sexual exploitation or abuse."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "harassment",
+          "title": "Harassment and bullying",
+          "content": [
+            {
+              "intro": "We do not tolerate:",
+              "items": [
+                "Abusive language, morphed images, or malicious recordings.",
+                "Discrimination based on gender, race, religion, caste, or sexual orientation.",
+                "Extortion, blackmail, or sharing someone's personal information without consent."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hate-speech",
+          "title": "Hate speech and propaganda",
+          "content": [
+            {
+              "intro": "We prohibit:",
+              "items": [
+                "Material that promotes discrimination, violence, or hatred against people or groups.",
+                "Content that demeans or targets communities based on protected characteristics.",
+                "Symbols or ideologies associated with hate groups."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mental-health",
+          "title": "Self-harm and abuse",
+          "content": [
+            {
+              "intro": "We prohibit content that:",
+              "items": [
+                "Glorifies self-harm, suicide, or abusive behaviour.",
+                "Exploits or harms people, including children.",
+                "Shares triggering details about someone without their consent."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "privacy",
+          "title": "Privacy and personal data",
+          "content": [
+            {
+              "intro": "Do not:",
+              "items": [
+                "Share personal or sensitive information about anyone without their consent.",
+                "Record or distribute calls, chats, or live streams without permission.",
+                "Impersonate others or misuse their private content."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "false-info",
+          "title": "False information and spam",
+          "content": [
+            {
+              "intro": "We prohibit:",
+              "items": [
+                "Deliberately sharing false, defamatory, or misleading content.",
+                "Spam, phishing, or malicious links.",
+                "Titles or descriptions that misrepresent what they lead to."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "platform-integrity",
+          "title": "Platform integrity and fair use",
+          "content": [
+            {
+              "intro": "Do not:",
+              "items": [
+                "Use unauthorised tools, bots, or modifications to change how the Platform works.",
+                "Create multiple accounts or manipulate Platform metrics.",
+                "Access other users' accounts without permission."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prohibited-items",
+          "title": "Prohibited items and services",
+          "content": [
+            {
+              "intro": "Do not trade or promote regulated or restricted items, including:",
+              "items": [
+                "Alcohol, tobacco, or recreational drugs.",
+                "Pharmaceuticals or sexual services.",
+                "Goods that require government authorisation."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "national-symbols",
+          "title": "National symbols",
+          "content": [
+            "Respect national emblems, including the Indian flag and national anthem. Content that disrespects or misuses them is prohibited."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsibility",
+      "title": "Responsibility for content",
+      "content": [
+        "As an intermediary under Indian law, we are not directly liable for user-generated content. We enforce these Guidelines to keep the community safe and compliant."
+      ]
+    },
+    {
+      "id": "updates",
+      "title": "Updates to these Guidelines",
+      "content": [
+        "We review these Guidelines regularly and will announce significant changes through official channels. Continuing to use Cheebo means you accept the updated Guidelines."
+      ]
+    },
+    {
+      "id": "indemnification",
+      "title": "Indemnification",
+      "content": [
+        {
+          "intro": "You agree to indemnify and hold Cheebo harmless from any claims, damages, or expenses arising from:",
+          "items": [
+            "Your use of the Platform.",
+            "Your breach of these Guidelines.",
+            "Your violation of third-party rights or applicable law."
+          ]
+        }
+      ]
+    }
+  ]
+}

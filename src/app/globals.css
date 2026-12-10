@@ -8,6 +8,7 @@
   --lavender: #e6dbff;
   --lime: #ddf59d;
   --pink: #ffdad7;
+  --plum: #2e2340;
   --white: #ffffff;
   --purple-hover: color-mix(in srgb, var(--purple) 85%, var(--ink));
 }
@@ -21,6 +22,7 @@
   --color-lavender: var(--lavender);
   --color-lime: var(--lime);
   --color-pink: var(--pink);
+  --color-plum: var(--plum);
   --color-white: var(--white);
   --font-sans: var(--font-geist-sans);
 }

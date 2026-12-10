@@ -1,7 +1,7 @@
-import { LegalDocument, legalMetadata } from "../_components/legal-document";
+import { PolicyDocument, policyMetadata } from "@/components/policy-document";
 
-export const metadata = legalMetadata("privacy");
+export const metadata = policyMetadata("privacy");
 
 export default function Page() {
-  return <LegalDocument slug="privacy" />;
+  return <PolicyDocument slug="privacy" />;
 }

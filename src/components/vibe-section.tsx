@@ -1,13 +1,14 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
-import creatorPortrait from "../../public/images/marketing/creator-portrait.png";
-import liveStream from "../../public/images/marketing/live-stream.png";
-import videoCall from "../../public/images/marketing/video-call.png";
+import { Pill, SectionHeading } from "@/components/ui";
+import creatorPhoto from "../../public/images/marketing/creator-photo.png";
+import liveStreamPhoto from "../../public/images/marketing/live-stream-photo.png";
+import videoCallPhoto from "../../public/images/marketing/video-call-photo.png";
 
-const mediaSizes = "(min-width: 80rem) 15rem, (min-width: 48rem) 45vw, calc(100vw - 5rem)";
+const mediaSizes = "(min-width: 64rem) 17rem, (min-width: 48rem) 45vw, calc(100vw - 5.5rem)";
 
-// Bar heights (px) for the voice waveform, symmetric around the centre.
-const waveform = [14, 22, 32, 18, 40, 52, 30, 18, 44, 32, 18, 40, 26, 16, 12];
+// Bar heights (px) for the voice waveform, from the Figma audio preview.
+const waveform = [12, 20, 32, 16, 40, 25, 45, 28, 40, 16, 32, 20, 12];
 
 function VibeCard({
   index,
@@ -25,15 +26,13 @@ function VibeCard({
   children: ReactNode;
 }) {
   return (
-    <article className={`flex flex-col rounded-[28px] p-6 sm:p-7 ${className}`}>
-      <span className="self-start rounded-full bg-white px-4 py-2 text-sm font-semibold tracking-tight text-purple uppercase">
+    <article className={`flex flex-col gap-3.5 rounded-3xl p-6 ${className}`}>
+      <Pill tone="white">
         {index} / {label}
-      </span>
-      <h3 className="mt-5 text-3xl font-semibold tracking-tight">{title}</h3>
-      <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg sm:leading-relaxed">
-        {copy}
-      </p>
-      <div className="mt-auto pt-6">{children}</div>
+      </Pill>
+      <h3 className="text-[25px] leading-[1.08] font-extrabold">{title}</h3>
+      <p className="text-base leading-[1.45] text-muted">{copy}</p>
+      <div className="mt-auto">{children}</div>
     </article>
   );
 }
@@ -44,37 +43,35 @@ function PhotoMedia({
   badge,
   bar,
 }: {
-  src: typeof videoCall;
+  src: StaticImageData;
   alt: string;
   badge: ReactNode;
   bar: ReactNode;
 }) {
   return (
-    <div className="relative h-44 overflow-hidden rounded-3xl bg-ink">
+    <div className="relative h-[150px] overflow-hidden rounded-[18px] bg-ink">
       <Image src={src} alt={alt} sizes={mediaSizes} fill className="object-cover" />
-      <div className="absolute top-3 left-3">{badge}</div>
-      <div className="absolute inset-x-3 bottom-3 rounded-full bg-ink px-4 py-2.5 text-sm text-white">
+      <div className="absolute top-[9px] left-[9px]">{badge}</div>
+      <div className="absolute inset-x-[9px] top-[109px] flex h-8 items-center rounded-xl bg-ink px-[9px] text-[10px] leading-[1.4] font-medium text-white">
         {bar}
       </div>
     </div>
   );
 }
 
+const statusPill = "flex h-7 items-center rounded-[14px] px-[9px] text-[11px] leading-[1.4] font-bold";
+
 export function VibeSection() {
   return (
     <section className="bg-white">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
-        <span className="inline-block rounded-full bg-lavender px-4 py-2 text-sm font-semibold tracking-tight text-purple uppercase">
-          Find your vibe
-        </span>
-        <h2 className="mt-6 text-5xl font-semibold tracking-tight sm:text-6xl">
-          A little more human.
-        </h2>
-        <p className="mt-5 max-w-xl text-lg text-muted sm:text-xl">
+      <div className="mx-auto flex max-w-6xl flex-col gap-7 px-5 py-5 lg:py-20">
+        <Pill>Find your vibe</Pill>
+        <SectionHeading>A little more human.</SectionHeading>
+        <p className="text-base leading-[1.45] text-muted lg:text-[19px]">
           Choose how you connect, whenever you&apos;re ready.
         </p>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-7 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
           <VibeCard
             index="01"
             label="Video"
@@ -83,13 +80,9 @@ export function VibeSection() {
             className="bg-lavender"
           >
             <PhotoMedia
-              src={videoCall}
+              src={videoCallPhoto}
               alt="Person wearing headphones on a video call"
-              badge={
-                <span className="rounded-full bg-ink px-4 py-1.5 text-sm font-semibold text-white">
-                  Private call
-                </span>
-              }
+              badge={<span className={`${statusPill} w-28 bg-ink text-white`}>Private call</span>}
               bar={
                 <span className="flex gap-2">
                   <span>Mic</span>
@@ -109,21 +102,17 @@ export function VibeSection() {
             copy="Just your voice. No camera pressure."
             className="bg-lime"
           >
-            <div className="flex h-44 flex-col items-center justify-center rounded-3xl bg-white px-4">
+            <div className="flex h-[150px] flex-col items-center overflow-hidden rounded-[18px] bg-white pt-3">
               <Image
-                src={creatorPortrait}
+                src={creatorPhoto}
                 alt="Creator on a voice call"
-                sizes="3.5rem"
-                className="h-14 w-14 rounded-full object-cover object-top"
+                sizes="3.625rem"
+                className="size-[58px] rounded-full object-cover"
               />
-              <p className="mt-2 text-sm font-semibold">On a voice call</p>
-              <div className="mt-3 flex h-14 items-center gap-1.5" aria-hidden="true">
+              <p className="mt-1.5 text-xs leading-[1.4] font-semibold">On a voice call</p>
+              <div className="mt-3 flex h-[45px] items-center gap-1" aria-hidden="true">
                 {waveform.map((height, i) => (
-                  <span
-                    key={i}
-                    className="w-1.5 rounded-full bg-purple"
-                    style={{ height }}
-                  />
+                  <span key={i} className="w-1 rounded-[2px] bg-purple" style={{ height }} />
                 ))}
               </div>
             </div>
@@ -136,14 +125,14 @@ export function VibeSection() {
             copy="Start with a hello and keep the conversation going."
             className="bg-pink"
           >
-            <div className="flex h-44 flex-col justify-between gap-2 rounded-3xl bg-white p-3">
-              <p className="mr-8 rounded-2xl bg-lavender px-3.5 py-2.5 text-sm">
+            <div className="flex h-[150px] flex-col overflow-hidden rounded-[18px] bg-white px-[9px] pt-3 text-[11px] leading-[1.4] font-medium">
+              <p className="h-[43px] w-[76%] rounded-xl bg-lavender px-2 pt-2">
                 Hey! How&apos;s your day?
               </p>
-              <p className="ml-8 rounded-2xl bg-purple px-3.5 py-2.5 text-sm text-white">
+              <p className="mt-[9px] h-[43px] w-[67%] self-end rounded-xl bg-purple px-2 pt-[9px] text-white">
                 Pretty good! ♫
               </p>
-              <p className="rounded-full bg-cream px-3.5 py-2 text-xs text-muted">
+              <p className="mt-[7px] h-7 rounded-[10px] bg-cream px-2 pt-[5px] text-[10px] font-normal text-muted">
                 Say something…
               </p>
             </div>
@@ -157,14 +146,9 @@ export function VibeSection() {
             className="bg-cream"
           >
             <PhotoMedia
-              src={liveStream}
+              src={liveStreamPhoto}
               alt="Creator smiling at the camera during a live stream"
-              badge={
-                <span className="flex items-center gap-1.5 rounded-full bg-lime px-3.5 py-1.5 text-sm font-semibold text-ink">
-                  <span className="h-2 w-2 rounded-full bg-ink" />
-                  LIVE
-                </span>
-              }
+              badge={<span className={`${statusPill} w-[66px] bg-lime text-ink`}>● LIVE</span>}
               bar="Join the conversation"
             />
           </VibeCard>

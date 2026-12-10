@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { PolicySections } from "@/components/policy-document";
 import { ButtonLink, Eyebrow } from "@/components/ui";
+import { policies } from "@/constants/policies";
 
 export const metadata: Metadata = {
   title: "Safety",
@@ -48,7 +50,15 @@ export default function SafetyPage() {
           ))}
         </div>
       </section>
-      <section className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-5 py-16">
+      <section aria-labelledby="safety-policy" className="mx-auto max-w-3xl px-5 py-16">
+        <h2 id="safety-policy" className="text-4xl font-semibold tracking-tight">{policies.safety.title}</h2>
+        <p className="mt-4 text-lg leading-8 text-muted">{policies.safety.lede}</p>
+        <p className="mt-3 text-sm text-muted">Last updated {policies.safety.lastUpdated}</p>
+        <div className="mt-10">
+          <PolicySections policy={policies.safety} headingLevel={3} />
+        </div>
+      </section>
+      <section className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-5 pb-16">
         <h2 className="text-3xl font-semibold tracking-tight">Need a hand now?</h2>
         <ButtonLink href="/support" tone="dark">
           Contact support

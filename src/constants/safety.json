@@ -1,0 +1,352 @@
+{
+  "title": "Safety and compliance",
+  "lede": "Keeping people safe comes first. These are the protections behind every call, chat, and live stream on Cheebo.",
+  "lastUpdated": "December 10, 2026",
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Safety and compliance at Cheebo",
+      "content": [
+        "Your safety is our top priority. We follow industry standards and apply moderation policies across the whole Platform, from content review to how people meet and talk."
+      ]
+    },
+    {
+      "id": "safety-measures",
+      "title": "Our safety measures",
+      "content": ["We protect the community in layers:"],
+      "subsections": [
+        {
+          "id": "ai-moderation",
+          "title": "Automated moderation",
+          "content": [
+            {
+              "items": [
+                "Automated systems that scan content in real time.",
+                "Detection of inappropriate, harmful, or prohibited content.",
+                "Automatic flagging of suspicious activity and behaviour."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "human-moderation",
+          "title": "Human moderation, around the clock",
+          "content": [
+            {
+              "items": [
+                "A trained moderation team available 24/7.",
+                "Expert review of flagged content and user reports.",
+                "Fast action on violations and policy breaches."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "title": "Verification",
+          "content": [
+            {
+              "items": [
+                "Phone number verification with a one-time code for every account.",
+                "A camera-based liveness check for creators, to confirm a real person is behind the profile.",
+                "Detection of a face already registered to another creator account."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compliance-standards",
+      "title": "Compliance standards",
+      "content": ["Cheebo meets regulatory and industry requirements:"],
+      "subsections": [
+        {
+          "id": "indian-law",
+          "title": "Indian legal framework",
+          "content": [
+            {
+              "items": [
+                "Compliance with the Information Technology Act, 2000.",
+                "Adherence to the Bharatiya Nyaya Sanhita, 2023.",
+                "Meeting the requirements of the Consumer Protection Act, 2019."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "data-protection",
+          "title": "Data protection",
+          "content": [
+            {
+              "items": [
+                "GDPR-compliant data handling practices.",
+                "Secure storage on AWS and Google Cloud Platform.",
+                "Encrypted transmission of all sensitive data."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "payment-security",
+          "title": "Payment security",
+          "content": [
+            {
+              "items": [
+                "PCI DSS compliance for payment processing.",
+                "SSL encryption for every financial transaction.",
+                "Integration only with trusted payment gateways."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting and enforcement",
+      "content": ["There are several ways to tell us about a problem:"],
+      "subsections": [
+        {
+          "id": "in-app",
+          "title": "In the app",
+          "content": [
+            {
+              "items": [
+                "Report a person or a call from their profile or from the call screen.",
+                "Choose the category that fits what happened.",
+                "Report anonymously in sensitive cases."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "direct-contact",
+          "title": "Direct contact",
+          "content": [
+            {
+              "items": [
+                "Email support at social@biffle.ai.",
+                "A dedicated Grievance Officer for legal matters.",
+                "A 24/7 team for urgent safety concerns."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "response-timeline",
+          "title": "Response times",
+          "content": [
+            {
+              "items": [
+                "Critical safety reports are reviewed immediately.",
+                "Standard reports get a response within 24 hours.",
+                "We follow up to tell you how a report was resolved."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-guidelines",
+      "title": "Staying safe",
+      "content": ["Help keep Cheebo safe:"],
+      "subsections": [
+        {
+          "id": "personal-information",
+          "title": "Personal information",
+          "content": [
+            {
+              "items": [
+                "Do not share your phone number, address, or other contact details on a call or in a profile.",
+                "Be careful about sharing where you are.",
+                "Report anyone who asks for private information."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "content-sharing",
+          "title": "Sharing content",
+          "content": [
+            {
+              "items": [
+                "Only share content you have the right to share.",
+                "Respect copyright and intellectual property.",
+                "Do not share sensitive or private information about others."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "interactions",
+          "title": "Conversations",
+          "content": [
+            {
+              "items": [
+                "Treat everyone with respect and kindness.",
+                "Report harassment or bullying of any kind.",
+                "Be mindful of cultural differences."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency",
+      "title": "If you feel unsafe",
+      "content": ["If something is wrong right now:"],
+      "subsections": [
+        {
+          "id": "immediate-actions",
+          "title": "Right away",
+          "content": [
+            {
+              "items": [
+                "Leave the call and block the person. You do not have to explain yourself.",
+                "Keep a note or screenshot of messages or profiles that concern you.",
+                "Report what happened in the app."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "law-enforcement",
+          "title": "Law enforcement",
+          "content": [
+            {
+              "items": [
+                "Contact local police if you are in immediate danger.",
+                "We cooperate fully with legal authorities.",
+                "We provide the information investigators need."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "support-resources",
+          "title": "Support",
+          "content": [
+            {
+              "items": [
+                "Access to mental health resources and support.",
+                "Crisis support for people affected.",
+                "Referrals to community support groups and counselling."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creator-safety",
+      "title": "Creator safety",
+      "content": ["Extra protections for creators:"],
+      "subsections": [
+        {
+          "id": "creator-verification",
+          "title": "Verification",
+          "content": [
+            {
+              "items": [
+                "Identity verification for every creator.",
+                "Background checks for high-profile creators.",
+                "Periodic re-verification to keep the Platform trustworthy."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "content-protection",
+          "title": "Content protection",
+          "content": [
+            {
+              "items": [
+                "Watermarking and digital rights management.",
+                "Monitoring for unauthorised sharing of creator content.",
+                "Legal support in copyright infringement cases."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fan-interaction",
+          "title": "Control over every conversation",
+          "content": [
+            {
+              "items": [
+                "Decline, mute, or end any call or chat.",
+                "Block or restrict people who cross a line.",
+                "Support when attention becomes overwhelming or inappropriate."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transparency",
+      "title": "Transparency and accountability",
+      "content": ["We are open about how we keep people safe:"],
+      "subsections": [
+        {
+          "id": "reports",
+          "title": "Regular reports",
+          "content": [
+            {
+              "items": [
+                "Quarterly safety reports, published publicly.",
+                "Figures on moderation and enforcement actions.",
+                "Updates on new safety features."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "feedback",
+          "title": "Your feedback",
+          "content": [
+            {
+              "items": [
+                "Regular surveys on safety and experience.",
+                "Open channels for safety suggestions.",
+                "A community advisory board that informs safety policy."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "improvement",
+          "title": "Continuous improvement",
+          "content": [
+            {
+              "items": [
+                "Regular review and updates of our safety policies.",
+                "New technology for stronger protection.",
+                "Partnerships with safety organisations and experts."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "content": [
+        {
+          "intro": "For safety concerns, contact us:",
+          "items": [
+            "Emergencies: report in the app, available 24/7",
+            "General support: social@biffle.ai",
+            "Safety questions: safety@biffle.ai",
+            "Legal matters: legal@biffle.ai",
+            "Grievance Officer: grievance@biffle.ai"
+          ]
+        }
+      ]
+    }
+  ]
+}

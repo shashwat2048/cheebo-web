@@ -1,0 +1,325 @@
+{
+  "title": "Privacy policy",
+  "lede": "Private by design means we collect what the product needs, and we say so in plain language.",
+  "lastUpdated": "December 10, 2026",
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "content": [
+        "Welcome to Cheebo, a place for one-to-one video calls, voice calls, chats, and live streams with creators. This Privacy Policy (\"Policy\") explains how Sofnics Tech Labs Pvt. Ltd. (\"Cheebo,\" \"we,\" \"us,\" or \"our\") collects, uses, and discloses your information when you use the Cheebo mobile app (\"App\"), this website, and related services (together, the \"Platform\").",
+        "By using the Platform, you agree to this Policy and consent to the collection, use, and disclosure of your information as described here."
+      ]
+    },
+    {
+      "id": "information-we-collect",
+      "title": "Information we collect and how we use it",
+      "subsections": [
+        {
+          "id": "login-data",
+          "title": "1. Log-in data",
+          "content": [
+            {
+              "intro": "We collect the following during account creation and log-in:",
+              "items": [
+                "User ID, mobile number, password, gender, voice recording, and IP address.",
+                "An indicative age range, to confirm you are eligible to use the Platform."
+              ]
+            },
+            {
+              "intro": "We use it to:",
+              "items": [
+                "Create your account and log you in.",
+                "Tell you about Platform updates, including changes to this Policy.",
+                "Provide support and enforce our policies.",
+                "Improve the service and personalise your experience.",
+                "Understand our audience and measure how well our marketing works."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "profile-information",
+          "title": "2. Additional profile information",
+          "content": [
+            "We collect the username, birth year, and biography you add to your profile.",
+            "We use it to build your profile and personalise your conversations."
+          ]
+        },
+        {
+          "id": "creator-verification",
+          "title": "3. Creator verification",
+          "content": [
+            {
+              "intro": "If you apply or verify as a creator, we collect:",
+              "items": [
+                "The details on your application, such as your name, phone number, email, gender, preferred language, agency, and social media handle.",
+                "A short live camera capture of your face for a liveness check, with the resulting liveness score and estimated gender."
+              ]
+            },
+            {
+              "intro": "We use it to:",
+              "items": [
+                "Review your application and contact you about it.",
+                "Confirm that a real person is behind the creator account.",
+                "Detect a face that is already registered to another account, and prevent impersonation.",
+                "Confirm eligibility for creator programmes."
+              ]
+            },
+            "The liveness check is processed by Amazon Web Services (Amazon Rekognition)."
+          ]
+        },
+        {
+          "id": "content-shared",
+          "title": "4. Content you share",
+          "content": [
+            {
+              "intro": "We collect:",
+              "items": [
+                "Messages, images, videos, voice recordings, and location data you share on the Platform.",
+                "Content other users share about you."
+              ]
+            },
+            {
+              "intro": "We use it to:",
+              "items": [
+                "Let you talk, call, and share with other people.",
+                "Improve how the Platform works."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "third-party-info",
+          "title": "5. Information from third parties",
+          "content": [
+            "We may receive information from business partners, analytics providers, and advertisers.",
+            "We use it to improve the service and your experience."
+          ]
+        },
+        {
+          "id": "log-data",
+          "title": "6. Log data",
+          "content": [
+            {
+              "intro": "We automatically collect:",
+              "items": [
+                "Technical information, such as device version and IP address.",
+                "Usage details, such as search terms and the profiles you visit.",
+                "Communication metadata, such as the time, date, and length of calls and chats."
+              ]
+            },
+            {
+              "intro": "We use it to:",
+              "items": [
+                "Monitor how the Platform is used and improve it.",
+                "Detect and prevent fraud and security breaches."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "7. Cookies",
+          "content": [
+            {
+              "intro": "We use cookies to:",
+              "items": [
+                "Keep you signed in and tell users apart.",
+                "Understand how people use the Platform and improve it."
+              ]
+            },
+            "This gives you a seamless experience and enables personalised features."
+          ]
+        },
+        {
+          "id": "surveys",
+          "title": "8. Surveys",
+          "content": [
+            "We may ask for personal information, such as your name or email, in a survey.",
+            "We use it to gather feedback and improve the service."
+          ]
+        },
+        {
+          "id": "search-data",
+          "title": "9. Search data",
+          "content": [
+            "We collect the searches you make on the Platform.",
+            {
+              "intro": "We use them to:",
+              "items": [
+                "Give you quick access to previous searches.",
+                "Personalise recommendations and advertising."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account-security",
+          "title": "10. Account security",
+          "content": [
+            "We collect your phone number and a one-time code (OTP) to verify your identity.",
+            "We use them to keep your account secure and prevent unauthorised access."
+          ]
+        },
+        {
+          "id": "contacts-list",
+          "title": "11. Contacts list",
+          "content": [
+            "With your consent, we may access your device's contacts list.",
+            "We use it only to help you invite people you know to Cheebo."
+          ]
+        },
+        {
+          "id": "location-info",
+          "title": "12. Location information",
+          "content": [
+            "We collect GPS data, IP address, and location you add to content.",
+            "We use it to provide location-based features and to keep the Platform secure."
+          ]
+        },
+        {
+          "id": "customer-support",
+          "title": "13. Customer support information",
+          "content": [
+            "We collect the information you give us when you ask for support.",
+            "We use it to resolve your issue and improve our support."
+          ]
+        },
+        {
+          "id": "device-data",
+          "title": "14. Device data",
+          "content": [
+            "We collect device attributes, operations, identifiers, and network connections.",
+            "We use them to keep the Platform working well on your device."
+          ]
+        },
+        {
+          "id": "contest-info",
+          "title": "15. Contest information",
+          "content": [
+            "We collect the information you give us when you enter a contest.",
+            "We use it to run the contest and award prizes."
+          ]
+        },
+        {
+          "id": "purchase-info",
+          "title": "16. Purchase information",
+          "content": [
+            "We collect payment details for coins, premium features, and in-app purchases.",
+            "We use them to process your transactions and keep records of sales."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disclosure",
+      "title": "How we share your information",
+      "subsections": [
+        {
+          "id": "content-visibility",
+          "title": "1. What others can see",
+          "content": [
+            "Your public profile, such as your username, photo, and biography, is visible to other users. Private calls and chats are not posted publicly."
+          ]
+        },
+        {
+          "id": "group-companies",
+          "title": "2. Group companies",
+          "content": [
+            "We may share your information with our affiliates to operate and improve the Platform."
+          ]
+        },
+        {
+          "id": "third-parties",
+          "title": "3. Third parties",
+          "content": [
+            {
+              "intro": "We may share information with:",
+              "items": [
+                "Business partners and advertisers, for advertising and to measure campaigns.",
+                "Government bodies or law enforcement, where the law requires it."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "third-party-stores",
+      "title": "Third-party stores and premium services",
+      "content": [
+        "In-app purchases are processed by third-party platforms such as Google Play.",
+        "Completed transactions are not refunded, except as described in our Refund policy."
+      ]
+    },
+    {
+      "id": "coins",
+      "title": "Coins",
+      "content": [
+        "Coins are a prepaid balance for eligible calls, chats, and gifts. They are not cash.",
+        "Coins and gifts are non-refundable and non-transferable."
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "content": [
+        "We use technical and organisational measures to protect your information.",
+        "Keep your login details and one-time codes to yourself."
+      ]
+    },
+    {
+      "id": "data-storage",
+      "title": "Data storage",
+      "content": [
+        "Your data is stored on Amazon Web Services (AWS) and Google Cloud Platform (GCP) servers."
+      ]
+    },
+    {
+      "id": "policy-changes",
+      "title": "Changes to this Policy",
+      "content": [
+        "We may update this Policy from time to time. We will post changes on the Platform."
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "content": [
+        "You can access, correct, or delete your personal information. To delete your account, see Account deletion.",
+        "You may withdraw consent to data collection, but some features may then stop working."
+      ]
+    },
+    {
+      "id": "third-party-links",
+      "title": "Third-party links and embeds",
+      "content": [
+        "The Platform may link to other websites. We are not responsible for their privacy practices."
+      ]
+    },
+    {
+      "id": "communications",
+      "title": "Communications from us",
+      "content": [
+        "We may send service announcements by SMS, such as sign-in codes. These are not promotional, and you cannot opt out of them."
+      ]
+    },
+    {
+      "id": "cookie-policy",
+      "title": "Cookies, analytics, and attribution",
+      "content": [
+        "We use cookies, pixels, and local storage to keep you signed in, understand how the Platform is used, and measure app installs and campaigns.",
+        "Some of this is done by analytics and attribution partners, such as Google Firebase, Meta, and Linkrunner.",
+        "You can control cookies in your browser or device settings."
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact us",
+      "content": [
+        "For questions or concerns about this Policy, email our support team at social@biffle.ai."
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { BIFFLE_API_BASE_URL, BIFFLE_EVENTS_BASE_URL } from "@/constants/api";
 
 export const sessionCookie = "cheebo_session";
 export const cookieOptions = {
@@ -21,9 +22,9 @@ export class BiffleError extends Error {
 export type BiffleService = "api" | "verification" | "events";
 
 function serviceOrigin(service: BiffleService) {
-  const api = process.env.BIFFLE_API_URL || "https://prod.biffle.ai";
-  if (service === "verification") return process.env.BIFFLE_VERIFICATION_API_URL || api;
-  if (service === "events") return process.env.BIFFLE_EVENTS_API_URL || "https://events.biffle.ai";
+  const api = process.env.BIFFLE_API_URL?.trim() || BIFFLE_API_BASE_URL;
+  if (service === "verification") return process.env.BIFFLE_VERIFICATION_API_URL?.trim() || api;
+  if (service === "events") return process.env.BIFFLE_EVENTS_API_URL?.trim() || BIFFLE_EVENTS_BASE_URL;
   return api;
 }
 

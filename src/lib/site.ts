@@ -1,33 +1,46 @@
 export const nav = [
-  { href: "/products", label: "Products" },
-  { href: "/creators", label: "Creators" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/safety", label: "Safety" },
-  { href: "/about", label: "About" },
   { href: "/explore", label: "Explore" },
+  { href: "/products", label: "Features" },
+  { href: "/live", label: "Live" },
+  { href: "/creators", label: "For creators" },
+  { href: "/safety", label: "Safety" },
+  { href: "/pricing", label: "Pricing" },
 ] as const;
 
+/** Full-screen mobile menu, in the order of the Figma mobile navigation menu. */
+export const mobileNav = [
+  { href: "/", label: "Home" },
+  ...nav.slice(0, 5),
+  { href: "/about", label: "About" },
+  { href: "/download", label: "Download" },
+  { href: "/support", label: "Help" },
+  { href: "/support", label: "Contact" },
+  { href: "/legal/privacy", label: "Privacy" },
+  { href: "/legal/terms", label: "Terms" },
+  { href: "/legal/guidelines", label: "Guidelines" },
+  { href: "/legal/refunds", label: "Refund policy" },
+  { href: "/legal/account-deletion", label: "Delete account" },
+  { href: "/pricing", label: "Pricing" },
+] as const;
+
+/** Footer link rows, from the Figma global footer. */
 export const footer = {
   product: [
-    { href: "/products", label: "Products & services" },
-    { href: "/live", label: "Live streaming" },
-    { href: "/explore", label: "Explore" },
-    { href: "/coins", label: "Cheebo coins" },
-    { href: "/download", label: "Download" },
+    ...nav.slice(0, 5),
+    { href: "/about", label: "About" },
+    { href: "/pricing", label: "Pricing" },
   ],
   company: [
-    { href: "/creators", label: "For creators" },
-    { href: "/pricing", label: "Pricing" },
-    { href: "/safety", label: "Safety" },
-    { href: "/about", label: "About us" },
-    { href: "/support", label: "Support" },
+    { href: "/support", label: "Help" },
+    { href: "/support", label: "Contact" },
+    { href: "/download", label: "Download" },
   ],
   legal: [
-    { href: "/legal/guidelines", label: "Community guidelines" },
-    { href: "/legal/privacy", label: "Privacy policy" },
-    { href: "/legal/terms", label: "Terms of use" },
-    { href: "/legal/refunds", label: "Refund policy" },
-    { href: "/legal/account-deletion", label: "Account deletion" },
+    { href: "/legal/privacy", label: "Privacy" },
+    { href: "/legal/terms", label: "Terms" },
+    { href: "/legal/guidelines", label: "Guidelines" },
+    { href: "/legal/refunds", label: "Refunds" },
+    { href: "/legal/account-deletion", label: "Delete account" },
   ],
 } as const;
 
@@ -47,6 +60,26 @@ export const faqs = [
   {
     q: "Is Cheebo private?",
     a: "Private calls stay between the people on them. You control who you talk to, and you can leave any conversation. Safety tools live in the app and on the Safety page.",
+  },
+] as const;
+
+/** Home page FAQ — questions from the Figma home design. */
+export const homeFaqs = [
+  {
+    q: "How do I start a conversation?",
+    a: "Open a creator’s profile, see if they are available, and start a private video call, voice call, or chat. Live streams are open when a creator is on air.",
+  },
+  {
+    q: "Can I earn as a creator?",
+    a: "Yes. Creators set up a profile, go available or go live, and get paid for eligible interactions. Earnings depend on activity and applicable creator terms.",
+  },
+  {
+    q: "Is Cheebo available on Android?",
+    a: "Yes. Cheebo is an Android app — download it from Google Play to get started.",
+  },
+  {
+    q: "Can someone record my call?",
+    a: "In-call screenshots and screen recording are restricted on supported Android devices. Recording or sharing a private call without everyone’s consent also breaks our community guidelines.",
   },
 ] as const;
 

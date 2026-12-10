@@ -1,9 +1,16 @@
 import Image from "next/image";
 import homeHero from "../../../public/images/marketing/home-hero.png";
-import { CreatorPortrait, EarningsCard } from "@/components/mockups";
-import { ButtonLink, Eyebrow, FaqList } from "@/components/ui";
+import { CreatorEarningsPreview, SafetyPreview } from "@/components/mockups";
+import { ButtonLink, Eyebrow, FaqList, Pill, SectionHeading } from "@/components/ui";
+import { homeFaqs } from "@/lib/site";
 import { PlatformStats } from "@/components/platform-stats";
 import { VibeSection } from "@/components/vibe-section";
+
+const steps = [
+  { index: "01", title: "Download Cheebo", copy: "Install the Android app and set up your profile." },
+  { index: "02", title: "Find your people", copy: "Browse creators and choose someone you want to talk to." },
+  { index: "03", title: "Start connecting", copy: "Call, chat or join a live stream." },
+] as const;
 
 export default function Home() {
   return (
@@ -40,85 +47,81 @@ export default function Home() {
 
       <VibeSection />
 
-      <section className="bg-ink text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <span className="rounded-full bg-lavender px-3 py-1 text-xs font-semibold tracking-wide text-ink">
-              FOR CREATORS
-            </span>
-            <h2 className="mt-5 text-5xl font-semibold tracking-tight sm:text-6xl">
-              Be yourself.
+      <section className="bg-cream">
+        <div className="mx-auto flex max-w-6xl flex-col gap-[22px] px-5 py-5 lg:py-20">
+          <Pill>Three simple steps</Pill>
+          <SectionHeading>From hello to a real connection.</SectionHeading>
+          <ol className="grid gap-[22px] md:grid-cols-3 md:gap-4">
+            {steps.map((step) => (
+              <li key={step.index} className="flex flex-col gap-3.5 rounded-3xl bg-white p-6">
+                <Pill tone="white">{step.index}</Pill>
+                <h3 className="text-[25px] leading-[1.08] font-extrabold">{step.title}</h3>
+                <p className="text-base leading-[1.45] text-muted">{step.copy}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="bg-purple text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-5 px-5 py-5 lg:grid-cols-[640fr_608fr] lg:gap-8 lg:py-20">
+          <div className="flex flex-col items-start gap-5">
+            <Pill tone="lime">For creators</Pill>
+            <h2 className="text-[40px] leading-[1.08] font-extrabold tracking-[-0.03em] lg:text-[44px] xl:text-[52px]">
+              Good at connecting?
               <span className="block">Make it count.</span>
             </h2>
-            <p className="mt-5 max-w-lg text-base leading-7 text-white/75">
-              Turn conversations into earning opportunities. Set up your
-              profile, go available or go live, and get paid for eligible
-              interactions.
+            <p className="text-base leading-[1.45] lg:text-xl lg:leading-[1.45]">
+              Turn your conversations into earning opportunities. Connect with
+              your audience through calls and live sessions, on your own terms.
             </p>
-            <div className="mt-8">
-              <ButtonLink href="/creators/apply" tone="white">
-                Apply as a creator
-              </ButtonLink>
-            </div>
-            <p className="mt-4 text-xs text-white/60">
-              Earnings and eligibility are subject to creator terms.
+            <ButtonLink href="/creators/apply" tone="lime" size="lgEven">
+              Become a creator <span aria-hidden="true">↗</span>
+            </ButtonLink>
+            <p className="text-xs leading-[1.45] font-medium">
+              Earnings depend on activity and applicable creator terms.
             </p>
           </div>
-          <div className="grid items-end gap-4 sm:grid-cols-[1fr_0.9fr]">
-            <CreatorPortrait />
-            <EarningsCard />
-          </div>
+          <CreatorEarningsPreview />
         </div>
       </section>
 
       <section className="bg-lime">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 lg:grid-cols-2">
-          <div>
-            <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold tracking-wide">
-              SAFETY FIRST
-            </span>
-            <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
+        <div className="mx-auto grid max-w-6xl items-center gap-5 px-5 py-5 lg:grid-cols-[640fr_608fr] lg:gap-8 lg:py-20">
+          <div className="flex flex-col items-start gap-5">
+            <Pill tone="plain">Privacy first</Pill>
+            <h2 className="text-[36px] leading-[1.08] font-extrabold tracking-[-0.03em] lg:text-[56px]">
               Your moments.
-              <span className="block">Your boundaries.</span>
+              <span className="block">Not someone else&apos;s screenshots.</span>
             </h2>
-            <p className="mt-4 max-w-md text-base leading-7 text-ink/70">
-              Private by design. You choose who you talk to, and you can leave
-              any conversation. Blocking, reporting, and creator controls sit
-              next to the call — not in a settings maze.
+            <p className="text-base leading-[1.45] lg:text-[19px]">
+              In-call screenshots and screen recording are restricted on
+              supported Android devices. Respectful conversations, clear
+              boundaries and privacy-conscious design.
             </p>
-            <div className="mt-8">
-              <ButtonLink href="/safety" tone="dark">
-                Read how safety works
-              </ButtonLink>
-            </div>
+            <ButtonLink href="/safety" size="lg">
+              Explore our safety centre <span aria-hidden="true">↗</span>
+            </ButtonLink>
           </div>
-          <div className="rounded-[28px] bg-white p-6">
-            <p className="text-sm font-semibold">A private call stays private</p>
-            <ul className="mt-4 space-y-3 text-sm leading-6 text-muted">
-              <li>No public feed of your conversations.</li>
-              <li>Leave, block, or report without finishing the call.</li>
-              <li>Creators can end a session the moment a line is crossed.</li>
-            </ul>
-          </div>
+          <SafetyPreview />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <h2 className="text-4xl font-semibold tracking-tight">
-          A few things you might ask.
-        </h2>
-        <div className="mt-8">
-          <FaqList />
+      <section className="bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-5 lg:py-20">
+          <Pill>Good to know</Pill>
+          <SectionHeading>Questions? We&apos;ve got you.</SectionHeading>
+          <FaqList items={homeFaqs} />
         </div>
       </section>
 
-      <section className="px-5 pb-20">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-[32px] bg-purple px-8 py-12 text-white sm:flex-row sm:items-center">
-          <h2 className="max-w-lg text-4xl font-semibold tracking-tight sm:text-5xl">
+      <section className="bg-lavender">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-[18px] px-5 py-5 lg:py-20">
+          <h2 className="text-[36px] leading-[1.08] font-extrabold tracking-[-0.03em] text-balance lg:text-[56px]">
             Your next hello is one tap away.
           </h2>
-          <ButtonLink href="/download" tone="white">
-            Get Cheebo
+          <ButtonLink href="/download" size="lg">
+            Download for Android <span aria-hidden="true">↗</span>
           </ButtonLink>
         </div>
       </section>
