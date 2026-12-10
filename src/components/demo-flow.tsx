@@ -35,7 +35,9 @@ const steps = [
   },
 ] as const;
 
-const action = "w-full rounded-2xl p-4 text-left text-[15px] leading-[1.45] font-bold transition";
+const action = "w-full rounded-2xl p-4 text-[15px] leading-[1.45] font-bold transition";
+// Prev on the first screen and Next on the last have nowhere to go.
+const stepDisabled = "disabled:pointer-events-none disabled:opacity-40";
 
 /**
  * The three-screen product demo from the Figma "Product demo" frames (390px).
@@ -84,14 +86,25 @@ export function DemoFlow() {
             <p className="text-lg leading-[1.45] font-bold whitespace-pre-wrap">{step.heading}</p>
             <p className="mt-2 text-[15px] leading-[1.45] text-muted">{step.copy}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => setIndex(last ? 0 : index + 1)}
-            className={`${action} bg-purple text-white hover:bg-purple-hover`}
-          >
-            {last ? "Replay demo" : "Next demo"}
-          </button>
-          <Link href="/" className={`${action} bg-lavender hover:bg-purple hover:text-white`}>
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              disabled={index === 0}
+              onClick={() => setIndex(index - 1)}
+              className={`${action} bg-lavender text-left hover:bg-purple hover:text-white ${stepDisabled}`}
+            >
+              <span aria-hidden="true">←&nbsp; </span>Prev
+            </button>
+            <button
+              type="button"
+              disabled={last}
+              onClick={() => setIndex(index + 1)}
+              className={`${action} bg-purple text-right text-white hover:bg-purple-hover ${stepDisabled}`}
+            >
+              Next<span aria-hidden="true"> &nbsp;→</span>
+            </button>
+          </div>
+          <Link href="/" className={`${action} bg-lavender text-left hover:bg-purple hover:text-white`}>
             Back to Cheebo home
           </Link>
         </div>

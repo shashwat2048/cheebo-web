@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { contact } from "@/constants/contact";
 import { fieldClass, fieldLabelClass, selectClass } from "@/components/ui";
 
 const topics = ["A call", "A payment", "Safety", "Account deletion", "Something else"] as const;
@@ -15,7 +16,7 @@ export function SupportForm() {
       onSubmit={(event) => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
-        const address = process.env.NEXT_PUBLIC_CHEEBO_SUPPORT_EMAIL || "social@biffle.ai";
+        const address = contact.email;
         const subject = encodeURIComponent(`Cheebo support — ${form.get("topic")}`);
         const body = encodeURIComponent(
           `${form.get("note")}\n\n—\nName: ${form.get("name")}\nEmail: ${form.get("email")}`,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { contact } from "@/constants/contact";
 import { fieldClass, fieldLabelClass } from "@/components/ui";
 
 /** Opens a pre-filled deletion request to support, the same way the contact form does. */
@@ -14,7 +15,7 @@ export function AccountDeletionForm() {
       onSubmit={(event) => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
-        const address = process.env.NEXT_PUBLIC_CHEEBO_SUPPORT_EMAIL || "social@biffle.ai";
+        const address = contact.email;
         const subject = encodeURIComponent("Cheebo account deletion request");
         const body = encodeURIComponent(
           `Please delete my Cheebo account and its data.\n\nRegistered phone number: ${form.get("phone")}\nEmail for updates: ${form.get("email")}\n\nI understand that deletion may be permanent.`,
