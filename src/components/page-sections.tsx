@@ -10,10 +10,6 @@ import { ButtonLink, Pill } from "@/components/ui";
 
 const container = "mx-auto max-w-6xl px-5 py-5 lg:py-20";
 
-export function Arrow() {
-  return <span aria-hidden="true">↗</span>;
-}
-
 export type Cta = { href: string; label: string };
 
 /** Cream hero with copy on the left and a product preview on the right. */
@@ -40,7 +36,7 @@ export function SplitHero({
           </h1>
           <p className="text-base leading-[1.45] text-muted lg:text-xl lg:leading-[1.45]">{copy}</p>
           <ButtonLink href={cta.href} size="lg">
-            {cta.label} <Arrow />
+            {cta.label}
           </ButtonLink>
         </div>
         {preview}
@@ -154,7 +150,7 @@ export function FinalCta({
           {title}
         </h2>
         <ButtonLink href={cta.href} size="lg" tone={purple ? "white" : "primary"}>
-          {cta.label} <Arrow />
+          {cta.label}
         </ButtonLink>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import homeHero from "../../../public/images/marketing/home-hero.png";
 import { CreatorEarningsPreview, SafetyPreview } from "@/components/mockups";
-import { ButtonLink, Eyebrow, FaqList, Pill, SectionHeading } from "@/components/ui";
+import { ButtonLink, FaqList, Pill, SectionHeading } from "@/components/ui";
 import { homeFaqs } from "@/lib/site";
 import { PlatformStats } from "@/components/platform-stats";
 import { VibeSection } from "@/components/vibe-section";
@@ -12,26 +12,28 @@ const steps = [
   { index: "03", title: "Start connecting", copy: "Call, chat or join a live stream." },
 ] as const;
 
+const highlights = ["Talk one-on-one", "Go live", "Earn as a creator", "Privacy first"] as const;
+
 export default function Home() {
   return (
     <main>
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pt-10 lg:pb-20">
         <div>
-          <Eyebrow>Now in conversation</Eyebrow>
-          <h1 className="mt-4 text-5xl font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+          <h1 className="text-5xl font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
             Beyond the feed.
-            <span className="block">Into the conversation.</span>
+            <span className="block text-purple">Into the conversation.</span>
           </h1>
-          <p className="mt-6 max-w-md text-lg leading-8 text-muted">
-            One-to-one calls, voice, chat, and live streams with people you
-            choose. Closer than a follow.
+          <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
+            Chat, call or go live with creators you love. Real people, real
+            conversations, privacy by design.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/download">Get the app</ButtonLink>
-            <ButtonLink href="/explore" tone="ghost">
-              Explore creators
-            </ButtonLink>
+            <ButtonLink href="/download" tone="dark" size="lg">Get it on Google Play</ButtonLink>
+            <ButtonLink href="/creators/apply" size="lg">Become a creator</ButtonLink>
           </div>
+          <p className="mt-5 text-sm leading-[1.45] text-muted">
+            Android only · In-call screen capture restrictions
+          </p>
         </div>
         <Image
           src={homeHero}
@@ -41,6 +43,17 @@ export default function Home() {
           loading="eager"
           className="h-auto w-full"
         />
+      </section>
+
+      <section aria-label="What you can do on Cheebo" className="bg-ink text-white">
+        <ol className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-4 px-5 py-6 text-[13px] leading-[1.45] font-bold tracking-[0.04em] uppercase lg:grid-cols-4 lg:text-sm">
+          {highlights.map((item, i) => (
+            <li key={item} className="flex gap-2">
+              <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              {item}
+            </li>
+          ))}
+        </ol>
       </section>
 
       <PlatformStats />
@@ -76,7 +89,7 @@ export default function Home() {
               your audience through calls and live sessions, on your own terms.
             </p>
             <ButtonLink href="/creators/apply" tone="lime" size="lgEven">
-              Become a creator <span aria-hidden="true">↗</span>
+              Become a creator
             </ButtonLink>
             <p className="text-xs leading-[1.45] font-medium">
               Earnings depend on activity and applicable creator terms.
@@ -100,7 +113,7 @@ export default function Home() {
               boundaries and privacy-conscious design.
             </p>
             <ButtonLink href="/safety" size="lg">
-              Explore our safety centre <span aria-hidden="true">↗</span>
+              Explore our safety centre
             </ButtonLink>
           </div>
           <SafetyPreview />
@@ -121,7 +134,7 @@ export default function Home() {
             Your next hello is one tap away.
           </h2>
           <ButtonLink href="/download" size="lg">
-            Download for Android <span aria-hidden="true">↗</span>
+            Download for Android
           </ButtonLink>
         </div>
       </section>

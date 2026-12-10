@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { Arrow, BandHero } from "@/components/page-sections";
+import { BandHero } from "@/components/page-sections";
 import { ButtonLink, fieldClass } from "@/components/ui";
 
 const topics = [
@@ -71,7 +71,7 @@ export function HelpCentre() {
           <div className="flex flex-col items-start gap-4 rounded-3xl bg-lime p-6">
             <h3 className="text-[30px] leading-[1.1] font-extrabold tracking-[-0.03em]">Still need a hand?</h3>
             <ButtonLink href="/support" size="lg">
-              Contact support <Arrow />
+              Contact support
             </ButtonLink>
           </div>
         </div>

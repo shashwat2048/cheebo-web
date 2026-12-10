@@ -161,7 +161,7 @@ export function ApplyForm() {
       {!choices && <p role="status" className="mt-[18px] text-sm text-muted">Loading application options…</p>}
       {error && <p role="alert" className="mt-[18px] rounded-[14px] bg-pink px-4 py-3 text-sm text-ink">{error}</p>}
       <button type="submit" disabled={busy || !choices} className={`${primaryButtonClass} mt-[18px]`}>
-        {busy ? "Submitting…" : <>Submit application <span aria-hidden="true">↗</span></>}
+        {busy ? "Submitting…" : "Submit application"}
       </button>
     </form>
   );

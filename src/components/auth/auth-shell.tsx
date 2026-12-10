@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Pill } from "@/components/ui";
-import creatorPhoto from "../../../public/images/marketing/creator-photo.png";
+import liveStreamPhoto from "../../../public/images/marketing/live-stream-photo.png";
 
 /** Card on the left, photo panel on the right (desktop only), from the Figma login frames. */
 export function AuthShell({
@@ -26,8 +26,8 @@ export function AuthShell({
         {children}
       </section>
       <aside className="hidden flex-col gap-2.5 rounded-[30px] bg-lavender p-7 lg:flex" aria-hidden="true">
-        <div className="relative h-[320px] overflow-hidden rounded-3xl">
-          <Image src={creatorPhoto} alt="" fill sizes="36rem" className="object-cover" />
+        <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
+          <Image src={liveStreamPhoto} alt="" fill sizes="36rem" className="object-cover" />
         </div>
         <div className="rounded-3xl bg-white p-6">
           <p className="text-[36px] leading-[1.1] font-extrabold tracking-[-0.03em]">Your next hello.</p>

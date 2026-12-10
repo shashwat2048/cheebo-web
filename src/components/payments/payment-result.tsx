@@ -67,7 +67,7 @@ export function PaymentResult() {
       )}
       {state !== "checking" && (
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link href="/coins" className={primaryButtonClass}>Back to coins <span aria-hidden="true">↗</span></Link>
+          <Link href="/coins" className={primaryButtonClass}>Back to coins</Link>
           <Link href="/support" className="text-[15px] leading-[1.45] font-bold text-purple hover:text-purple-hover">Contact support</Link>
         </div>
       )}

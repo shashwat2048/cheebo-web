@@ -8,6 +8,9 @@ import { API_PATHS } from "@/constants/api";
 import { biffleApi } from "@/lib/biffle/client";
 import { loginDestination, pendingLoginKey } from "@/lib/biffle/login";
 
+/** Indian mobile numbers are exactly ten digits. */
+const phoneDigits = 10;
+
 export function LoginForm() {
   const router = useRouter();
   const search = useSearchParams();
@@ -18,10 +21,13 @@ export function LoginForm() {
     event.preventDefault();
     if (busy) return;
     const form = new FormData(event.currentTarget);
-    // Accept "+91 98765 43210" as well as the bare 10-digit number.
-    const phone = String(form.get("phone")).replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
-    if (!/^\d{10}$/.test(phone)) {
-      setError("Enter a 10-digit phone number.");
+    const phone = String(form.get("phone")).replace(/\D/g, "");
+    if (phone.length !== phoneDigits) {
+      setError(`Enter your ${phoneDigits}-digit mobile number.`);
+      return;
+    }
+    if (!/^[6-9]/.test(phone)) {
+      setError("Enter a valid Indian mobile number.");
       return;
     }
 
@@ -44,18 +50,32 @@ export function LoginForm() {
     <form method="post" className="flex w-full flex-col items-start gap-5" onSubmit={submit}>
       <div className="flex w-full flex-col gap-2">
         <label className={fieldLabelClass} htmlFor="phone">Mobile number</label>
-        <input
-          id="phone"
-          name="phone"
-          type="tel"
-          inputMode="numeric"
-          autoComplete="tel-national"
-          placeholder="+91 00000 00000"
-          required
-          maxLength={16}
-          disabled={busy}
-          className={`${fieldClass} bg-white`}
-        />
+        {/* The +91 prefix is part of the field, so it stays put while the number is typed. */}
+        <div className={`${fieldClass} flex items-center gap-2 bg-white focus-within:border-purple ${busy ? "opacity-60" : ""}`}>
+          <span aria-hidden="true" className="shrink-0 font-bold">+91</span>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel-national"
+            placeholder="00000 00000"
+            aria-describedby="phone-hint"
+            required
+            minLength={phoneDigits}
+            maxLength={phoneDigits}
+            pattern={`[0-9]{${phoneDigits}}`}
+            title={`Enter your ${phoneDigits}-digit mobile number`}
+            disabled={busy}
+            onInput={(event) => {
+              // Digits only, and a pasted "+91 98765 43210" keeps just the number.
+              const digits = event.currentTarget.value.replace(/\D/g, "");
+              event.currentTarget.value = (digits.length > phoneDigits ? digits.replace(/^(91|0)/, "") : digits).slice(0, phoneDigits);
+            }}
+            className="h-full min-w-0 flex-1 bg-transparent placeholder:text-muted focus:outline-none"
+          />
+        </div>
+        <p id="phone-hint" className="sr-only">Indian mobile number, {phoneDigits} digits, without the country code.</p>
         {error && <p role="alert" className="rounded-xl bg-pink px-3 py-2 text-sm text-ink">{error}</p>}
       </div>
       <button
@@ -63,7 +83,7 @@ export function LoginForm() {
         disabled={busy}
         className="inline-flex items-center gap-2 rounded-full bg-purple px-6 py-[17px] text-[15px] leading-[1.45] font-bold text-white transition hover:bg-purple-hover disabled:opacity-50"
       >
-        {busy ? "Sending…" : <>Send OTP <span aria-hidden="true">↗</span></>}
+        {busy ? "Sending…" : "Send OTP"}
       </button>
       <p className="text-sm leading-[1.45] text-muted">
         By continuing you agree to the{" "}

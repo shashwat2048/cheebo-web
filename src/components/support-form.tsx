@@ -64,7 +64,7 @@ export function SupportForm() {
         type="submit"
         className="inline-flex items-center gap-2 rounded-full bg-purple px-6 py-[17px] text-[15px] leading-[1.45] font-bold text-white transition hover:bg-purple-hover"
       >
-        Send message <span aria-hidden="true">↗</span>
+        Send message
       </button>
       <p role="status" className="text-[13px] leading-[1.45] text-muted">
         {opened

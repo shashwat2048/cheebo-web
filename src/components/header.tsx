@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CheeboLogo } from "@/components/cheebo-logo";
 import { getAuthToken } from "@/lib/biffle/session";
 import { clearLinkrunnerUser } from "@/lib/linkrunner";
@@ -26,21 +26,35 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setOpen(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountMenu = useRef<HTMLDivElement>(null);
+
+  // The account dropdown closes on a click or tap anywhere outside it.
+  useEffect(() => {
+    if (!accountOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!accountMenu.current?.contains(event.target as Node)) setAccountOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [accountOpen]);
 
   return (
     <header
       className="sticky top-0 z-40 border-b border-ink/5 bg-cream/90 backdrop-blur-md lg:static lg:border-b-0 lg:bg-cream lg:backdrop-blur-none"
       onKeyDown={(event) => {
-        if (!open || event.key !== "Escape") return;
+        if (event.key !== "Escape") return;
+        setAccountOpen(false);
+        if (!open) return;
         closeMenu();
         menuButton.current?.focus();
       }}
     >
-      <div className="mx-auto flex h-[77px] max-w-6xl items-center justify-between gap-6 px-5 lg:h-[184px]">
+      <div className="mx-auto flex h-[77px] max-w-6xl items-center justify-between gap-6 px-5 lg:h-24">
         <Link href="/" className="shrink-0" onNavigate={closeMenu}>
           <CheeboLogo transparent />
         </Link>
-        <nav className="hidden items-center gap-[18px] text-[15px] leading-[1.45] font-bold text-ink lg:flex">
+        <nav className="hidden items-center gap-7 text-[17px] leading-[1.45] font-bold text-ink lg:flex">
           {nav.map((item) => {
             const active = pathname === item.href;
             return (
@@ -54,27 +68,57 @@ export function Header() {
               </Link>
             );
           })}
-          <Link
-            href={account.href}
-            aria-current={pathname === account.href ? "page" : undefined}
-            className={pathname === account.href ? "text-purple" : "hover:text-purple"}
-          >
-            {account.label}
-          </Link>
-          {signedIn ? (
-            <form action={signOut} onSubmit={clearLinkrunnerUser}>
-              <button type="submit" className="font-bold hover:text-purple">Log out</button>
-            </form>
-          ) : null}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 lg:gap-5">
+          {!signedIn && (
+            <Link
+              href="/login"
+              aria-current={pathname === "/login" ? "page" : undefined}
+              className="hidden text-[17px] leading-[1.45] font-bold hover:text-purple lg:inline"
+            >
+              Log in
+            </Link>
+          )}
           <Link
             href="/download"
             onNavigate={closeMenu}
             className="hidden rounded-full bg-purple px-5 py-3 text-[15px] leading-[1.45] font-bold text-white transition hover:bg-purple-hover sm:inline-flex lg:px-6 lg:py-[17px]"
           >
-            Get the app <span aria-hidden="true">&nbsp;↗</span>
+            Get the app
           </Link>
+          {signedIn && (
+            <div ref={accountMenu} className="relative hidden lg:block">
+              <button
+                type="button"
+                aria-label="Account menu"
+                aria-expanded={accountOpen}
+                onClick={() => setAccountOpen((value) => !value)}
+                className="grid size-14 place-items-center rounded-full bg-ink text-white transition hover:bg-purple"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </button>
+              {accountOpen && (
+                <div className="absolute top-full right-0 z-50 mt-3 w-56 rounded-3xl bg-white p-2 text-[15px] leading-[1.45] font-bold shadow-[0_11px_30px_rgba(28,15,56,0.15)]">
+                  <p className="px-4 pt-3 pb-2 text-xs text-muted uppercase">Account</p>
+                  <Link
+                    href="/coins"
+                    onNavigate={() => setAccountOpen(false)}
+                    className="block rounded-2xl px-4 py-3 hover:bg-lavender"
+                  >
+                    Buy coins
+                  </Link>
+                  <form action={signOut} onSubmit={clearLinkrunnerUser}>
+                    <button type="submit" className="block w-full rounded-2xl px-4 py-3 text-left hover:bg-pink">
+                      Log out
+                    </button>
+                  </form>
+                </div>
+              )}
+            </div>
+          )}
           <button
             ref={menuButton}
             type="button"

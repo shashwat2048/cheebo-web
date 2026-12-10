@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { Suspense } from "react";
-import { Arrow } from "@/components/page-sections";
 import { ButtonLink, Pill } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -31,7 +30,7 @@ async function Status() {
         </div>
       )}
       <ButtonLink href={received ? "/creators" : "/support"} size="lg">
-        {received ? "Back to creators" : "Contact support"} <Arrow />
+        {received ? "Back to creators" : "Contact support"}
       </ButtonLink>
     </div>
   );

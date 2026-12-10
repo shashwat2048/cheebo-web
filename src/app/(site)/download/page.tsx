@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AppPreview, Arrow, FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
+import { AppPreview, FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
 import { bifflePlayStore } from "@/components/google-play-link";
 import { ButtonLink } from "@/components/ui";
 
@@ -25,7 +25,7 @@ export default function DownloadPage() {
             <p className="text-[38px] leading-[1.1] font-extrabold tracking-[-0.03em] text-purple">Your next hello.</p>
             <p className="text-lg leading-[1.45] font-bold">Available on Android</p>
             <ButtonLink href={cta.href} size="lg" className="self-start">
-              {cta.label} <Arrow />
+              {cta.label}
             </ButtonLink>
             {!cheeboAppUrl && (
               <p className="text-xs leading-[1.45] text-muted">Opens the Biffle listing on Google Play.</p>

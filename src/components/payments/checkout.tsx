@@ -105,7 +105,7 @@ export function Checkout({ stage }: { stage: "summary" | "payment" }) {
         <p className="text-[28px] leading-[1.1] font-extrabold tracking-[-0.03em]">{formatPackPrice(pack)}</p>
       </div>
       {stage === "summary" ? (
-        <Link href={`/pay/checkout?pack=${pack.id}`} className={action}>Continue to checkout <span aria-hidden="true">↗</span></Link>
+        <Link href={`/pay/checkout?pack=${pack.id}`} className={action}>Continue to checkout</Link>
       ) : (
         <>
           <p className="mt-3 text-sm text-muted">Choose how to pay on PayU.</p>
@@ -115,7 +115,7 @@ export function Checkout({ stage }: { stage: "summary" | "payment" }) {
             </p>
           )}
           <button type="button" className={action} disabled={processing} onClick={() => void pay()}>
-            {processing ? "Opening PayU…" : <>Continue to PayU <span aria-hidden="true">↗</span></>}
+            {processing ? "Opening PayU…" : "Continue to PayU"}
           </button>
         </>
       )}

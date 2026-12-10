@@ -86,7 +86,7 @@ export function VerifyForm() {
         disabled={busy}
         className="inline-flex items-center gap-2 rounded-full bg-purple px-6 py-[17px] text-[15px] leading-[1.45] font-bold text-white transition hover:bg-purple-hover disabled:opacity-50"
       >
-        Verify &amp; continue <span aria-hidden="true">↗</span>
+        Verify &amp; continue
       </button>
       <div className="flex items-center gap-3 text-[15px] leading-[1.45] text-purple">
         <button type="button" disabled={busy} className="hover:underline disabled:opacity-50" onClick={() => void submit()}>

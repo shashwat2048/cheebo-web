@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Arrow, FinalCta, GoodToKnow, NumberedCards, PhonePreview, SplitHero } from "@/components/page-sections";
+import { FinalCta, GoodToKnow, NumberedCards, PhonePreview, SplitHero } from "@/components/page-sections";
 import { PlatformStats } from "@/components/platform-stats";
 import { ButtonLink } from "@/components/ui";
 import creatorPhoto from "../../../../public/images/marketing/creator-photo.png";
@@ -45,7 +45,7 @@ export default function CreatorsPage() {
         after={
           <div className="flex flex-col items-start gap-4">
             <ButtonLink href="/creators/apply" size="lg">
-              Start creator application <Arrow />
+              Start creator application
             </ButtonLink>
             <p className="text-[15px] leading-[1.45] text-muted">
               Already applied?{" "}
