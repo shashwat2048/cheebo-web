@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <AuthShell label="Log in" title="Welcome back." copy="Log in with your mobile number.">
+    <AuthShell label="Log in" title="Welcome" accent="back." copy="Log in with your mobile number." step={1}>
       <Suspense fallback={<p className="text-muted">Loading sign-in…</p>}>
         <LoginForm />
       </Suspense>

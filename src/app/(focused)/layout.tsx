@@ -14,7 +14,7 @@ export default function FocusedLayout({ children }: { children: React.ReactNode 
           <span aria-hidden="true">← </span>Back to Cheebo
         </Link>
       </header>
-      <div className="flex-1">{children}</div>
+      <div className="flex flex-1 flex-col lg:justify-center">{children}</div>
       <footer className="mx-auto w-full max-w-6xl px-5 pt-6 pb-8 text-[15px] leading-[1.45] text-muted lg:pb-14">
         © Cheebo · A Sofnics Tech Labs Pvt. Ltd. product ·{" "}
         <Link href="/legal/privacy" className="hover:text-ink">Privacy</Link> ·{" "}

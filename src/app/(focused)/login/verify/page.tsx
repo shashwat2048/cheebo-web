@@ -11,9 +11,11 @@ export const metadata: Metadata = {
 export default function VerifyPage() {
   return (
     <AuthShell
-      label="Account verification"
-      title="Check your phone."
+      label="Verify"
+      title="Check your"
+      accent="phone."
       copy="Enter the one-time code sent to your number."
+      step={2}
     >
       <Suspense fallback={<p className="text-muted">Loading verification…</p>}>
         <VerifyForm />

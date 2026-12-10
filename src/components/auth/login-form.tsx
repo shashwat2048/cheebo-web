@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { fieldClass, fieldLabelClass } from "@/components/ui";
+import { fieldClass, fieldLabelClass, primaryButtonClass } from "@/components/ui";
 import { API_PATHS } from "@/constants/api";
 import { biffleApi } from "@/lib/biffle/client";
 import { loginDestination, pendingLoginKey } from "@/lib/biffle/login";
@@ -77,7 +77,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={busy}
-        className="inline-flex items-center gap-2 rounded-full bg-purple px-6 py-[17px] text-[15px] leading-[1.45] font-bold text-white transition hover:bg-purple-hover disabled:opacity-50"
+        className={`${primaryButtonClass} w-full`}
       >
         {busy ? "Sending…" : "Send OTP"}
       </button>
