@@ -25,9 +25,10 @@ export const metadata: Metadata = {
 const cta = { href: "/download", label: "Explore in the app" };
 
 const gallery = [
-  { src: creatorPhoto, alt: "Smiling creator in a lilac top" },
-  { src: videoCallPhoto, alt: "Creator with headphones in a cosy room" },
-  { src: liveStreamPhoto, alt: "Creator smiling on a live stream" },
+  // Portrait photo in a wide frame: anchor near the top so her face is not cut off.
+  { src: creatorPhoto, alt: "Smiling creator in a lilac top", position: "object-[50%_16%]" },
+  { src: videoCallPhoto, alt: "Creator with headphones in a cosy room", position: "object-center" },
+  { src: liveStreamPhoto, alt: "Creator smiling on a live stream", position: "object-center" },
 ];
 
 /** Signed-in visitors also see who is available now. Others see the marketing page only. */
@@ -132,7 +133,7 @@ export default function ExplorePage() {
                   alt={photo.alt}
                   fill
                   sizes="(min-width: 72rem) 23rem, 30vw"
-                  className="object-cover"
+                  className={`object-cover ${photo.position}`}
                 />
               </div>
             ))}
