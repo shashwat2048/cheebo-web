@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = new Set([
     "/",
     ...nav.map(({ href }) => href),
-    ...Object.values(footer).flatMap((links) => links.map(({ href }) => href)),
+    ...footer.flatMap(({ links }) => links.map(({ href }) => href)),
     "/creators/apply",
   ]);
   paths.delete("/coins");

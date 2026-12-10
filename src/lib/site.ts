@@ -23,26 +23,36 @@ export const mobileNav = [
   { href: "/pricing", label: "Pricing" },
 ] as const;
 
-/** Footer link rows, from the Figma global footer. */
-export const footer = {
-  product: [
-    ...nav.slice(0, 5),
-    { href: "/about", label: "About" },
-    { href: "/pricing", label: "Pricing" },
-  ],
-  company: [
-    { href: "/help", label: "Help" },
-    { href: "/support", label: "Contact" },
-    { href: "/download", label: "Download" },
-  ],
-  legal: [
-    { href: "/legal/privacy", label: "Privacy" },
-    { href: "/legal/terms", label: "Terms" },
-    { href: "/legal/guidelines", label: "Guidelines" },
-    { href: "/legal/refunds", label: "Refunds" },
-    { href: "/legal/account-deletion", label: "Delete account" },
-  ],
-} as const;
+/** Footer link columns, each with a heading. */
+export const footer = [
+  {
+    title: "Quick links",
+    links: [
+      ...nav.slice(0, 4),
+      { href: "/pricing", label: "Pricing" },
+      { href: "/about", label: "About us" },
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      { href: "/help", label: "Help center" },
+      { href: "/support", label: "Contact us" },
+      { href: "/safety", label: "Safety" },
+      { href: "/download", label: "Download the app" },
+    ],
+  },
+  {
+    title: "Legal & trust",
+    links: [
+      { href: "/legal/terms", label: "Terms of service" },
+      { href: "/legal/privacy", label: "Privacy policy" },
+      { href: "/legal/guidelines", label: "Community guidelines" },
+      { href: "/legal/refunds", label: "Refund policy" },
+      { href: "/legal/account-deletion", label: "Delete account" },
+    ],
+  },
+] as const;
 
 export const faqs = [
   {
@@ -79,7 +89,7 @@ export const homeFaqs = [
   },
   {
     q: "Can someone record my call?",
-    a: "In-call screenshots and screen recording are restricted on supported Android devices. Recording or sharing a private call without everyone’s consent also breaks our community guidelines.",
+    a: "No. In-call screenshots and screen recording are restricted on supported Android devices. Recording or sharing a private call without everyone’s consent also breaks our community guidelines.",
   },
 ] as const;
 
