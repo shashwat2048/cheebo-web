@@ -56,6 +56,39 @@ export function readVerificationAnalyticsContext(
   };
 }
 
+const webDeviceKey = "cheebo_web_device_id";
+
+function webDeviceId() {
+  try {
+    const stored = localStorage.getItem(webDeviceKey);
+    if (stored) return stored;
+    const created = `web-${crypto.randomUUID()}`;
+    localStorage.setItem(webDeviceKey, created);
+    return created;
+  } catch {
+    return "web-unknown";
+  }
+}
+
+/**
+ * The events store rejects an event without these fields. The app sends them
+ * on the verification link; a person who logged in on the website has none,
+ * so their events are labelled as coming from the web instead of being dropped.
+ */
+function webClientInfo() {
+  const deviceId = webDeviceId();
+  return {
+    device: {
+      platform: "web",
+      os_version: navigator.platform || "unknown",
+      device_model: "browser",
+      device_id: deviceId,
+      device_name: "browser",
+    },
+    app: { app_version: "web", app_build: "web", firebase_instance_id: deviceId },
+  };
+}
+
 export function buildVerificationEventBody(
   context: VerificationAnalyticsContext,
   { eventName, sessionId, extraParams }: {
@@ -64,14 +97,15 @@ export function buildVerificationEventBody(
     extraParams?: Record<string, unknown>;
   },
 ): VerificationEventBody {
+  const web = webClientInfo();
   return {
     event_name: eventName,
     event_timestamp: Date.now(),
     // session_id is set last so extra params cannot replace it.
     event_params: { ...extraParams, session_id: sessionId },
     user_properties: context.userProperties,
-    device_info: context.deviceInfo,
-    app_info: context.appInfo,
+    device_info: { ...web.device, ...context.deviceInfo },
+    app_info: { ...web.app, ...context.appInfo },
     ...(context.userId && { user_id: context.userId }),
   };
 }

@@ -14,13 +14,16 @@ type Option = { code: string; name: string };
 type Choices = { agencies: string[]; languages: Option[] };
 
 // Used when the option lists cannot be loaded, so the form still works.
-// An agency the backend does not recognise is filed under its default agency.
+// An agency the backend does not recognise is filed under its default agency,
+// but an inactive language code is rejected, so these are the active ones.
 const fallbackChoices: Choices = {
   agencies: ["Others", "Biffle"],
   languages: [
-    { code: "en", name: "English" },
     { code: "hi", name: "Hindi" },
-    { code: "other", name: "Others" },
+    { code: "ta", name: "Tamil" },
+    { code: "te", name: "Telugu" },
+    { code: "bn", name: "Bengali" },
+    { code: "kn", name: "Kannada" },
   ],
 };
 
