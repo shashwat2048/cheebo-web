@@ -3,6 +3,7 @@ import { EarningsAmount } from "@/components/earnings-amount";
 import { LockIcon, PhoneIcon, ShieldIcon } from "@/components/icons";
 import { LiveDot } from "@/components/live-visuals";
 import creatorPhoto from "../../public/images/marketing/creator-photo.png";
+import liveStreamPhoto from "../../public/images/marketing/live-stream-photo.png";
 import videoCallPhoto from "../../public/images/marketing/video-call-photo.png";
 
 /*
@@ -133,6 +134,58 @@ export function PrivacyVisual() {
       <p className="mt-3 flex items-center gap-2 px-1 text-xs leading-[1.45] font-medium text-white/75">
         <ShieldIcon className="size-4 shrink-0 text-lime" />
         On supported devices
+      </p>
+    </div>
+  );
+}
+
+const closingPortrait = "absolute aspect-square overflow-hidden rounded-full bg-plum ring-4 ring-white lg:ring-[6px]";
+const closingBubble = "absolute rounded-2xl rounded-bl-md shadow-[0_18px_40px_-18px_rgba(32,24,42,0.45)] motion-safe:animate-float";
+
+export function ClosingVisual() {
+  return (
+    <div aria-hidden="true" className="relative mx-auto h-[152px] w-full max-w-[340px] lg:mr-0 lg:h-[260px] lg:max-w-[420px]">
+      <div className={`${closingPortrait} top-3 left-0 w-[118px] lg:top-6 lg:w-[45%]`}>
+        <Image
+          src={creatorPhoto}
+          alt=""
+          fill
+          sizes="(min-width: 64rem) 189px, 118px"
+          className="object-cover object-[50%_18%]"
+        />
+      </div>
+      <div className={`${closingPortrait} top-0 left-[29%] w-[84px] lg:left-[40%] lg:w-[31%]`}>
+        <Image
+          src={videoCallPhoto}
+          alt=""
+          fill
+          sizes="(min-width: 64rem) 131px, 84px"
+          className="object-cover object-[50%_30%]"
+        />
+      </div>
+      <div className={`${closingPortrait} top-[52px] left-[49%] w-[96px] lg:top-[100px] lg:left-[62%] lg:w-[36%]`}>
+        <Image
+          src={liveStreamPhoto}
+          alt=""
+          fill
+          sizes="(min-width: 64rem) 152px, 96px"
+          className="object-cover object-[52%_30%]"
+        />
+      </div>
+      <p className={`${closingBubble} top-0 right-0 bg-lime px-3.5 py-2.5 text-sm leading-[1.3] font-medium text-ink lg:top-2`}>
+        Hello!
+      </p>
+      <p
+        className={`${closingBubble} bottom-0 left-[72px] flex items-center gap-1 bg-white px-3.5 py-3 lg:bottom-2 lg:left-[132px]`}
+        style={{ animationDelay: "-2.5s" }}
+      >
+        {[0, 1, 2].map((dot) => (
+          <span
+            key={dot}
+            className="size-1.5 rounded-full bg-purple motion-safe:animate-pulse"
+            style={{ animationDelay: `${dot * 0.2}s` }}
+          />
+        ))}
       </p>
     </div>
   );

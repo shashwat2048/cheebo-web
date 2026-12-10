@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { HomeHero } from "@/components/home-hero";
-import { CreatorStudioVisual, PrivacyVisual } from "@/components/home-visuals";
-import { TickChips } from "@/components/page-sections";
+import { ClosingVisual, CreatorStudioVisual, PrivacyVisual } from "@/components/home-visuals";
+import { Marker, TickChips } from "@/components/page-sections";
 import { ButtonLink, FaqList, Pill, SectionHeading } from "@/components/ui";
 import { homeFaqs } from "@/lib/site";
 import { PlatformStats } from "@/components/platform-stats";
@@ -108,14 +108,25 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-lavender">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-[18px] px-5 py-5 lg:py-20">
-          <h2 className="text-[36px] leading-[1.08] font-extrabold tracking-[-0.03em] text-balance lg:text-[56px]">
-            Your next hello is one tap away.
-          </h2>
-          <ButtonLink href="/download" size="lg">
-            Get it on Google Play
-          </ButtonLink>
+      <section className="relative isolate overflow-hidden bg-lavender">
+        <span
+          aria-hidden="true"
+          className="absolute -top-24 -right-16 -z-10 size-72 rounded-full bg-lime/60 blur-3xl lg:right-[6%] lg:size-96"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute -bottom-32 -left-16 -z-10 size-72 rounded-full bg-pink/80 blur-3xl lg:left-[30%] lg:size-80"
+        />
+        <div className="mx-auto grid max-w-6xl items-center gap-7 px-5 py-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12 lg:py-20">
+          <ClosingVisual />
+          <div className="flex flex-col items-start gap-6 lg:order-first">
+            <h2 className="isolate text-[34px] leading-[1.08] font-extrabold tracking-[-0.03em] text-balance lg:text-[52px]">
+              Your next hello is one tap <Marker>away.</Marker>
+            </h2>
+            <ButtonLink href="/download" size="lg" className="w-full text-center sm:w-auto">
+              Get it on Google Play
+            </ButtonLink>
+          </div>
         </div>
       </section>
     </main>
