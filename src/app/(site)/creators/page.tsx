@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CreatorHeroVisual } from "@/components/creator-visuals";
-import { FinalCta, GoodToKnow, Marker, NumberedCards, ShowcaseHero, TickChips } from "@/components/page-sections";
+import { FinalCta, GoodToKnow, Marker, NumberedCards, ShowcaseHero, StepsSection, TickChips } from "@/components/page-sections";
 import { PlatformStats } from "@/components/platform-stats";
-import { ButtonLink, Pill } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
 import { ChatPreview, LiveStreamPreview, VideoCallPreview } from "@/components/vibe-section";
 
 export const metadata: Metadata = {
@@ -14,52 +14,26 @@ export const metadata: Metadata = {
 const cta = { href: "/creators/apply", label: "Apply to become a creator" };
 
 const steps = [
-  { title: "Apply", copy: "Share your basic information and creator interests.", dot: "bg-lavender" },
-  { title: "Review", copy: "The team checks your application and eligibility.", dot: "bg-lime" },
-  { title: "Get started", copy: "Follow your onboarding instructions.", dot: "bg-pink" },
+  { title: "Apply", copy: "Share your basic information and creator interests." },
+  { title: "Review", copy: "The team checks your application and eligibility." },
+  { title: "Get started", copy: "Follow your onboarding instructions." },
 ] as const;
 
-/** The three steps: a stack of cards on phones, a row joined by a rail from md up. */
 function HowItWorks() {
   return (
-    <section id="how-it-works" className="scroll-mt-24 bg-cream">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-7 px-5 py-12 lg:gap-10 lg:py-20">
-        <Pill>How it works</Pill>
-        <h2 className="text-[32px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[46px]">
-          Apply. Get reviewed. Start connecting.
-        </h2>
-        <ol className="grid w-full gap-4 md:grid-cols-3 md:gap-5">
-          {steps.map((step, i) => (
-            <li key={step.title} className="flex gap-4 rounded-3xl bg-white p-5 md:flex-col md:gap-5 md:p-6">
-              <div className="flex items-center gap-3 max-md:items-start">
-                <span className={`grid size-11 shrink-0 place-items-center rounded-full text-base font-extrabold ${step.dot}`}>
-                  {i + 1}
-                </span>
-                {/* The rail to the next step, where the steps sit in a row. */}
-                {i < steps.length - 1 && (
-                  <span aria-hidden="true" className="hidden h-0.5 flex-1 rounded-full bg-lavender md:block" />
-                )}
-              </div>
-              <div className="flex flex-col gap-2 pb-1">
-                <h3 className="text-2xl leading-[1.1] font-extrabold">{step.title}</h3>
-                <p className="text-base leading-[1.45] text-muted">{step.copy}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div className="flex w-full flex-col items-start gap-4 sm:w-auto sm:flex-row sm:items-center sm:gap-6">
-          <ButtonLink href="/creators/apply" size="lg" className="w-full sm:w-auto">
-            Start creator application
-          </ButtonLink>
-          <p className="text-[15px] leading-[1.45] text-muted">
-            Already applied?{" "}
-            <Link href="/creators/verify" className="-my-3 inline-block py-3 font-bold text-purple hover:text-purple-hover">
-              Verify your identity
-            </Link>
-          </p>
-        </div>
+    <StepsSection id="how-it-works" label="How it works" title="Apply. Get reviewed. Start connecting." steps={steps}>
+      <div className="flex w-full flex-col items-start gap-4 sm:w-auto sm:flex-row sm:items-center sm:gap-6">
+        <ButtonLink href="/creators/apply" size="lg" className="w-full sm:w-auto">
+          Start creator application
+        </ButtonLink>
+        <p className="text-[15px] leading-[1.45] text-muted">
+          Already applied?{" "}
+          <Link href="/creators/verify" className="-my-3 inline-block py-3 font-bold text-purple hover:text-purple-hover">
+            Verify your identity
+          </Link>
+        </p>
       </div>
-    </section>
+    </StepsSection>
   );
 }
 

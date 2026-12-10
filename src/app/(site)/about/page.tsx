@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { AppPreview, AppPreviewRow, FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
+import { HeartIcon, ShieldIcon, StarIcon } from "@/components/icons";
+import { FinalCta, GoodToKnow, Marker, NumberedCards, ShowcaseHero } from "@/components/page-sections";
+import { AboutHeroVisual } from "@/components/page-visuals";
+import { ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: { absolute: "About Cheebo" },
@@ -11,27 +14,51 @@ const cta = { href: "/products", label: "Meet Cheebo" };
 export default function AboutPage() {
   return (
     <main>
-      <SplitHero
+      <ShowcaseHero
         label="The Cheebo story"
-        title={<>More human <span className="text-purple">than a feed.</span></>}
-        copy="We're building a social experience where conversations take centre stage. Connect with creators, discover people and find moments that feel real."
-        cta={cta}
-        preview={
-          <AppPreview subtitle="Connect your way">
-            <AppPreviewRow title="Video call" />
-            <AppPreviewRow title="Audio call" className="bg-lime" />
-            <AppPreviewRow title="Messages" className="bg-pink" />
-            <AppPreviewRow title="Live streams" />
-          </AppPreview>
+        title={
+          <>
+            More human{" "}
+            <span className="text-purple">
+              than a <Marker>feed.</Marker>
+            </span>
+          </>
         }
+        copy="We're building a social experience where conversations take centre stage. Connect with creators, discover people and find moments that feel real."
+        actions={
+          <>
+            <ButtonLink href={cta.href} size="lg">
+              {cta.label}
+            </ButtonLink>
+            <ButtonLink href="/creators" size="lg" tone="ghost">
+              For creators
+            </ButtonLink>
+          </>
+        }
+        visual={<AboutHeroVisual />}
       />
 
       <NumberedCards
         title="What we believe in."
         cards={[
-          { title: "Real connection", copy: "Make space for meaningful conversation.", className: "bg-lavender" },
-          { title: "Creator opportunity", copy: "Value creators' time and effort.", className: "bg-lime" },
-          { title: "Respect & privacy", copy: "Build a community that respects boundaries.", className: "bg-pink" },
+          {
+            title: "Real connection",
+            copy: "Make space for meaningful conversation.",
+            className: "bg-lavender",
+            icon: <HeartIcon />,
+          },
+          {
+            title: "Creator opportunity",
+            copy: "Value creators' time and effort.",
+            className: "bg-lime",
+            icon: <StarIcon />,
+          },
+          {
+            title: "Respect & privacy",
+            copy: "Build a community that respects boundaries.",
+            className: "bg-pink",
+            icon: <ShieldIcon />,
+          },
         ]}
       />
 

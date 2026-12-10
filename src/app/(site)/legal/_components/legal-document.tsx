@@ -33,7 +33,7 @@ export function LegalDocument({
   }));
 
   return (
-    <LegalLayout label={labels[slug]} title={page.title} lede={page.lede}>
+    <LegalLayout label={labels[slug]} title={page.title} lede={page.lede} current={`/legal/${slug}`}>
       {heading && (
         <h2 className="mb-6 text-[30px] leading-[1.1] font-extrabold tracking-[-0.03em] lg:text-[36px]">
           {heading}

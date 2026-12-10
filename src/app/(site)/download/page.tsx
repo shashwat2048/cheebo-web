@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { AppPreview, FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
-import { bifflePlayStore, GooglePlayIcon } from "@/components/google-play-link";
+import { bifflePlayStore } from "@/components/google-play-link";
+import { FinalCta, GoodToKnow, Marker, ShowcaseHero, StepsSection, TickChips } from "@/components/page-sections";
+import { DownloadHeroVisual } from "@/components/page-visuals";
 import { ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -15,32 +16,46 @@ export default function DownloadPage() {
 
   return (
     <main>
-      <SplitHero
+      <ShowcaseHero
         label="Get the app"
-        title={<>One tap closer to <span className="text-purple">your next hello.</span></>}
+        title={
+          <>
+            One tap closer to{" "}
+            <span className="text-purple">
+              your next <Marker>hello.</Marker>
+            </span>
+          </>
+        }
         copy="Download Cheebo from Google Play. Create a profile, discover creators and start connecting."
-        cta={cta}
-        preview={
-          <AppPreview subtitle="Download the app" decorative={false}>
-            <p className="text-[38px] leading-[1.1] font-extrabold tracking-[-0.03em] text-purple">Your next hello.</p>
-            <p className="text-lg leading-[1.45] font-bold">Available on Google Play</p>
-            <ButtonLink href={cta.href} size="lg" className="self-start">
-              <GooglePlayIcon />
+        actions={
+          <>
+            <ButtonLink href={cta.href} size="lg">
               {cta.label}
             </ButtonLink>
-            {!cheeboAppUrl && (
-              <p className="text-xs leading-[1.45] text-muted">Opens the Biffle listing on Google Play.</p>
-            )}
-          </AppPreview>
+            <ButtonLink href="/demo" size="lg" tone="ghost">
+              Take the tour
+            </ButtonLink>
+          </>
         }
-      />
+        visual={
+          <DownloadHeroVisual
+            href={cta.href}
+            label={cta.label}
+            note={cheeboAppUrl ? undefined : "Opens the Biffle listing on Google Play."}
+          />
+        }
+      >
+        <TickChips items={["Video and audio calls", "Chat", "Live streams"]} />
+      </ShowcaseHero>
 
-      <NumberedCards
+      <StepsSection
+        tone="white"
+        label="Get started"
         title="Get started in three steps."
-        cards={[
-          { title: "Install Cheebo", copy: "Open the Google Play listing.", className: "bg-lavender" },
-          { title: "Create your profile", copy: "Follow the in-app setup.", className: "bg-lime" },
-          { title: "Find a creator", copy: "Explore calls, chats and live streams.", className: "bg-pink" },
+        steps={[
+          { title: "Install Cheebo", copy: "Open the Google Play listing." },
+          { title: "Create your profile", copy: "Follow the in-app setup." },
+          { title: "Find a creator", copy: "Explore calls, chats and live streams." },
         ]}
       />
 

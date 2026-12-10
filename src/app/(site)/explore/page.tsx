@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";
-import {
-  AppPreview,
-  AppPreviewRow,
-  FinalCta,
-  GoodToKnow,
-  NumberedCards,
-  SplitHero,
-} from "@/components/page-sections";
+import { CoffeeIcon, GamepadIcon, MusicIcon } from "@/components/icons";
+import { FinalCta, GoodToKnow, Marker, NumberedCards, ShowcaseHero, TickChips } from "@/components/page-sections";
+import { ExploreHeroVisual } from "@/components/page-visuals";
 import { RefreshDiscovery } from "@/components/refresh-discovery";
-import { Portrait } from "@/components/ui";
+import { ButtonLink, Portrait } from "@/components/ui";
 import { BiffleError, getBiffleToken } from "@/lib/biffle";
 import { getCreators } from "@/lib/biffle-discovery";
 import creatorPhoto from "../../../../public/images/marketing/creator-photo.png";
@@ -103,26 +98,38 @@ function CreatorSection({ children }: { children: React.ReactNode }) {
 export default function ExplorePage() {
   return (
     <main>
-      <SplitHero
+      <ShowcaseHero
         label="Find your people"
-        title={<>Find creators who <span className="text-purple">get your vibe.</span></>}
-        copy="Discover interesting people, shared interests and fresh conversations. Find someone you'd love to talk to, then connect in the app."
-        cta={cta}
-        preview={
-          <AppPreview subtitle="Discover creators">
-            <AppPreviewRow title="Music & culture" caption="Find creators in the app" />
-            <AppPreviewRow title="Everyday conversations" caption="Find creators in the app" className="bg-lime" />
-            <AppPreviewRow title="Gaming & hobbies" caption="Find creators in the app" className="bg-pink" />
-          </AppPreview>
+        title={
+          <>
+            Find creators who{" "}
+            <span className="text-purple">
+              get your <Marker>vibe.</Marker>
+            </span>
+          </>
         }
-      />
+        copy="Discover interesting people, shared interests and fresh conversations. Find someone you'd love to talk to, then connect in the app."
+        actions={
+          <>
+            <ButtonLink href={cta.href} size="lg">
+              {cta.label}
+            </ButtonLink>
+            <ButtonLink href="/products" size="lg" tone="ghost">
+              See the features
+            </ButtonLink>
+          </>
+        }
+        visual={<ExploreHeroVisual />}
+      >
+        <TickChips items={["Music & culture", "Everyday life", "Gaming & hobbies"]} />
+      </ShowcaseHero>
 
       <NumberedCards
         title="There's a conversation for everyone."
         cards={[
-          { title: "Music & culture", copy: "Talk about the artists, shows and trends you love.", className: "bg-lavender" },
-          { title: "Everyday life", copy: "Connect over the little things and big ideas.", className: "bg-lime" },
-          { title: "Gaming & hobbies", copy: "Find creators who share your interests.", className: "bg-pink" },
+          { title: "Music & culture", copy: "Talk about the artists, shows and trends you love.", className: "bg-lavender", icon: <MusicIcon /> },
+          { title: "Everyday life", copy: "Connect over the little things and big ideas.", className: "bg-lime", icon: <CoffeeIcon /> },
+          { title: "Gaming & hobbies", copy: "Find creators who share your interests.", className: "bg-pink", icon: <GamepadIcon /> },
         ]}
         after={
           <div className="grid grid-cols-3 gap-2.5 rounded-3xl bg-lavender p-2.5">

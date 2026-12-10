@@ -1,7 +1,16 @@
-import Image from "next/image";
-import coin from "../../../../public/images/cheebo_coin.png";
 import type { Metadata } from "next";
-import { FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
+import { ChatIcon, PhoneIcon, VideoIcon } from "@/components/icons";
+import {
+  FinalCta,
+  GoodToKnow,
+  Marker,
+  NumberedCards,
+  ShowcaseHero,
+  StepsSection,
+  TickChips,
+} from "@/components/page-sections";
+import { CoinsHeroVisual } from "@/components/page-visuals";
+import { ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Pricing and coins",
@@ -10,44 +19,64 @@ export const metadata: Metadata = {
 
 const cta = { href: "/coins", label: "View coin packs" };
 
-function CoinsPreview() {
-  return (
-    <div className="rounded-[30px] bg-lavender p-6" aria-hidden="true">
-      <div className="flex min-h-[260px] flex-col rounded-3xl bg-white p-6 lg:min-h-[390px]">
-        <p className="text-xs leading-[1.45] font-bold text-purple lg:text-sm">CHEEBO COINS</p>
-        <p className="mt-5 text-[34px] leading-[1.15] font-extrabold tracking-[-0.03em] lg:text-[44px]">
-          Your conversations.
-          <span className="block text-purple">Your choice.</span>
-        </p>
-        <div className="relative mt-auto flex items-end justify-end pt-6 pr-2">
-          <Image src={coin} alt="" sizes="6rem" className="-mr-5 mb-1 h-auto w-16 -rotate-12 lg:w-24" />
-          <Image src={coin} alt="" sizes="11rem" className="h-auto w-28 rotate-6 lg:w-44" />
-        </div>
-        <p className="pt-4 text-[15px] leading-[1.45] text-muted">
-          Choose a coin pack. See the total before paying.
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export default function PricingPage() {
   return (
     <main>
-      <SplitHero
+      <ShowcaseHero
         label="Pay as you talk"
-        title={<>Simple, <span className="text-purple">pay-as-you-talk</span> pricing.</>}
+        title={
+          <>
+            Simple, <span className="text-purple">pay-as-you-talk</span> <Marker>pricing.</Marker>
+          </>
+        }
         copy="Choose how you connect and see applicable coin rates in the app before starting."
-        cta={cta}
-        preview={<CoinsPreview />}
-      />
+        actions={
+          <>
+            <ButtonLink href={cta.href} size="lg">
+              {cta.label}
+            </ButtonLink>
+            <ButtonLink href="#how-coins-work" size="lg" tone="ghost">
+              How coins work
+            </ButtonLink>
+          </>
+        }
+        visual={<CoinsHeroVisual />}
+      >
+        <TickChips items={["Browsing is free", "Rate shown before you start", "Total shown before you pay"]} />
+      </ShowcaseHero>
 
       <NumberedCards
         title="Choose how you connect."
         cards={[
-          { title: "Chat", copy: "Any coin rate is shown in the app before you start.", className: "bg-lavender" },
-          { title: "Audio call", copy: "Coins per minute · see the rate in the app before you start.", className: "bg-pink" },
-          { title: "Video call", copy: "Coins per minute · see the rate in the app before you start.", className: "bg-lime" },
+          {
+            title: "Chat",
+            copy: "Any coin rate is shown in the app before you start.",
+            className: "bg-lavender",
+            icon: <ChatIcon />,
+          },
+          {
+            title: "Audio call",
+            copy: "Coins per minute · see the rate in the app before you start.",
+            className: "bg-pink",
+            icon: <PhoneIcon />,
+          },
+          {
+            title: "Video call",
+            copy: "Coins per minute · see the rate in the app before you start.",
+            className: "bg-lime",
+            icon: <VideoIcon />,
+          },
+        ]}
+      />
+
+      <StepsSection
+        id="how-coins-work"
+        label="How coins work"
+        title="Pick a pack. Check the rate. Start talking."
+        steps={[
+          { title: "Choose a coin pack", copy: "See the total before paying." },
+          { title: "Check the rate", copy: "The coin rate is shown in the app before you start." },
+          { title: "Start talking", copy: "Eligible private calls use coins. Browsing is free." },
         ]}
       />
 

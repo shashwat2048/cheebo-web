@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
+import { CardIcon, ChatIcon, DownloadIcon, ShieldIcon, StarIcon, UserIcon } from "@/components/icons";
 import { BandHero } from "@/components/page-sections";
 import { ButtonLink, fieldClass } from "@/components/ui";
 
 const topics = [
-  { title: "Getting started", copy: "How do I download Cheebo? How do I set up my profile?", href: "/download" },
-  { title: "Calls & messages", copy: "How do I find creators? What if my call disconnects?", href: "/products" },
-  { title: "Payments & refunds", copy: "How do I check a payment or request help with a transaction?", href: "/legal/refunds" },
-  { title: "Creators & earnings", copy: "How do I apply? Where can I view my earnings?", href: "/creators" },
-  { title: "Safety & privacy", copy: "How can I report behaviour or manage my privacy?", href: "/safety" },
-  { title: "Account settings", copy: "How can I update or delete my account?", href: "/legal/account-deletion" },
+  { title: "Getting started", Icon: DownloadIcon, copy: "How do I download Cheebo? How do I set up my profile?", href: "/download" },
+  { title: "Calls & messages", Icon: ChatIcon, copy: "How do I find creators? What if my call disconnects?", href: "/products" },
+  { title: "Payments & refunds", Icon: CardIcon, copy: "How do I check a payment or request help with a transaction?", href: "/legal/refunds" },
+  { title: "Creators & earnings", Icon: StarIcon, copy: "How do I apply? Where can I view my earnings?", href: "/creators" },
+  { title: "Safety & privacy", Icon: ShieldIcon, copy: "How can I report behaviour or manage my privacy?", href: "/safety" },
+  { title: "Account settings", Icon: UserIcon, copy: "How can I update or delete my account?", href: "/legal/account-deletion" },
 ] as const;
 
 export function HelpCentre() {
@@ -55,8 +56,16 @@ export function HelpCentre() {
                 <li key={topic.title}>
                   <Link
                     href={topic.href}
-                    className="flex h-full flex-col gap-3 rounded-[20px] bg-cream p-[22px] transition hover:bg-lavender"
+                    className="group flex h-full flex-col gap-3 rounded-[20px] bg-cream p-[22px] transition hover:bg-lavender"
                   >
+                    <span className="flex items-center justify-between gap-3">
+                      <span className="grid size-11 place-items-center rounded-full bg-white text-purple">
+                        <topic.Icon />
+                      </span>
+                      <span aria-hidden="true" className="text-xl font-bold text-purple transition-transform group-hover:translate-x-1">
+                        →
+                      </span>
+                    </span>
                     <span className="text-[23px] leading-[1.1] font-extrabold">{topic.title}</span>
                     <span className="text-base leading-[1.45] text-muted">{topic.copy}</span>
                   </Link>

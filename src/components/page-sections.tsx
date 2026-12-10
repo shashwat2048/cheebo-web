@@ -3,48 +3,13 @@ import { ButtonLink, Pill } from "@/components/ui";
 
 /*
  * Building blocks shared by the inner marketing pages (Explore, Features, Live,
- * Pricing, Help, Contact, legal). Sizes follow the Figma 1440 / 390 frames:
- * 80px section padding on desktop, 20px on mobile.
+ * Pricing, Help, Contact, legal): heroes, numbered cards, steps and closing bands.
  */
 
 const container = "mx-auto max-w-6xl px-5 py-5 lg:py-20";
 
 /** icon renders before the label, e.g. a store logo. */
 export type Cta = { href: string; label: string; icon?: ReactNode };
-
-/** Cream hero with copy on the left and a product preview on the right. */
-export function SplitHero({
-  label,
-  title,
-  copy,
-  cta,
-  preview,
-}: {
-  label: string;
-  title: ReactNode;
-  copy: ReactNode;
-  cta: Cta;
-  preview: ReactNode;
-}) {
-  return (
-    <section className="bg-cream">
-      <div className={`${container} grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10`}>
-        <div className="flex flex-col items-start gap-6 lg:gap-5">
-          <Pill>{label}</Pill>
-          <h1 className="text-[38px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[48px] xl:text-[56px]">
-            {title}
-          </h1>
-          <p className="text-base leading-[1.45] text-muted lg:text-xl lg:leading-[1.45]">{copy}</p>
-          <ButtonLink href={cta.href} size="lg">
-            {cta.icon}
-            {cta.label}
-          </ButtonLink>
-        </div>
-        {preview}
-      </div>
-    </section>
-  );
-}
 
 /** Lime marker stroke under a word or two of a headline. The headline needs the `isolate` class. */
 export function Marker({ children }: { children: ReactNode }) {
@@ -123,8 +88,11 @@ export function BandHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="bg-lavender">
-      <div className={`${container} flex flex-col items-start gap-[18px]`}>
+    <section className="relative isolate overflow-hidden bg-lavender">
+      {/* Soft colour blobs, as on the product heroes. */}
+      <span aria-hidden="true" className="absolute -top-24 right-[-4rem] -z-10 size-72 rounded-full bg-lime/60 blur-3xl lg:right-[8%] lg:size-96" />
+      <span aria-hidden="true" className="absolute -bottom-32 right-[20%] -z-10 hidden size-80 rounded-full bg-pink/80 blur-3xl lg:block" />
+      <div className={`${container} flex flex-col items-start gap-[18px] max-lg:py-8`}>
         <Pill tone="white">{label}</Pill>
         <h1 className="text-[38px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[62px]">
           {title}
@@ -143,6 +111,8 @@ export type NumberedCard = {
   copy: ReactNode;
   className: string;
   media?: ReactNode;
+  /** Small icon shown in a white circle opposite the number. */
+  icon?: ReactNode;
 };
 
 /** White section with a headline and numbered colour cards. */
@@ -170,7 +140,14 @@ export function NumberedCards({
         >
           {cards.map((card, i) => (
             <li key={card.title} className={`flex flex-col gap-3.5 rounded-3xl p-6 ${card.className}`}>
-              <Pill tone="white">{String(i + 1).padStart(2, "0")}</Pill>
+              <div className="flex items-center justify-between gap-3">
+                <Pill tone="white">{String(i + 1).padStart(2, "0")}</Pill>
+                {card.icon && (
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-purple">
+                    {card.icon}
+                  </span>
+                )}
+              </div>
               <h3 className="text-2xl leading-[1.1] font-extrabold">{card.title}</h3>
               <p className="text-base leading-[1.45] text-muted">{card.copy}</p>
               {card.media && <div className="mt-auto">{card.media}</div>}
@@ -178,6 +155,68 @@ export function NumberedCards({
           ))}
         </ol>
         {after}
+      </div>
+    </section>
+  );
+}
+
+export type Step = { title: string; copy: ReactNode };
+
+const stepDots = ["bg-lavender", "bg-lime", "bg-pink"];
+
+/**
+ * Numbered steps: a stack of cards on phones, a row joined by a rail
+ * from md up. Children sit under the steps (a button, a follow-up link).
+ */
+export function StepsSection({
+  id,
+  label,
+  title,
+  steps,
+  tone = "cream",
+  children,
+}: {
+  id?: string;
+  label: string;
+  title: string;
+  steps: readonly Step[];
+  /** The section colour; the step cards take the other one. */
+  tone?: "cream" | "white";
+  children?: ReactNode;
+}) {
+  const white = tone === "white";
+  return (
+    <section id={id} className={`scroll-mt-24 ${white ? "bg-white" : "bg-cream"}`}>
+      <div className="mx-auto flex max-w-6xl flex-col items-start gap-7 px-5 py-12 lg:gap-10 lg:py-20">
+        <Pill>{label}</Pill>
+        <h2 className="text-[32px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[46px]">
+          {title}
+        </h2>
+        <ol className="grid w-full gap-4 md:grid-cols-3 md:gap-5">
+          {steps.map((step, i) => (
+            <li
+              key={step.title}
+              className={`flex gap-4 rounded-3xl p-5 md:flex-col md:gap-5 md:p-6 ${white ? "bg-cream" : "bg-white"}`}
+            >
+              <div className="flex items-center gap-3 max-md:items-start">
+                <span
+                  className={`grid size-11 shrink-0 place-items-center rounded-full text-base font-extrabold ${stepDots[i % stepDots.length]}`}
+                >
+                  {i + 1}
+                </span>
+                {/* The rail to the next step, where the steps sit in a row. */}
+                {i < steps.length - 1 && (
+                  <span aria-hidden="true" className="hidden h-0.5 flex-1 rounded-full bg-lavender md:block" />
+                )}
+              </div>
+              <div className="flex flex-col gap-2 pb-1">
+                <h3 className="text-2xl leading-[1.1] font-extrabold">{step.title}</h3>
+                <p className="text-base leading-[1.45] text-muted">{step.copy}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {children}
       </div>
     </section>
   );
@@ -220,57 +259,5 @@ export function FinalCta({
         </ButtonLink>
       </div>
     </section>
-  );
-}
-
-/** Lavender panel that mimics the app: a "cheebo." top bar, then rows. */
-export function AppPreview({
-  subtitle,
-  children,
-  decorative = true,
-}: {
-  subtitle: string;
-  children: ReactNode;
-  /** Set to false when the panel holds a real link or other content people should reach. */
-  decorative?: boolean;
-}) {
-  return (
-    <div className="flex flex-col gap-3.5 rounded-[30px] bg-lavender p-6" aria-hidden={decorative || undefined}>
-      <div className="flex flex-col gap-2 rounded-[18px] bg-white p-4">
-        <p className="text-[30px] leading-[1.1] font-extrabold text-purple">cheebo.</p>
-        <p className="text-base leading-[1.45] font-bold">{subtitle}</p>
-      </div>
-      {children}
-    </div>
-  );
-}
-
-export function AppPreviewRow({
-  title,
-  caption,
-  className = "bg-white",
-  children,
-}: {
-  title: string;
-  caption?: string;
-  className?: string;
-  children?: ReactNode;
-}) {
-  return (
-    <div className={`flex flex-col ${caption ? "gap-2 rounded-[18px] p-4" : "gap-1.5 rounded-2xl p-[15px]"} ${className}`}>
-      <p className="text-lg leading-[1.45] font-bold">{title}</p>
-      {caption && <p className="text-xs leading-[1.45] text-muted">{caption}</p>}
-      {children}
-    </div>
-  );
-}
-
-/** White row with a tick, for the "Privacy controls" style previews. */
-export function AppPreviewCheck({ children }: { children: ReactNode }) {
-  return (
-    <p className="rounded-2xl bg-white p-[15px] text-[15px] leading-[1.45] font-bold">
-      <span aria-hidden="true">✓ </span>
-      {children}
-    </p>
   );
 }

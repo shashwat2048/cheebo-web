@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { AppPreview, AppPreviewCheck, FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
+import { FlagIcon, LockIcon, ShieldIcon } from "@/components/icons";
+import { FinalCta, GoodToKnow, Marker, NumberedCards, ShowcaseHero } from "@/components/page-sections";
+import { SafetyHeroVisual } from "@/components/page-visuals";
+import { ButtonLink } from "@/components/ui";
 import { SafetyPolicy } from "@/components/safety-policy";
 import { policies } from "@/constants/policies";
 
@@ -15,17 +18,31 @@ export default function SafetyPage() {
 
   return (
     <main>
-      <SplitHero
+      <ShowcaseHero
         label="Privacy comes first"
-        title={<>Good vibes need <span className="text-purple">safe spaces.</span></>}
+        title={
+          <>
+            Good vibes need{" "}
+            <span className="text-purple">
+              safe <Marker>spaces.</Marker>
+            </span>
+          </>
+        }
         copy="Cheebo is designed with privacy in mind. In-call screenshots and screen recording are restricted on supported devices."
-        cta={cta}
-        preview={
-          <AppPreview subtitle="Privacy controls">
-            <AppPreviewCheck>In-call screen capture restrictions</AppPreviewCheck>
-            <AppPreviewCheck>Choose when to connect</AppPreviewCheck>
-            <AppPreviewCheck>Report unwanted behaviour</AppPreviewCheck>
-          </AppPreview>
+        actions={
+          <>
+            <ButtonLink href={cta.href} size="lg">
+              {cta.label}
+            </ButtonLink>
+            <ButtonLink href="#safety-policy" size="lg" tone="ghost">
+              Read the safety policy
+            </ButtonLink>
+          </>
+        }
+        visual={
+          <SafetyHeroVisual
+            points={["In-call screen capture restrictions", "Choose when to connect", "Report unwanted behaviour"]}
+          />
         }
       />
 
@@ -36,16 +53,19 @@ export default function SafetyPage() {
             title: "Screen capture restrictions",
             copy: "Supported devices restrict in-call screenshots and screen recording.",
             className: "bg-lavender",
+            icon: <LockIcon />,
           },
           {
             title: "Respect boundaries",
             copy: "Never share personal information you aren't comfortable sharing.",
             className: "bg-lime",
+            icon: <ShieldIcon />,
           },
           {
             title: "Speak up",
             copy: "Use available reporting and blocking tools to flag unwanted behaviour.",
             className: "bg-pink",
+            icon: <FlagIcon />,
           },
         ]}
       />
@@ -57,7 +77,7 @@ export default function SafetyPage() {
           <div className="max-w-[900px]">
             <h2
               id="safety-policy"
-              className="text-[32px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[46px]"
+              className="scroll-mt-28 text-[32px] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[46px]"
             >
               {policy.title}
             </h2>
