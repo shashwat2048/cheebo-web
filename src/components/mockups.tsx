@@ -1,33 +1,7 @@
 import Image from "next/image";
 import creatorPortrait from "../../public/images/marketing/creator-portrait.png";
 import liveStream from "../../public/images/marketing/live-stream.png";
-import videoCall from "../../public/images/marketing/video-call.png";
 import voiceCall from "../../public/images/marketing/voice-call.png";
-
-export function CallCard() {
-  return (
-    <div className="rounded-[28px] bg-lavender p-5">
-      <h3 className="text-2xl font-semibold tracking-tight">Video calls</h3>
-      <p className="mt-1 text-sm text-muted">See the person, not the timeline.</p>
-      <div className="relative mt-4 text-white">
-        <Image
-          src={videoCall}
-          alt="Person wearing headphones on a video call"
-          sizes="(min-width: 72rem) 33rem, (min-width: 48rem) 46vw, calc(100vw - 5rem)"
-          className="h-auto w-full"
-        />
-        <span className="absolute top-3 left-3 rounded-full bg-ink/75 px-3 py-1 text-xs">
-          Private call
-        </span>
-        <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-full bg-ink/75 px-4 py-2 text-xs backdrop-blur">
-          <span>Mic</span>
-          <span>Video</span>
-          <span>End</span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function ChatCard() {
   return (

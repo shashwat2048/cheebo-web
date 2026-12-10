@@ -1,14 +1,8 @@
 import Image from "next/image";
 import homeHero from "../../../public/images/marketing/home-hero.png";
-import {
-  AudioCard,
-  CallCard,
-  ChatCard,
-  CreatorPortrait,
-  EarningsCard,
-  LiveCard,
-} from "@/components/mockups";
+import { CreatorPortrait, EarningsCard } from "@/components/mockups";
 import { ButtonLink, Eyebrow, FaqList } from "@/components/ui";
+import { VibeSection } from "@/components/vibe-section";
 
 export default function Home() {
   return (
@@ -41,17 +35,7 @@ export default function Home() {
         />
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-20">
-        <h2 className="max-w-xl text-4xl font-semibold tracking-tight sm:text-5xl">
-          Closer than a follow.
-        </h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <CallCard />
-          <ChatCard />
-          <AudioCard />
-          <LiveCard />
-        </div>
-      </section>
+      <VibeSection />
 
       <section className="bg-ink text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-[1.1fr_0.9fr]">
