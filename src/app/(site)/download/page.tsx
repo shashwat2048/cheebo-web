@@ -4,7 +4,7 @@ import { bifflePlayStore, GooglePlayIcon } from "@/components/google-play-link";
 import { ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Download",
+  title: "Download the app",
   description: "Download Cheebo from Google Play. Create a profile, discover creators and start connecting.",
 };
 

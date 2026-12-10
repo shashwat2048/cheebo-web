@@ -18,7 +18,7 @@ import liveStreamPhoto from "../../../../public/images/marketing/live-stream-pho
 import videoCallPhoto from "../../../../public/images/marketing/video-call-photo.png";
 
 export const metadata: Metadata = {
-  title: "Explore",
+  title: "Explore creators",
   description: "Discover interesting people, shared interests and fresh conversations on Cheebo.",
 };
 

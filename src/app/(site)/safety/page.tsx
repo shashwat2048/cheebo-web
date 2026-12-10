@@ -4,7 +4,7 @@ import { SafetyPolicy } from "@/components/safety-policy";
 import { policies } from "@/constants/policies";
 
 export const metadata: Metadata = {
-  title: "Safety",
+  title: "Safety and privacy",
   description: "Cheebo is designed with privacy in mind. In-call screenshots and screen recording are restricted on supported devices.",
 };
 

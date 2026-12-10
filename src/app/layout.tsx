@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { contact } from "@/constants/contact";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -11,8 +12,12 @@ const geistSans = localFont({
 });
 
 const siteUrl = getSiteUrl();
-const appIcon = { url: "/images/cheebo-icon.png", type: "image/png" };
 
+/**
+ * Site-wide defaults. Pages set only `title` and `description`; Open Graph and
+ * Twitter tags inherit both. Share images come from the `opengraph-image.jpg`
+ * files next to this layout and in the route folders (scripts/share-images).
+ */
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   applicationName: "Cheebo",
@@ -23,23 +28,20 @@ export const metadata: Metadata = {
   description:
     "Connect one-on-one with creators through private video calls, audio calls, and chat, or join their live streams on Cheebo.",
   alternates: siteUrl ? { canonical: "./" } : undefined,
-  icons: { apple: appIcon },
+  creator: "Cheebo",
+  publisher: contact.company,
+  appleWebApp: { title: "Cheebo" },
   openGraph: {
     type: "website",
     siteName: "Cheebo",
+    locale: "en_IN",
     ...(siteUrl && { url: "./" }),
-    images: [
-      {
-        url: "/images/cheebo-share.jpg",
-        width: 1200,
-        height: 630,
-        type: "image/jpeg",
-        alt: "Cheebo logo",
-      },
-    ],
   },
   twitter: { card: "summary_large_image" },
 };
+
+/** Tints the mobile browser bar to match the cream page header. */
+export const viewport: Viewport = { themeColor: "#faf7f0" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

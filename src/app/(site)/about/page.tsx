@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AppPreview, AppPreviewRow, FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
 
 export const metadata: Metadata = {
-  title: "About us",
+  title: { absolute: "About Cheebo" },
   description: "We're building a social experience where conversations take centre stage.",
 };
 

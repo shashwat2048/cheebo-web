@@ -3,6 +3,7 @@ import { CreatorEarningsPreview, SafetyPreview } from "@/components/mockups";
 import { ButtonLink, FaqList, Pill, SectionHeading } from "@/components/ui";
 import { homeFaqs } from "@/lib/site";
 import { PlatformStats } from "@/components/platform-stats";
+import { StructuredData } from "@/components/structured-data";
 import { VibeSection } from "@/components/vibe-section";
 
 const steps = [
@@ -17,6 +18,7 @@ const showStats = false;
 export default function Home() {
   return (
     <main>
+      <StructuredData />
       <HomeHero />
 
       {showStats && <PlatformStats />}

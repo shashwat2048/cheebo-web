@@ -5,8 +5,8 @@ import { SupportForm } from "@/components/support-form";
 import { contact } from "@/constants/contact";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Need a hand with Cheebo? Send a message to the team.",
+  title: "Contact support",
+  description: "Need a hand with Cheebo? Send a message to the team, or reach us by email or phone.",
 };
 
 const heading = "text-[29px] leading-[1.1] font-extrabold tracking-[-0.03em] lg:text-[40px]";

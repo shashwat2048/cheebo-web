@@ -1,0 +1,207 @@
+<!doctype html>
+<!--
+  Link-preview card (1200×630) for one page of the site.
+  Open as template.html?v=<variant>; build.sh screenshots every variant.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: Geist;
+    src: url("../../src/app/fonts/geist-latin.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  :root {
+    --cream: #faf7f0; --ink: #20182a; --muted: #655c70; --purple: #6334da;
+    --lavender: #e6dbff; --lime: #ddf59d; --pink: #ffdad7; --stroke: #e4dfd9;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Geist, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .blob { position: absolute; border-radius: 50%; }
+  .blob.pink { left: -150px; bottom: -230px; width: 420px; height: 420px; background: var(--pink); }
+  .blob.lime { left: 470px; top: -150px; width: 230px; height: 230px; background: var(--lime); }
+
+  .copy {
+    position: absolute; left: 64px; top: 52px; bottom: 54px; width: 590px;
+    display: flex; flex-direction: column;
+  }
+  .logo { width: 221px; height: 68px; margin-left: -4px; }
+  h1 {
+    margin-top: auto;
+    font-size: 66px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em;
+  }
+  h1 .hl { color: var(--purple); }
+  h1 .mark { position: relative; display: inline-block; z-index: 0; }
+  h1 .mark::after {
+    content: ""; position: absolute; z-index: -1;
+    left: 0; right: 0; bottom: 0.06em; height: 0.3em;
+    border-radius: 999px; background: var(--lime);
+  }
+  .sub {
+    margin-top: 22px; max-width: 540px;
+    font-size: 27px; line-height: 1.38; color: var(--muted);
+  }
+  .chips { display: flex; gap: 10px; margin-top: auto; }
+  .chip {
+    padding: 10px 20px; border-radius: 999px;
+    background: #fff; border: 1.5px solid var(--stroke);
+    font-size: 21px; line-height: 1.2; font-weight: 600; white-space: nowrap;
+  }
+
+  .visual {
+    position: absolute; right: 44px; top: 44px; bottom: 44px; width: 460px;
+    border-radius: 44px; overflow: hidden; background: var(--lavender);
+  }
+  .visual > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .visual.hero { background: none; border-radius: 0; overflow: visible; right: 36px; width: 500px; }
+  .visual.hero > img { object-fit: contain; }
+
+  .badge {
+    position: absolute; left: 24px; top: 24px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 20px; border-radius: 999px;
+    background: #1e1730; color: #fff;
+    font-size: 21px; font-weight: 600;
+  }
+  .badge::before { content: ""; width: 13px; height: 13px; border-radius: 50%; background: #fff; }
+  .badge.live { background: #ff6a4d; color: var(--ink); font-weight: 800; letter-spacing: 0.02em; }
+  .badge.live::before { background: var(--ink); }
+  .caption {
+    position: absolute; left: 24px; right: 24px; bottom: 24px;
+    padding: 18px 24px; border-radius: 26px;
+    background: #1e1730; color: #fff;
+  }
+  .caption b { display: block; font-size: 24px; font-weight: 700; }
+  .caption span { display: block; margin-top: 4px; font-size: 19px; color: rgb(255 255 255 / 0.72); }
+
+  .panel { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 40px; }
+  .panel .circle { position: absolute; right: -90px; top: -90px; width: 300px; height: 300px; border-radius: 50%; background: #cdb9ff; }
+  .panel .circle.low { right: auto; top: auto; left: -110px; bottom: -120px; background: #d9caff; }
+  .panel h2 { position: relative; margin-bottom: 6px; font-size: 21px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple); }
+  .row {
+    position: relative; display: flex; align-items: center; gap: 16px;
+    padding: 20px 22px; border-radius: 24px; background: #fff;
+    font-size: 24px; line-height: 1.25; font-weight: 700;
+  }
+  .row.lime { background: var(--lime); }
+  .row.pink { background: var(--pink); }
+  .row small { display: block; margin-top: 3px; font-size: 18px; font-weight: 500; color: var(--muted); }
+  .tick {
+    flex: none; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--purple) center / 18px no-repeat
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E");
+  }
+  .coins { position: relative; height: 190px; margin-bottom: 4px; }
+  .coins img { position: absolute; filter: drop-shadow(0 14px 18px rgb(99 52 218 / 0.25)); }
+  .coins img:nth-child(1) { left: 54px; top: 0; width: 190px; }
+  .coins img:nth-child(2) { left: 196px; top: 54px; width: 136px; transform: rotate(14deg); }
+</style>
+</head>
+<body>
+  <div class="blob pink"></div>
+  <div class="blob lime"></div>
+  <div class="copy">
+    <img class="logo" src="../../public/images/cheebo-logo-transparent.png" alt="">
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="visual" id="visual"></div>
+
+<script>
+  const img = "../../public/images/";
+  const photo = (file, position, extra = "") =>
+    `<img src="${img}marketing/${file}" alt="" style="object-position:${position}">${extra}`;
+  const rows = (heading, items) =>
+    `<div class="panel"><div class="circle"></div><div class="circle low"></div><h2>${heading}</h2>${items.join("")}</div>`;
+  const check = (text) => `<div class="row"><span class="tick"></span>${text}</div>`;
+  const topic = (title, tone = "") => `<div class="row ${tone}"><div>${title}<small>Find creators in the app</small></div></div>`;
+
+  // Headlines and copy mirror each page's hero.
+  const variants = {
+    home: {
+      title: `Beyond the feed.<br><span class="hl">Into the <span class="mark">conversation.</span></span>`,
+      sub: "Private video calls, voice calls, chat and live streams with creators.",
+      chips: ["Video", "Voice", "Chat", "Live"],
+      visualClass: "hero",
+      visual: `<img src="${img}marketing/home-hero.png" alt="">`,
+    },
+    creators: {
+      title: `Good conversations.<br><span class="hl">Real earning <span class="mark">potential.</span></span>`,
+      sub: "Talk to your audience and earn through eligible interactions.",
+      chips: ["For creators"],
+      size: 58,
+      visual: photo("creator-photo.png", "50% 18%",
+        `<div class="caption"><b>Become a Cheebo creator</b><span>Bring your personality. We'll bring the platform.</span></div>`),
+    },
+    live: {
+      title: `The good vibes<br>are <span class="hl mark">live.</span>`,
+      sub: "Drop into live streams, discover creators and share moments as they happen.",
+      chips: ["Live streams", "Real-time chat"],
+      visual: photo("live-stream-photo.png", "50% 50%", `<div class="badge live">LIVE</div>`),
+    },
+    products: {
+      title: `Your conversation.<br><span class="hl">Your <span class="mark">way.</span></span>`,
+      sub: "Video, audio, chat or live. Connect the way you feel most comfortable.",
+      chips: ["Video", "Voice", "Chat", "Live"],
+      size: 62,
+      visual: photo("video-call-photo.png", "52% 50%", `<div class="badge">Private call</div>`),
+    },
+    explore: {
+      title: `Find creators who<br><span class="hl">get your <span class="mark">vibe.</span></span>`,
+      sub: "Discover interesting people, shared interests and fresh conversations.",
+      chips: ["Explore creators"],
+      visual: rows("Discover creators", [
+        topic("Music &amp; culture"),
+        topic("Everyday conversations", "lime"),
+        topic("Gaming &amp; hobbies", "pink"),
+      ]),
+    },
+    pricing: {
+      title: `Simple,<br><span class="hl mark">pay-as-you-talk</span><br>pricing.`,
+      sub: "Eligible private calls use Cheebo coins, and you see the rate first.",
+      chips: ["Chat", "Audio call", "Video call"],
+      visual: `<div class="panel"><div class="circle"></div><div class="circle low"></div>
+        <div class="coins"><img src="${img}cheebo_coin.png" alt=""><img src="${img}cheebo_coin.png" alt=""></div>
+        <div class="row"><span class="tick"></span>See the rate before you start</div>
+        <div class="row"><span class="tick"></span>Browsing is free</div></div>`,
+    },
+    safety: {
+      title: `Good vibes need<br><span class="hl mark">safe spaces.</span>`,
+      sub: "Cheebo is designed with privacy in mind, so you choose when and how to connect.",
+      chips: ["Safety", "Privacy"],
+      visual: rows("Privacy controls", [
+        check("In-call screen capture restrictions"),
+        check("Choose when to connect"),
+        check("Report unwanted behaviour"),
+      ]),
+    },
+    download: {
+      title: `One tap closer to<br><span class="hl">your next <span class="mark">hello.</span></span>`,
+      sub: "Get the app, create a profile, discover creators and start connecting.",
+      chips: ["Available on Google Play"],
+      visualClass: "hero",
+      visual: `<img src="${img}marketing/home-hero.png" alt="">`,
+    },
+  };
+
+  const v = variants[new URLSearchParams(location.search).get("v") || "home"];
+  const title = document.getElementById("title");
+  title.innerHTML = v.title;
+  if (v.size) title.style.fontSize = `${v.size}px`;
+  document.getElementById("sub").textContent = v.sub;
+  document.getElementById("chips").innerHTML = v.chips.map((c) => `<span class="chip">${c}</span>`).join("");
+  const visual = document.getElementById("visual");
+  if (v.visualClass) visual.classList.add(v.visualClass);
+  visual.innerHTML = v.visual;
+</script>
+</body>
+</html>

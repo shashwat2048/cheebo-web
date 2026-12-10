@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { FinalCta, GoodToKnow, NumberedCards, SplitHero } from "@/components/page-sections";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Pricing and coins",
   description: "Simple, pay-as-you-talk pricing. Cheebo coins for eligible calls, and you see the rate before you start.",
 };
 

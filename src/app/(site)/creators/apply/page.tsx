@@ -3,8 +3,8 @@ import { ApplyForm } from "@/components/creators/apply-form";
 import { BandHero } from "@/components/page-sections";
 
 export const metadata: Metadata = {
-  title: "Creator application",
-  description: "Apply to become a Cheebo creator.",
+  title: "Apply to become a creator",
+  description: "Apply to become a Cheebo creator and start talking to your audience.",
 };
 
 export default function ApplyPage() {

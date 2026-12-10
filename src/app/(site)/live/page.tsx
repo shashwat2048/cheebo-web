@@ -17,7 +17,7 @@ import { BiffleError, getBiffleToken } from "@/lib/biffle";
 import { getLiveRooms } from "@/lib/biffle-discovery";
 
 export const metadata: Metadata = {
-  title: "Live streaming",
+  title: "Live streams",
   description: "Drop into live streams, discover creators and share moments as they happen.",
 };
 

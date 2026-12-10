@@ -1,4 +1,3 @@
-import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { ButtonLink, Pill } from "@/components/ui";
 
@@ -42,6 +41,70 @@ export function SplitHero({
           </ButtonLink>
         </div>
         {preview}
+      </div>
+    </section>
+  );
+}
+
+/** Lime marker stroke under a word or two of a headline. The headline needs the `isolate` class. */
+export function Marker({ children }: { children: ReactNode }) {
+  return (
+    <span className="relative inline-block">
+      {children}
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-[0.06em] -z-10 h-[0.3em] -rotate-1 rounded-full bg-lime"
+      />
+    </span>
+  );
+}
+
+/** Small white chips with a purple tick, for a row of highlights under a hero. */
+export function TickChips({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2 text-[13px] leading-[1.45] font-semibold">
+      {items.map((item) => (
+        <li key={item} className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 ring-1 ring-ink/5">
+          <span aria-hidden="true" className="text-purple">✓</span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Cream hero for the main product pages: label, headline, copy and actions on the left,
+ * an app visual on the right. Children sit under the actions (highlights, jump links).
+ */
+export function ShowcaseHero({
+  label,
+  title,
+  copy,
+  actions,
+  visual,
+  children,
+}: {
+  label: string;
+  title: ReactNode;
+  copy: ReactNode;
+  actions: ReactNode;
+  visual: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="bg-cream">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-20">
+        <div className="flex flex-col items-start gap-6">
+          <Pill>{label}</Pill>
+          <h1 className="isolate text-[40px] leading-[1.06] font-extrabold tracking-[-0.03em] text-balance lg:text-[48px] xl:text-[56px]">
+            {title}
+          </h1>
+          <p className="max-w-xl text-lg leading-[1.5] text-muted lg:text-xl lg:leading-[1.5]">{copy}</p>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">{actions}</div>
+          {children}
+        </div>
+        {visual}
       </div>
     </section>
   );
@@ -198,31 +261,6 @@ export function AppPreviewRow({
       <p className="text-lg leading-[1.45] font-bold">{title}</p>
       {caption && <p className="text-xs leading-[1.45] text-muted">{caption}</p>}
       {children}
-    </div>
-  );
-}
-
-/** Lavender panel holding a phone frame with a photo and a caption bar. */
-export function PhonePreview({
-  src,
-  alt,
-  title,
-}: {
-  src: StaticImageData;
-  alt: string;
-  title: string;
-}) {
-  return (
-    <div className="flex h-[340px] items-center justify-center rounded-[30px] bg-lavender lg:h-[450px]">
-      <div className="relative h-[298px] w-[270px] rounded-[28px] bg-ink p-1.5 lg:h-[408px]">
-        <div className="relative h-full overflow-hidden rounded-[23px]">
-          <Image src={src} alt={alt} fill sizes="16rem" className="object-cover" />
-        </div>
-        <div className="absolute inset-x-3 bottom-3 flex h-[65px] flex-col justify-center rounded-[18px] bg-ink px-3">
-          <p className="text-[15px] leading-[1.45] font-bold whitespace-pre text-white">{title}</p>
-          <p className="text-[11px] leading-[1.45] font-medium text-lime">Illustrative app preview</p>
-        </div>
-      </div>
     </div>
   );
 }
