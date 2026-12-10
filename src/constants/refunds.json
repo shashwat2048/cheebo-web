@@ -1,0 +1,161 @@
+{
+  "title": "Refund policy",
+  "lede": "Understand payment-related support and the conditions that apply to refund requests.",
+  "lastUpdated": "December 10, 2026",
+  "sections": [
+    {
+      "id": "cheebo-refund-policy",
+      "title": "Cheebo - Refund Policy",
+      "content": [
+        "This Refund Policy (\"Policy\") governs the terms under which Cheebo (\"Company,\" \"we,\" \"us,\" or \"our\") processes refunds for subscription fees, in-app purchases, or other paid services (\"Services\"). By purchasing any Service, you (\"User,\" \"you\") agree to comply with this Policy."
+      ]
+    },
+    {
+      "id": "1-general-refund-principles",
+      "title": "1. GENERAL REFUND PRINCIPLES",
+      "subsections": [
+        {
+          "id": "1-1-subscription-services",
+          "title": "1.1 Subscription Services:",
+          "content": [
+            "All subscription fees (monthly/annual) are non-refundable, except where required by applicable law.",
+            "Cancellation stops future charges but does not entitle you to a refund for the current billing cycle."
+          ]
+        },
+        {
+          "id": "1-2-one-time-purchases-e-g-tips-pay-per-view-con",
+          "title": "1.2 One-Time Purchases (e.g., tips, pay-per-view content, call credits):",
+          "content": [
+            {
+              "intro": "These are final and non-refundable, unless:",
+              "items": [
+                "The transaction was fraudulent or unauthorized.",
+                "The Service was not delivered due to a technical error on our part."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1-3-free-trials-promotional-offers",
+          "title": "1.3 Free Trials & Promotional Offers:",
+          "content": [
+            "If you cancel before a free trial ends, no charges apply.",
+            "Failure to cancel results in automatic conversion to a paid subscription, subject to this Policy."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-eligibility-for-refund-requests",
+      "title": "2. ELIGIBILITY FOR REFUND REQUESTS",
+      "subsections": [
+        {
+          "id": "2-1-valid-refund-requests",
+          "title": "2.1 Valid Refund Requests:",
+          "content": [
+            {
+              "intro": "Refunds may be considered only in the following cases:",
+              "items": [
+                "Duplicate charges (accidental multiple payments for the same service).",
+                "Service failure (e.g., paid content not accessible due to a verified platform error).",
+                "Unauthorized transactions (fraudulent use of your payment method)."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-2-non-refundable-circumstances",
+          "title": "2.2 Non-Refundable Circumstances:",
+          "content": [
+            {
+              "intro": "No refunds will be granted for:",
+              "items": [
+                "Change of mind or dissatisfaction with content quality.",
+                "Partial usage of a subscription period.",
+                "Violations of our Terms of Use leading to account suspension/termination."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3-refund-request-process",
+      "title": "3. REFUND REQUEST PROCESS",
+      "subsections": [
+        {
+          "id": "3-1-how-to-request",
+          "title": "3.1 How to Request:",
+          "content": [
+            {
+              "intro": "Submit a refund request within 1 day of the charge via social@biffle.ai with:",
+              "items": [
+                "Transaction ID.",
+                "Reason for the request.",
+                "Supporting evidence (e.g., screenshots of errors)."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3-2-processing-time",
+          "title": "3.2 Processing Time:",
+          "content": [
+            "Approved refunds will be processed within 14 business days to the original payment method.",
+            "Refunds may appear in your account per your bank/payment provider's processing times."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4-chargebacks-disputes",
+      "title": "4. CHARGEBACKS & DISPUTES",
+      "subsections": [
+        {
+          "id": "4-1-chargeback-policy",
+          "title": "4.1 Chargeback Policy:",
+          "content": [
+            {
+              "intro": "Disputing charges via your bank (\"chargeback\") without first contacting us may result in:",
+              "items": [
+                "Immediate account suspension.",
+                "A ban from future purchases."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4-2-resolution",
+          "title": "4.2 Resolution:",
+          "content": [
+            {
+              "items": [
+                "We will investigate chargebacks and may provide evidence of Service delivery.",
+                "Users agree to cooperate with our inquiries to resolve disputes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5-governing-law-disputes",
+      "title": "5. GOVERNING LAW & DISPUTES",
+      "content": [
+        "In all cases, you agree that disputes will be subject to the laws of India and the courts of Delhi shall have exclusive jurisdiction over all such disputes. Any disputes shall be resolved through negotiation or binding arbitration, waiving class-action claims."
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "CONTACT:",
+      "content": [
+        "You may contact the Grievance Officer at any of the following:",
+        "Email: social@biffle.ai",
+        "Address: CHEEBO (Sofnics Tech Labs Pvt. Ltd.)",
+        "3rd Floor, B-12, Kh No.82/9, Mahavir Enclave",
+        "New Delhi, South West Delhi, Delhi, 110045",
+        "Note - Kindly send all user related grievances to the above mentioned email ID, in order for us to process and resolve the same in an expeditious manner"
+      ]
+    }
+  ]
+}

@@ -87,11 +87,11 @@ export const homeFaqs = [
   },
   {
     q: "Is Cheebo available on Android?",
-    a: "Yes. Cheebo is an Android app — download it from Google Play to get started.",
+    a: "Yes. Download it from Google Play to get started.",
   },
   {
     q: "Can someone record my call?",
-    a: "No. In-call screenshots and screen recording are restricted on supported Android devices. Recording or sharing a private call without everyone’s consent also breaks our community guidelines.",
+    a: "No. In-call screenshots and screen recording are restricted on supported devices. Recording or sharing a private call without everyone’s consent also breaks our community guidelines.",
   },
 ] as const;
 
@@ -129,42 +129,6 @@ export const legalPages = {
       {
         heading: "Your controls",
         body: "You can edit your profile, block people, and ask us to delete your account. Deletion removes the account from the product, subject to records we must keep for safety, fraud, and law.",
-      },
-    ],
-  },
-  terms: {
-    title: "Terms of service",
-    lede: "The rules that govern use of Cheebo and the creator ecosystem. Using Cheebo means you agree to them.",
-    sections: [
-      {
-        heading: "The service",
-        body: "Cheebo lets people discover creators and talk by video, voice, chat, and live stream. Features can change, and availability depends on the creator and your account.",
-      },
-      {
-        heading: "Coins and payments",
-        body: "Coins are a prepaid balance for eligible interactions. They are not cash, not a bank deposit, and not transferable. Prices are shown before you pay.",
-      },
-      {
-        heading: "Your account",
-        body: "You must be old enough to use the service in your country. You are responsible for activity on your account. We can suspend accounts that break the guidelines or the law.",
-      },
-    ],
-  },
-  refunds: {
-    title: "Refund policy",
-    lede: "Understand payment-related support and the conditions that apply to refund requests.",
-    sections: [
-      {
-        heading: "Failed payments",
-        body: "If money leaves your account and coins do not arrive, contact support with the payment reference. We reverse or credit those cases.",
-      },
-      {
-        heading: "Unused coins",
-        body: "Unused coins stay on your account. Refunds of unused balances are handled case by case where the law requires them, and through the Refund request in support.",
-      },
-      {
-        heading: "Completed calls",
-        body: "Time you actually spent in an eligible call is not refunded, except where the call failed on our side or a safety review finds the interaction should not have been charged.",
       },
     ],
   },

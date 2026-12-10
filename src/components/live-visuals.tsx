@@ -128,7 +128,7 @@ export function LiveHeroVisual() {
           <span className="block text-[11px] leading-tight text-muted">Tap to join</span>
         </span>
       </FloatingCard>
-      <FloatingCard className="right-3 bottom-[22%] lg:right-6" style={{ animationDelay: "1.6s" }}>
+      <FloatingCard className="right-3 bottom-[22%] max-sm:hidden lg:right-6" style={{ animationDelay: "1.6s" }}>
         <span className="flex -space-x-2">
           <Avatar src={creatorPhoto} />
           <Avatar src={videoCallPhoto} />

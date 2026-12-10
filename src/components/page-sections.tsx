@@ -38,8 +38,7 @@ export function SplitHero({
           <p className="text-base leading-[1.45] text-muted lg:text-xl lg:leading-[1.45]">{copy}</p>
           <ButtonLink href={cta.href} size="lg">
             {cta.icon}
-            {cta.icon}
-          {cta.label}
+            {cta.label}
           </ButtonLink>
         </div>
         {preview}

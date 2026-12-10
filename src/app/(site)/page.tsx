@@ -8,7 +8,7 @@ import { PlatformStats } from "@/components/platform-stats";
 import { VibeSection } from "@/components/vibe-section";
 
 const steps = [
-  { index: "01", title: "Download Cheebo", copy: "Install the Android app and set up your profile." },
+  { index: "01", title: "Download Cheebo", copy: "Install the app and set up your profile." },
   { index: "02", title: "Find your people", copy: "Browse creators and choose someone you want to talk to." },
   { index: "03", title: "Start connecting", copy: "Call, chat or join a live stream." },
 ] as const;
@@ -34,8 +34,8 @@ export default function Home() {
             <ButtonLink href="/creators/apply" size="lg">Become a creator</ButtonLink>
           </div>
           <p className="mt-5 text-sm leading-[1.45] text-muted">
-            Android only · In-call screen capture restrictions ·{" "}
-            <Link href="/demo" className="font-bold text-purple hover:text-purple-hover">Watch the demo</Link>
+            In-call screen capture restrictions ·{" "}
+            <Link href="/demo" className="font-bold text-purple hover:text-purple-hover">Tour</Link>
           </p>
         </div>
         <Image
@@ -101,7 +101,7 @@ export default function Home() {
             </h2>
             <p className="text-base leading-[1.45] lg:text-[19px]">
               In-call screenshots and screen recording are restricted on
-              supported Android devices. Respectful conversations, clear
+              supported devices. Respectful conversations, clear
               boundaries and privacy-conscious design.
             </p>
             <ButtonLink href="/safety" size="lg">
@@ -126,7 +126,7 @@ export default function Home() {
             Your next hello is one tap away.
           </h2>
           <ButtonLink href="/download" size="lg">
-            Download for Android
+            Get it on Google Play
           </ButtonLink>
         </div>
       </section>

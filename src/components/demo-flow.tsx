@@ -6,6 +6,7 @@ import { useState } from "react";
 import { CheeboLogo } from "@/components/cheebo-logo";
 import creatorPhoto from "../../public/images/marketing/creator-photo.png";
 import liveStreamPhoto from "../../public/images/marketing/live-stream-photo.png";
+import videoCallPhoto from "../../public/images/marketing/video-call-photo.png";
 
 const steps = [
   {
@@ -18,11 +19,11 @@ const steps = [
   },
   {
     title: "Make it personal.",
-    photo: creatorPhoto,
-    alt: "Smiling creator on a private call",
+    photo: videoCallPhoto,
+    alt: "Smiling creator wearing headphones on a private call",
     card: "bg-lime",
     heading: "● Private call  •  01:24",
-    copy: "Capture restricted on supported Android devices.",
+    copy: "Capture restricted on supported devices.",
   },
   {
     title: "Join the moment.",

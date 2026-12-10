@@ -110,9 +110,9 @@ export default function ExplorePage() {
         cta={cta}
         preview={
           <AppPreview subtitle="Discover creators">
-            <AppPreviewRow title="Music & culture" caption="Find creators in the Android app" />
-            <AppPreviewRow title="Everyday conversations" caption="Find creators in the Android app" className="bg-lime" />
-            <AppPreviewRow title="Gaming & hobbies" caption="Find creators in the Android app" className="bg-pink" />
+            <AppPreviewRow title="Music & culture" caption="Find creators in the app" />
+            <AppPreviewRow title="Everyday conversations" caption="Find creators in the app" className="bg-lime" />
+            <AppPreviewRow title="Gaming & hobbies" caption="Find creators in the app" className="bg-pink" />
           </AppPreview>
         }
       />
@@ -145,7 +145,7 @@ export default function ExplorePage() {
         <AvailableCreators />
       </Suspense>
 
-      <GoodToKnow>Creator discovery and availability are shown in the Android app.</GoodToKnow>
+      <GoodToKnow>Creator discovery and availability are shown in the app.</GoodToKnow>
       <FinalCta cta={cta} />
     </main>
   );

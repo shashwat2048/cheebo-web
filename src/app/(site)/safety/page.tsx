@@ -5,7 +5,7 @@ import { policies } from "@/constants/policies";
 
 export const metadata: Metadata = {
   title: "Safety",
-  description: "Cheebo is designed with privacy in mind. In-call screenshots and screen recording are restricted on supported Android devices.",
+  description: "Cheebo is designed with privacy in mind. In-call screenshots and screen recording are restricted on supported devices.",
 };
 
 const cta = { href: "/legal/guidelines", label: "Read community guidelines" };
@@ -18,7 +18,7 @@ export default function SafetyPage() {
       <SplitHero
         label="Privacy comes first"
         title={<>Good vibes need <span className="text-purple">safe spaces.</span></>}
-        copy="Cheebo is designed with privacy in mind. In-call screenshots and screen recording are restricted on supported Android devices."
+        copy="Cheebo is designed with privacy in mind. In-call screenshots and screen recording are restricted on supported devices."
         cta={cta}
         preview={
           <AppPreview subtitle="Privacy controls">
@@ -34,7 +34,7 @@ export default function SafetyPage() {
         cards={[
           {
             title: "Screen capture restrictions",
-            copy: "Supported Android devices restrict in-call screenshots and screen recording.",
+            copy: "Supported devices restrict in-call screenshots and screen recording.",
             className: "bg-lavender",
           },
           {

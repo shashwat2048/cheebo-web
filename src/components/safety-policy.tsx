@@ -56,9 +56,10 @@ function CardSection({ number, section }: { number: number; section: PolicySecti
   return (
     <section id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-24">
       <SectionHeader number={number} section={section} />
-      <ul className="mt-6 grid gap-4 md:grid-cols-3">
+      {/* Phones: a swipeable row with the next card peeking in. Tablet and up: a grid. */}
+      <ul className="-mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
         {section.subsections?.map((sub) => (
-          <li key={sub.id} id={sub.id} className={`flex flex-col gap-4 rounded-3xl p-6 ${tint}`}>
+          <li key={sub.id} id={sub.id} className={`flex w-[82%] shrink-0 snap-start flex-col gap-4 rounded-3xl p-6 md:w-auto ${tint}`}>
             <h4 className="text-lg leading-[1.25] font-extrabold">{sub.title}</h4>
             {lists(sub.content).map((list, i) => (
               <CheckList key={i} items={list.items} />
@@ -100,7 +101,7 @@ function ContactSection({ number, section }: { number: number; section: PolicySe
                       {value}
                     </a>
                   ) : (
-                    value
+                    value.charAt(0).toUpperCase() + value.slice(1)
                   )}
                 </dd>
               </div>

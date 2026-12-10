@@ -7,238 +7,255 @@
       "id": "introduction",
       "title": "Introduction",
       "content": [
-        "Welcome to Cheebo, a place for one-to-one video calls, voice calls, chats, and live streams with creators. This Privacy Policy (\"Policy\") explains how Sofnics Tech Labs Pvt. Ltd. (\"Cheebo,\" \"we,\" \"us,\" or \"our\") collects, uses, and discloses your information when you use the Cheebo mobile app (\"App\"), this website, and related services (together, the \"Platform\").",
-        "By using the Platform, you agree to this Policy and consent to the collection, use, and disclosure of your information as described here."
+        "Welcome to Cheebo, a platform designed to connect users through meaningful and personalized interactions. This Privacy Policy (\"Policy\") explains how Sofnics Tech Labs Pvt. Ltd. (\"Cheebo,\" \"we,\" \"us,\" or \"our\") collects, uses, and discloses your information when you use our mobile application (\"App\") and related services (collectively, the \"Platform\"). By using the Platform, you agree to the terms of this Policy and consent to the collection, use, and disclosure of your information as described herein."
       ]
     },
     {
       "id": "information-we-collect",
-      "title": "Information we collect and how we use it",
+      "title": "Information We Collect and How We Use It",
       "subsections": [
         {
           "id": "login-data",
-          "title": "1. Log-in data",
+          "title": "1. Log-in Data",
           "content": [
             {
-              "intro": "We collect the following during account creation and log-in:",
+              "intro": "We collect the following information during account creation and log-in:",
               "items": [
                 "User ID, mobile number, password, gender, voice recording, and IP address.",
-                "An indicative age range, to confirm you are eligible to use the Platform."
+                "Indicative age range to verify eligibility for platform access."
               ]
             },
             {
-              "intro": "We use it to:",
+              "intro": "Purpose:",
               "items": [
-                "Create your account and log you in.",
-                "Tell you about Platform updates, including changes to this Policy.",
-                "Provide support and enforce our policies.",
-                "Improve the service and personalise your experience.",
-                "Understand our audience and measure how well our marketing works."
+                "Facilitate account creation and log-in.",
+                "Notify you of platform updates, including changes to this Policy.",
+                "Provide user support and enforce platform policies.",
+                "Improve services and personalize user experiences.",
+                "Conduct demographic analysis and assess marketing effectiveness."
               ]
             }
           ]
         },
         {
           "id": "profile-information",
-          "title": "2. Additional profile information",
-          "content": [
-            "We collect the username, birth year, and biography you add to your profile.",
-            "We use it to build your profile and personalise your conversations."
-          ]
-        },
-        {
-          "id": "creator-verification",
-          "title": "3. Creator verification",
+          "title": "2. Additional Profile Information",
           "content": [
             {
-              "intro": "If you apply or verify as a creator, we collect:",
               "items": [
-                "The details on your application, such as your name, phone number, email, gender, preferred language, agency, and social media handle.",
-                "A short live camera capture of your face for a liveness check, with the resulting liveness score and estimated gender."
+                "We collect: Username, birth year, and biography provided in your profile.",
+                "Purpose: Enhance user profiles and enable personalized interactions."
               ]
-            },
-            {
-              "intro": "We use it to:",
-              "items": [
-                "Review your application and contact you about it.",
-                "Confirm that a real person is behind the creator account.",
-                "Detect a face that is already registered to another account, and prevent impersonation.",
-                "Confirm eligibility for creator programmes."
-              ]
-            },
-            "The liveness check is processed by Amazon Web Services (Amazon Rekognition)."
+            }
           ]
         },
         {
           "id": "content-shared",
-          "title": "4. Content you share",
+          "title": "3. Content You Share",
           "content": [
             {
               "intro": "We collect:",
               "items": [
-                "Messages, images, videos, voice recordings, and location data you share on the Platform.",
-                "Content other users share about you."
+                "Posts, images, videos, voice recordings, and location data shared on the Platform.",
+                "Content shared by other users about you."
               ]
             },
             {
-              "intro": "We use it to:",
+              "intro": "Purpose:",
               "items": [
-                "Let you talk, call, and share with other people.",
-                "Improve how the Platform works."
+                "Facilitate user interactions and content sharing.",
+                "Improve platform functionality and user experience."
               ]
             }
           ]
         },
         {
           "id": "third-party-info",
-          "title": "5. Information from third parties",
+          "title": "4. Information from Third Parties",
           "content": [
-            "We may receive information from business partners, analytics providers, and advertisers.",
-            "We use it to improve the service and your experience."
+            {
+              "items": [
+                "We may receive information from: Business partners, analytics providers, and advertisers.",
+                "Purpose: Enhance platform services and improve user experience."
+              ]
+            }
           ]
         },
         {
           "id": "log-data",
-          "title": "6. Log data",
+          "title": "5. Log Data",
           "content": [
             {
               "intro": "We automatically collect:",
               "items": [
-                "Technical information, such as device version and IP address.",
-                "Usage details, such as search terms and the profiles you visit.",
-                "Communication metadata, such as the time, date, and length of calls and chats."
+                "Technical information (e.g., device version, IP address).",
+                "Usage details (e.g., search terms, social media profiles visited).",
+                "Communication metadata (e.g., time, date, and duration of interactions)."
               ]
             },
             {
-              "intro": "We use it to:",
+              "intro": "Purpose:",
               "items": [
-                "Monitor how the Platform is used and improve it.",
-                "Detect and prevent fraud and security breaches."
+                "Monitor platform usage and improve functionality.",
+                "Detects and prevents fraud or security breaches."
               ]
             }
           ]
         },
         {
           "id": "cookies",
-          "title": "7. Cookies",
+          "title": "6. Cookies",
           "content": [
             {
               "intro": "We use cookies to:",
               "items": [
-                "Keep you signed in and tell users apart.",
-                "Understand how people use the Platform and improve it."
+                "Distinguish users and enhance platform functionality.",
+                "Analyze user behavior and improve services.",
+                "Purpose: Provide a seamless user experience and enable personalized features."
               ]
-            },
-            "This gives you a seamless experience and enables personalised features."
+            }
           ]
         },
         {
           "id": "surveys",
-          "title": "8. Surveys",
+          "title": "7. Surveys",
           "content": [
-            "We may ask for personal information, such as your name or email, in a survey.",
-            "We use it to gather feedback and improve the service."
+            {
+              "items": [
+                "We may request Personal Information (e.g., name, email) during surveys.",
+                "Purpose: Gather user feedback to improve platform services."
+              ]
+            }
           ]
         },
         {
           "id": "search-data",
-          "title": "9. Search data",
+          "title": "8. User Search Data",
           "content": [
-            "We collect the searches you make on the Platform.",
+            "We collect: Search queries made on the Platform.",
             {
-              "intro": "We use them to:",
+              "intro": "Purpose:",
               "items": [
-                "Give you quick access to previous searches.",
-                "Personalise recommendations and advertising."
+                "Provide quick access to previous searches.",
+                "Enable personalized recommendations and targeted advertisements."
               ]
             }
           ]
         },
         {
           "id": "account-security",
-          "title": "10. Account security",
+          "title": "9. Additional Account Security",
           "content": [
-            "We collect your phone number and a one-time code (OTP) to verify your identity.",
-            "We use them to keep your account secure and prevent unauthorised access."
+            {
+              "items": [
+                "We collect: Phone number and OTP for identity verification.",
+                "Purpose: Ensure account security and prevent unauthorized access."
+              ]
+            }
           ]
         },
         {
           "id": "contacts-list",
-          "title": "11. Contacts list",
+          "title": "10. Contacts List",
           "content": [
-            "With your consent, we may access your device's contacts list.",
-            "We use it only to help you invite people you know to Cheebo."
+            {
+              "items": [
+                "We may access your device's contacts list with your consent.",
+                "Purpose: Connect you with other users through the \"Invite Users\" feature."
+              ]
+            }
           ]
         },
         {
           "id": "location-info",
-          "title": "12. Location information",
+          "title": "11. Location Information",
           "content": [
-            "We collect GPS data, IP address, and location you add to content.",
-            "We use it to provide location-based features and to keep the Platform secure."
+            {
+              "items": [
+                "We collect: GPS data, IP address, and location-based posts.",
+                "Purpose: Provide location-based services and enhance security."
+              ]
+            }
           ]
         },
         {
           "id": "customer-support",
-          "title": "13. Customer support information",
+          "title": "12. Customer Support Information",
           "content": [
-            "We collect the information you give us when you ask for support.",
-            "We use it to resolve your issue and improve our support."
+            {
+              "items": [
+                "We collect Information provided during support requests.",
+                "Purpose: Resolve user issues and improve support services."
+              ]
+            }
           ]
         },
         {
           "id": "device-data",
-          "title": "14. Device data",
+          "title": "13. Device Data",
           "content": [
-            "We collect device attributes, operations, identifiers, and network connections.",
-            "We use them to keep the Platform working well on your device."
+            {
+              "items": [
+                "We collect: Device attributes, operations, identifiers, and network connections.",
+                "Purpose: Optimize platform functionality and user experience."
+              ]
+            }
           ]
         },
         {
           "id": "contest-info",
-          "title": "15. Contest information",
+          "title": "14. Contest Information",
           "content": [
-            "We collect the information you give us when you enter a contest.",
-            "We use it to run the contest and award prizes."
+            {
+              "items": [
+                "We collect: Information provided during contest participation.",
+                "Purpose: Facilitate contests and award prizes."
+              ]
+            }
           ]
         },
         {
           "id": "purchase-info",
-          "title": "16. Purchase information",
+          "title": "15. Purchase Information",
           "content": [
-            "We collect payment details for coins, premium features, and in-app purchases.",
-            "We use them to process your transactions and keep records of sales."
+            {
+              "intro": "We collect:",
+              "items": [
+                "Payment details for premium services and in-app purchases.",
+                "Purpose: Process transactions and record sales."
+              ]
+            }
           ]
         }
       ]
     },
     {
       "id": "disclosure",
-      "title": "How we share your information",
+      "title": "Disclosure of Your Information",
       "subsections": [
         {
           "id": "content-visibility",
-          "title": "1. What others can see",
+          "title": "1. Content Visible to Others",
           "content": [
-            "Your public profile, such as your username, photo, and biography, is visible to other users. Private calls and chats are not posted publicly."
+            "Public content (e.g., profile information, posts) is accessible to all users and may be reshared."
           ]
         },
         {
           "id": "group-companies",
-          "title": "2. Group companies",
+          "title": "2. Sharing with Group Companies",
           "content": [
-            "We may share your information with our affiliates to operate and improve the Platform."
+            "We may share your information with affiliates for platform operations and service improvement."
           ]
         },
         {
           "id": "third-parties",
-          "title": "3. Third parties",
+          "title": "3. Sharing with Third Parties",
           "content": [
             {
               "intro": "We may share information with:",
               "items": [
-                "Business partners and advertisers, for advertising and to measure campaigns.",
-                "Government bodies or law enforcement, where the law requires it."
+                "Business partners and advertisers for targeted advertising.",
+                "Government bodies or law enforcement for legal compliance."
               ]
             }
           ]
@@ -247,78 +264,103 @@
     },
     {
       "id": "third-party-stores",
-      "title": "Third-party stores and premium services",
+      "title": "Third-Party Stores and Premium Services",
       "content": [
-        "In-app purchases are processed by third-party platforms such as Google Play.",
-        "Completed transactions are not refunded, except as described in our Refund policy."
+        {
+          "items": [
+            "In-app purchases are processed through third-party platforms (e.g., Google Play).",
+            "Refunds are not provided for completed transactions."
+          ]
+        }
       ]
     },
     {
       "id": "coins",
-      "title": "Coins",
+      "title": "Coins Purchase and Refund Policy",
       "content": [
-        "Coins are a prepaid balance for eligible calls, chats, and gifts. They are not cash.",
-        "Coins and gifts are non-refundable and non-transferable."
+        {
+          "items": [
+            "Coins are virtual currency used for purchasing gifts and customizations.",
+            "Coins and gifts are non-refundable and non-transferable."
+          ]
+        }
       ]
     },
     {
       "id": "security",
-      "title": "Security",
+      "title": "Security Practices",
       "content": [
-        "We use technical and organisational measures to protect your information.",
-        "Keep your login details and one-time codes to yourself."
+        {
+          "items": [
+            "We implement technical and security measures to protect your information.",
+            "Your username and password must be kept confidential."
+          ]
+        }
       ]
     },
     {
       "id": "data-storage",
-      "title": "Data storage",
+      "title": "Data Storage",
       "content": [
         "Your data is stored on Amazon Web Services (AWS) and Google Cloud Platform (GCP) servers."
       ]
     },
     {
       "id": "policy-changes",
-      "title": "Changes to this Policy",
+      "title": "Changes to This Policy",
       "content": [
-        "We may update this Policy from time to time. We will post changes on the Platform."
+        "We may update this Policy periodically. Changes will be posted on the Platform."
       ]
     },
     {
       "id": "your-rights",
-      "title": "Your rights",
+      "title": "Your Rights",
       "content": [
-        "You can access, correct, or delete your personal information. To delete your account, see Account deletion.",
-        "You may withdraw consent to data collection, but some features may then stop working."
+        {
+          "items": [
+            "You can access, correct, or delete your Personal Information.",
+            "You may revoke consent for data collection, but this may limit platform functionality."
+          ]
+        }
       ]
     },
     {
       "id": "third-party-links",
-      "title": "Third-party links and embeds",
+      "title": "Third-Party Links and Embeds",
       "content": [
-        "The Platform may link to other websites. We are not responsible for their privacy practices."
+        "The Platform may contain links to third-party websites. We are not responsible for their privacy practices."
       ]
     },
     {
       "id": "communications",
-      "title": "Communications from us",
+      "title": "Communications from Us",
       "content": [
-        "We may send service announcements by SMS, such as sign-in codes. These are not promotional, and you cannot opt out of them."
+        "We may send service-related announcements via SMS. These are not promotional and cannot be opted out of."
       ]
     },
     {
       "id": "cookie-policy",
-      "title": "Cookies, analytics, and attribution",
+      "title": "Cookie Policy",
       "content": [
-        "We use cookies, pixels, and local storage to keep you signed in, understand how the Platform is used, and measure app installs and campaigns.",
-        "Some of this is done by analytics and attribution partners, such as Google Firebase, Meta, and Linkrunner.",
-        "You can control cookies in your browser or device settings."
+        {
+          "items": [
+            "We use cookies, pixels, and local storage to enhance user experience and analyze platform usage.",
+            "You can control cookies through your device settings."
+          ]
+        }
       ]
     },
     {
       "id": "contact",
-      "title": "Contact us",
+      "title": "Contact Us",
       "content": [
-        "For questions or concerns about this Policy, email our support team at social@biffle.ai."
+        {
+          "intro": "For questions or concerns, contact our support team:",
+          "items": [
+            "Email: social@biffle.ai",
+            "Let's build a safe and vibrant community together!"
+          ]
+        }
       ]
     }
   ]

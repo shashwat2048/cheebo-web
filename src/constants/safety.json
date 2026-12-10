@@ -5,51 +5,53 @@
   "sections": [
     {
       "id": "introduction",
-      "title": "Safety and compliance at Cheebo",
+      "title": "Safety & Compliance at Cheebo",
       "content": [
-        "Your safety is our top priority. We follow industry standards and apply moderation policies across the whole Platform, from content review to how people meet and talk."
+        "At Cheebo, user safety is our top priority. We maintain strict compliance with industry standards and implement comprehensive moderation policies to ensure a safe environment for all users. Our commitment to safety extends across every aspect of our platform, from content moderation to user interactions."
       ]
     },
     {
       "id": "safety-measures",
-      "title": "Our safety measures",
-      "content": ["We protect the community in layers:"],
+      "title": "Our Safety Measures",
+      "content": [
+        "We implement multiple layers of protection to keep our community safe:"
+      ],
       "subsections": [
         {
           "id": "ai-moderation",
-          "title": "Automated moderation",
+          "title": "AI-Powered Content Moderation",
           "content": [
             {
               "items": [
-                "Automated systems that scan content in real time.",
-                "Detection of inappropriate, harmful, or prohibited content.",
-                "Automatic flagging of suspicious activity and behaviour."
+                "Advanced artificial intelligence systems that scan content in real-time",
+                "Detection of inappropriate, harmful, or prohibited content",
+                "Automatic flagging of suspicious activities and behaviors"
               ]
             }
           ]
         },
         {
           "id": "human-moderation",
-          "title": "Human moderation, around the clock",
+          "title": "24/7 Human Moderation Team",
           "content": [
             {
               "items": [
-                "A trained moderation team available 24/7.",
-                "Expert review of flagged content and user reports.",
-                "Fast action on violations and policy breaches."
+                "Dedicated team of trained moderators available round the clock",
+                "Expert review of flagged content and user reports",
+                "Swift action on violations and policy breaches"
               ]
             }
           ]
         },
         {
           "id": "verification",
-          "title": "Verification",
+          "title": "User Verification Systems",
           "content": [
             {
               "items": [
-                "Phone number verification with a one-time code for every account.",
-                "A camera-based liveness check for creators, to confirm a real person is behind the profile.",
-                "Detection of a face already registered to another creator account."
+                "Multi-factor authentication for enhanced account security",
+                "Identity verification processes for creators",
+                "Phone number verification for all users"
               ]
             }
           ]
@@ -58,44 +60,46 @@
     },
     {
       "id": "compliance-standards",
-      "title": "Compliance standards",
-      "content": ["Cheebo meets regulatory and industry requirements:"],
+      "title": "Compliance Standards",
+      "content": [
+        "Cheebo adheres to the highest standards of compliance and regulatory requirements:"
+      ],
       "subsections": [
         {
           "id": "indian-law",
-          "title": "Indian legal framework",
+          "title": "Indian Legal Framework",
           "content": [
             {
               "items": [
-                "Compliance with the Information Technology Act, 2000.",
-                "Adherence to the Bharatiya Nyaya Sanhita, 2023.",
-                "Meeting the requirements of the Consumer Protection Act, 2019."
+                "Full compliance with the Information Technology Act, 2000",
+                "Adherence to the Bharatiya Nyaya Sanhita, 2023",
+                "Implementation of Consumer Protection Act, 2019 requirements"
               ]
             }
           ]
         },
         {
           "id": "data-protection",
-          "title": "Data protection",
+          "title": "Data Protection",
           "content": [
             {
               "items": [
-                "GDPR-compliant data handling practices.",
-                "Secure storage on AWS and Google Cloud Platform.",
-                "Encrypted transmission of all sensitive data."
+                "GDPR-compliant data handling practices",
+                "Secure storage on AWS and Google Cloud Platform",
+                "Encrypted transmission of all sensitive data"
               ]
             }
           ]
         },
         {
           "id": "payment-security",
-          "title": "Payment security",
+          "title": "Payment Security",
           "content": [
             {
               "items": [
-                "PCI DSS compliance for payment processing.",
-                "SSL encryption for every financial transaction.",
-                "Integration only with trusted payment gateways."
+                "PCI DSS compliance for payment processing",
+                "SSL encryption for all financial transactions",
+                "Secure integration with trusted payment gateways"
               ]
             }
           ]
@@ -104,44 +108,46 @@
     },
     {
       "id": "reporting",
-      "title": "Reporting and enforcement",
-      "content": ["There are several ways to tell us about a problem:"],
+      "title": "Reporting & Enforcement",
+      "content": [
+        "We provide multiple channels for users to report concerns:"
+      ],
       "subsections": [
         {
           "id": "in-app",
-          "title": "In the app",
+          "title": "In-App Reporting",
           "content": [
             {
               "items": [
-                "Report a person or a call from their profile or from the call screen.",
-                "Choose the category that fits what happened.",
-                "Report anonymously in sensitive cases."
+                "Easy-to-use reporting tools within the platform",
+                "Multiple categories for different types of violations",
+                "Anonymous reporting options for sensitive cases"
               ]
             }
           ]
         },
         {
           "id": "direct-contact",
-          "title": "Direct contact",
+          "title": "Direct Contact",
           "content": [
             {
               "items": [
-                "Email support at social@biffle.ai.",
-                "A dedicated Grievance Officer for legal matters.",
-                "A 24/7 team for urgent safety concerns."
+                "Email support at social@biffle.ai",
+                "Dedicated grievance officer for legal matters",
+                "24/7 support team for urgent safety concerns"
               ]
             }
           ]
         },
         {
           "id": "response-timeline",
-          "title": "Response times",
+          "title": "Response Timeline",
           "content": [
             {
               "items": [
-                "Critical safety reports are reviewed immediately.",
-                "Standard reports get a response within 24 hours.",
-                "We follow up to tell you how a report was resolved."
+                "Immediate review of critical safety reports",
+                "Response within 24 hours for standard reports",
+                "Follow-up communication on resolution status"
               ]
             }
           ]
@@ -150,44 +156,46 @@
     },
     {
       "id": "user-guidelines",
-      "title": "Staying safe",
-      "content": ["Help keep Cheebo safe:"],
+      "title": "User Safety Guidelines",
+      "content": [
+        "Help us maintain a safe environment by following these guidelines:"
+      ],
       "subsections": [
         {
           "id": "personal-information",
-          "title": "Personal information",
+          "title": "Personal Information",
           "content": [
             {
               "items": [
-                "Do not share your phone number, address, or other contact details on a call or in a profile.",
-                "Be careful about sharing where you are.",
-                "Report anyone who asks for private information."
+                "Never share personal contact information in public posts",
+                "Be cautious about sharing location details",
+                "Report any requests for private information"
               ]
             }
           ]
         },
         {
           "id": "content-sharing",
-          "title": "Sharing content",
+          "title": "Content Sharing",
           "content": [
             {
               "items": [
-                "Only share content you have the right to share.",
-                "Respect copyright and intellectual property.",
-                "Do not share sensitive or private information about others."
+                "Only share content you have the right to post",
+                "Respect copyright and intellectual property rights",
+                "Avoid sharing sensitive or private information about others"
               ]
             }
           ]
         },
         {
           "id": "interactions",
-          "title": "Conversations",
+          "title": "Interactions",
           "content": [
             {
               "items": [
-                "Treat everyone with respect and kindness.",
-                "Report harassment or bullying of any kind.",
-                "Be mindful of cultural differences."
+                "Treat all users with respect and kindness",
+                "Report any form of harassment or bullying",
+                "Be mindful of cultural sensitivities and differences"
               ]
             }
           ]
@@ -196,44 +204,46 @@
     },
     {
       "id": "emergency",
-      "title": "If you feel unsafe",
-      "content": ["If something is wrong right now:"],
+      "title": "Emergency Procedures",
+      "content": [
+        "In case of immediate safety concerns:"
+      ],
       "subsections": [
         {
           "id": "immediate-actions",
-          "title": "Right away",
+          "title": "Immediate Actions",
           "content": [
             {
               "items": [
-                "Leave the call and block the person. You do not have to explain yourself.",
-                "Keep a note or screenshot of messages or profiles that concern you.",
-                "Report what happened in the app."
+                "Block the user immediately if you feel threatened",
+                "Take screenshots or recordings of concerning content",
+                "Report the incident through our emergency reporting system"
               ]
             }
           ]
         },
         {
           "id": "law-enforcement",
-          "title": "Law enforcement",
+          "title": "Law Enforcement",
           "content": [
             {
               "items": [
-                "Contact local police if you are in immediate danger.",
-                "We cooperate fully with legal authorities.",
-                "We provide the information investigators need."
+                "Contact local law enforcement for immediate threats",
+                "We cooperate fully with legal authorities",
+                "Provide all necessary information to support investigations"
               ]
             }
           ]
         },
         {
           "id": "support-resources",
-          "title": "Support",
+          "title": "Support Resources",
           "content": [
             {
               "items": [
-                "Access to mental health resources and support.",
-                "Crisis support for people affected.",
-                "Referrals to community support groups and counselling."
+                "Access to mental health resources and support",
+                "Crisis intervention services for affected users",
+                "Community support groups and counseling referrals"
               ]
             }
           ]
@@ -242,44 +252,46 @@
     },
     {
       "id": "creator-safety",
-      "title": "Creator safety",
-      "content": ["Extra protections for creators:"],
+      "title": "Creator Safety",
+      "content": [
+        "Special safety measures for content creators:"
+      ],
       "subsections": [
         {
           "id": "creator-verification",
-          "title": "Verification",
+          "title": "Verification Process",
           "content": [
             {
               "items": [
-                "Identity verification for every creator.",
-                "Background checks for high-profile creators.",
-                "Periodic re-verification to keep the Platform trustworthy."
+                "Comprehensive identity verification for all creators",
+                "Background checks for high-profile creators",
+                "Regular re-verification to maintain platform integrity"
               ]
             }
           ]
         },
         {
           "id": "content-protection",
-          "title": "Content protection",
+          "title": "Content Protection",
           "content": [
             {
               "items": [
-                "Watermarking and digital rights management.",
-                "Monitoring for unauthorised sharing of creator content.",
-                "Legal support in copyright infringement cases."
+                "Watermarking and digital rights management",
+                "Monitoring for unauthorized content distribution",
+                "Legal support for copyright infringement cases"
               ]
             }
           ]
         },
         {
           "id": "fan-interaction",
-          "title": "Control over every conversation",
+          "title": "Fan Interaction Safety",
           "content": [
             {
               "items": [
-                "Decline, mute, or end any call or chat.",
-                "Block or restrict people who cross a line.",
-                "Support when attention becomes overwhelming or inappropriate."
+                "Tools to manage and moderate fan interactions",
+                "Ability to block or restrict problematic users",
+                "Support for handling overwhelming or inappropriate attention"
               ]
             }
           ]
@@ -288,44 +300,46 @@
     },
     {
       "id": "transparency",
-      "title": "Transparency and accountability",
-      "content": ["We are open about how we keep people safe:"],
+      "title": "Transparency & Accountability",
+      "content": [
+        "We believe in transparency about our safety practices:"
+      ],
       "subsections": [
         {
           "id": "reports",
-          "title": "Regular reports",
+          "title": "Regular Reports",
           "content": [
             {
               "items": [
-                "Quarterly safety reports, published publicly.",
-                "Figures on moderation and enforcement actions.",
-                "Updates on new safety features."
+                "Quarterly safety reports published publicly",
+                "Statistics on content moderation and enforcement actions",
+                "Updates on new safety features and improvements"
               ]
             }
           ]
         },
         {
           "id": "feedback",
-          "title": "Your feedback",
+          "title": "User Feedback",
           "content": [
             {
               "items": [
-                "Regular surveys on safety and experience.",
-                "Open channels for safety suggestions.",
-                "A community advisory board that informs safety policy."
+                "Regular surveys on safety and user experience",
+                "Open channels for safety suggestions and improvements",
+                "Community advisory board for safety policy input"
               ]
             }
           ]
         },
         {
           "id": "improvement",
-          "title": "Continuous improvement",
+          "title": "Continuous Improvement",
           "content": [
             {
               "items": [
-                "Regular review and updates of our safety policies.",
-                "New technology for stronger protection.",
-                "Partnerships with safety organisations and experts."
+                "Regular review and updates of safety policies",
+                "Integration of new technologies for enhanced protection",
+                "Partnerships with safety organizations and experts"
               ]
             }
           ]
@@ -334,15 +348,15 @@
     },
     {
       "id": "contact",
-      "title": "Contact",
+      "title": "Contact Information",
       "content": [
         {
-          "intro": "For safety concerns, contact us:",
+          "intro": "For safety-related concerns, contact us:",
           "items": [
-            "Emergencies: report in the app, available 24/7",
-            "General support: social@biffle.ai",
-            "Safety questions: safety@biffle.ai",
-            "Legal matters: legal@biffle.ai",
+            "Emergency Support: Available 24/7 through in-app reporting",
+            "General Support: social@biffle.ai",
+            "General Safety Inquiries: safety@biffle.ai",
+            "Legal Matters: legal@biffle.ai",
             "Grievance Officer: grievance@biffle.ai"
           ]
         }

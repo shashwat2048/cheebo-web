@@ -145,7 +145,7 @@ export function SafetyPreview() {
         </div>
       </div>
       <p className="mt-[29px] px-0.5 text-[11px] leading-[1.45] font-medium text-ink lg:mt-[43px] lg:text-[13px]">
-        Supported Android devices
+        Supported devices
       </p>
     </div>
   );

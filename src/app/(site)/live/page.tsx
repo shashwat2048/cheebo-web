@@ -90,7 +90,7 @@ function LiveHero() {
           <p className="max-w-xl text-lg leading-[1.5] text-muted lg:text-xl lg:leading-[1.5]">
             Drop into live streams, discover creators and share moments as they happen. Never just another scroll.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
             <ButtonLink href={cta.href} size="lg">
               {cta.icon}
               {cta.label}

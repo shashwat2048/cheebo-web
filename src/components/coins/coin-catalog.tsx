@@ -44,7 +44,10 @@ export function CoinCatalog({ webCheckoutEnabled }: { webCheckoutEnabled: boolea
             <Image src={coin} alt="" sizes="4rem" className="size-12 lg:size-16" />
             {balance?.toLocaleString("en-IN") ?? "—"}
           </p>
-          {issue === "login" && <Link href="/login?next=/coins" className="mt-5 inline-flex items-center gap-1.5 text-lg leading-[1.4] font-extrabold text-purple underline-offset-4 hover:text-purple-hover hover:underline lg:text-xl">Log in to see your balance and available packs <span aria-hidden="true">→</span></Link>}
+          {issue === "login" && <p className="mt-5 text-base leading-[1.45] text-muted lg:text-lg">
+            <Link href="/login?next=/coins" className="font-extrabold text-purple underline underline-offset-4 hover:text-purple-hover">Log in</Link>{" "}
+            to see your balance and available packs.
+          </p>}
           {!webCheckoutEnabled && <p className="mt-5 text-[15px] leading-[1.45] text-muted">
             To buy coins, <Link className="font-bold text-purple" href="/download">open the app</Link>.
           </p>}

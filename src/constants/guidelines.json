@@ -7,16 +7,16 @@
       "id": "introduction",
       "title": "Introduction",
       "content": [
-        "Welcome to Cheebo. These Community Guidelines (\"Guidelines\") set the standard for respectful, responsible behaviour on calls, chats, live streams, and everywhere else on the Platform. Read them alongside our Privacy Policy and Terms of Use (together, the \"Platform Policies\"). Capitalised terms not defined here have the meaning given in the Terms of Use.",
-        "By using Cheebo, you agree to follow these Guidelines. We may update them from time to time, and continuing to use Cheebo means you accept the changes."
+        "Welcome to Cheebo! These Community Guidelines (\"Guidelines\") outline the standards for respectful and responsible engagement on our platform. They are designed to ensure a safe, inclusive, and enjoyable experience for all users. These Guidelines should be read alongside our Privacy Policy and Terms of Use, collectively referred to as the Platform Policies. Any capitalized terms not defined here carry the same meaning as in the Terms of Use.",
+        "By using Cheebo, you agree to follow these Guidelines. We reserve the right to update them periodically, and your continued use of the platform signifies your acceptance of any changes."
       ]
     },
     {
       "id": "compliance",
-      "title": "Follow the law",
+      "title": "Compliance with applicable laws",
       "content": [
         {
-          "intro": "Everything you share on Cheebo must comply with applicable law, including:",
+          "intro": "All content shared on Cheebo must comply with applicable laws, including:",
           "items": [
             "The Bharatiya Nyaya Sanhita, 2023",
             "The Information Technology Act, 2000",
@@ -25,163 +25,152 @@
           ]
         },
         {
-          "intro": "Prohibited content includes, but is not limited to, content that:",
+          "intro": "Prohibited content includes, but is not limited to:",
           "items": [
-            "Threatens national security, public order, or India's sovereignty",
-            "Incites violence, hatred, or illegal activity",
-            "Insults or harms the reputation of other nations"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "calls-and-live",
-      "title": "Calls, chats, and live streams",
-      "content": [
-        {
-          "intro": "Private time is still shared time. On every call, chat, and live stream:",
-          "items": [
-            "Talk to the person on the other side with respect.",
-            "Do not record, screenshot, or share a private call unless everyone on it agrees.",
-            "Leave when someone asks you to. A creator can end a call, block an account, or decline a request at any time.",
-            "Paying coins for time does not buy permission to cross a boundary."
+            "Content that threatens national security, public order, or India's sovereignty",
+            "Content that incites violence, hatred, or illegal activities",
+            "Content that insults or harms the reputation of other nations"
           ]
         }
       ]
     },
     {
       "id": "platform-safety",
-      "title": "Platform safety",
+      "title": "Platform Safety",
       "content": [
         {
-          "intro": "We keep the Platform safe with:",
+          "intro": "We prioritize user safety through:",
           "items": [
-            "Automated tools that detect harmful or inappropriate content in real time.",
-            "A moderation team that reviews flagged content and user reports around the clock."
+            "Advanced AI Tools: Real-time detection of harmful or inappropriate content.",
+            "24/7 Moderation: A dedicated team reviews flagged content and user reports promptly."
           ]
         }
       ]
     },
     {
       "id": "enforcement",
-      "title": "Enforcement",
+      "title": "Enforcement Actions",
       "content": [
         {
           "items": [
-            "Critical offences: illegal activity, threats of harm, or severe violations can lead to immediate, permanent suspension.",
-            "Repeated violations: accounts that keep breaking these Guidelines can be permanently restricted.",
-            "Temporary suspensions: some users may return to the Platform after a suspension ends."
+            "Critical Offenses: Illegal activities, threats of harm, or severe violations may result in immediate and permanent account suspension.",
+            "Repeated Violations: Accounts with consistent breaches of these Guidelines may face permanent restrictions.",
+            "Temporary Suspensions: Users may return to the platform after demonstrating improved behavior."
           ]
         }
       ]
     },
     {
       "id": "content-rights",
-      "title": "Your content and our rights",
+      "title": "Your Content and Platform Rights",
       "content": [
-        "You keep ownership of what you share on Cheebo. By sharing it, you give us a worldwide, non-exclusive, royalty-free licence to use, modify, distribute, and display it to run and improve the Platform, for marketing, and for other purposes.",
-        "You are responsible for having the rights to what you share, including third-party material such as music or video. We may remove or change content that breaks the Platform Policies or infringes someone else's rights."
+        "When you share content on Cheebo, you retain ownership of your work. However, by posting, you grant us a global, non-exclusive, royalty-free license to use, modify, distribute, and display your content for platform improvement, marketing, and other purposes.",
+        "You are responsible for ensuring you have the necessary rights to any content you share, including third-party materials like music or videos. We may remove or modify content that violates Platform Policies or infringes on others' rights."
       ]
     },
     {
       "id": "intellectual-property",
-      "title": "Platform ownership and intellectual property",
+      "title": "Platform Ownership and Intellectual Property",
       "content": [
-        "Cheebo owns the Platform's visuals, features, design, and software, excluding user and third-party content. These are protected by intellectual property laws worldwide.",
-        "You may not copy, modify, or distribute them without permission from the owner."
+        {
+          "items": [
+            "Cheebo owns all platform content, including visuals, features, design elements, and software (excluding user and third-party content). These are protected by intellectual property laws worldwide.",
+            "You may not reproduce, modify, or distribute platform content without explicit permission from the owner."
+          ]
+        }
       ]
     },
     {
       "id": "feedback",
-      "title": "Feedback and suggestions",
+      "title": "Feedback and Suggestions",
       "content": [
         {
-          "intro": "We welcome feedback. When you send ideas or suggestions, you agree that:",
+          "intro": "We welcome your feedback to improve our services. By submitting ideas or suggestions, you agree that:",
           "items": [
-            "Your feedback does not include confidential or proprietary information.",
-            "We do not have to keep your feedback confidential.",
-            "We may use your feedback without paying you or owing you anything."
+            "Your feedback must not include confidential or proprietary information.",
+            "We are not obligated to keep your feedback confidential.",
+            "We may use your feedback without compensation or obligation."
           ]
         }
       ]
     },
     {
       "id": "reporting",
-      "title": "Reporting",
+      "title": "Reporting and Enforcement",
       "content": [
-        "Report a violation in the app, or email our Grievance Officer at grievance@biffle.ai. We review every report and act within legal timelines. Using reports to harass someone can get your account suspended.",
-        "We cooperate with law enforcement in cases involving harm, threats to public safety, or breaches of the law."
+        "To report violations, email our Grievance Officer at grievance@biffle.ai. We review all reports and take appropriate action within legal timelines. Misusing the reporting system to harass others may result in account suspension.",
+        "We cooperate with law enforcement in cases involving harm, public safety threats, or legal violations."
       ]
     },
     {
       "id": "payments",
-      "title": "Payments and virtual items",
+      "title": "Platform Payments and Virtual Items",
       "content": [
         {
-          "intro": "Cheebo offers premium features and virtual items, such as coins and subscriptions. When you buy them, you agree that:",
+          "intro": "Cheebo offers premium features and virtual items (e.g., coins, subscriptions) for purchase. By using these services, you agree to:",
           "items": [
-            "Transactions are final and non-refundable, except as described in our Refund policy.",
-            "You will use only authorised payment channels.",
-            "You will follow the Platform Policies on paid features."
+            "Final and non-refundable transactions.",
+            "Use only authorized payment channels.",
+            "Comply with Platform Policies regarding paid features."
           ]
         }
       ]
     },
     {
       "id": "prohibited",
-      "title": "Prohibited content and behaviour",
+      "title": "Prohibited Content and Behavior",
       "subsections": [
         {
           "id": "violence",
-          "title": "Violence and harmful content",
+          "title": "Violence and Harmful Content",
           "content": [
             {
               "intro": "We prohibit content that:",
               "items": [
-                "Promotes violence, dangerous activities, or harmful behaviour.",
-                "Shows graphic violence or cruelty to animals, or glorifies suffering.",
-                "Supports terrorism, extremist groups, or criminal organisations.",
-                "Explains how to make weapons or dangerous materials."
+                "Promotes violence, dangerous activities, or harmful behavior.",
+                "Depicts graphic violence, cruelty to animals, or glorifies suffering.",
+                "Supports terrorism, extremist groups, or criminal organizations.",
+                "Provides instructions for making weapons or dangerous materials."
               ]
             }
           ]
         },
         {
           "id": "sexual-content",
-          "title": "Sexual content and exploitation",
+          "title": "Sexual Content and Exploitation",
           "content": [
             {
               "intro": "We strictly prohibit:",
               "items": [
-                "Pornographic, sexually explicit, or sexually suggestive material.",
-                "Non-consensual sexual content, revenge pornography, or sexual exploitation.",
-                "Anything that harms minors, including child sexual exploitation or abuse."
+                "Pornographic, sexually explicit, or suggestive material.",
+                "Non-consensual sexual content, revenge pornography, or exploitation.",
+                "Content harmful to minors, including child exploitation or abuse."
               ]
             }
           ]
         },
         {
           "id": "harassment",
-          "title": "Harassment and bullying",
+          "title": "Harassment and Bullying",
           "content": [
             {
               "intro": "We do not tolerate:",
               "items": [
                 "Abusive language, morphed images, or malicious recordings.",
                 "Discrimination based on gender, race, religion, caste, or sexual orientation.",
-                "Extortion, blackmail, or sharing someone's personal information without consent."
+                "Extortion, blackmail, or sharing personal information without consent."
               ]
             }
           ]
         },
         {
           "id": "hate-speech",
-          "title": "Hate speech and propaganda",
+          "title": "Hate Speech and Propaganda",
           "content": [
             {
-              "intro": "We prohibit:",
+              "intro": "Prohibited content includes:",
               "items": [
-                "Material that promotes discrimination, violence, or hatred against people or groups.",
+                "Material that promotes discrimination, violence, or hatred against individuals or groups.",
                 "Content that demeans or targets communities based on protected characteristics.",
                 "Symbols or ideologies associated with hate groups."
               ]
@@ -190,27 +179,27 @@
         },
         {
           "id": "mental-health",
-          "title": "Self-harm and abuse",
+          "title": "Abuse and Mental Health",
           "content": [
             {
               "intro": "We prohibit content that:",
               "items": [
-                "Glorifies self-harm, suicide, or abusive behaviour.",
-                "Exploits or harms people, including children.",
-                "Shares triggering details about someone without their consent."
+                "Glorifies self-harm, suicide, or abusive behavior.",
+                "Exploits or harms individuals, including children.",
+                "Shares triggering details without consent."
               ]
             }
           ]
         },
         {
           "id": "privacy",
-          "title": "Privacy and personal data",
+          "title": "Privacy and Personal Data Protection",
           "content": [
             {
               "intro": "Do not:",
               "items": [
-                "Share personal or sensitive information about anyone without their consent.",
-                "Record or distribute calls, chats, or live streams without permission.",
+                "Share personal or sensitive information without consent.",
+                "Record or distribute interactions without permission.",
                 "Impersonate others or misuse their private content."
               ]
             }
@@ -218,67 +207,67 @@
         },
         {
           "id": "false-info",
-          "title": "False information and spam",
+          "title": "False Information and Spam",
           "content": [
             {
               "intro": "We prohibit:",
               "items": [
-                "Deliberately sharing false, defamatory, or misleading content.",
-                "Spam, phishing, or malicious links.",
-                "Titles or descriptions that misrepresent what they lead to."
+                "Deliberate sharing of false, defamatory, or misleading content.",
+                "Spam, phishing attempts, or malicious links.",
+                "Misleading titles or descriptions that misrepresent content."
               ]
             }
           ]
         },
         {
           "id": "platform-integrity",
-          "title": "Platform integrity and fair use",
+          "title": "Platform Integrity and Fair Usage",
           "content": [
             {
-              "intro": "Do not:",
+              "intro": "Prohibited activities include:",
               "items": [
-                "Use unauthorised tools, bots, or modifications to change how the Platform works.",
-                "Create multiple accounts or manipulate Platform metrics.",
-                "Access other users' accounts without permission."
+                "Using unauthorized tools, bots, or modifications to alter platform functionality.",
+                "Creating multiple accounts or manipulating platform metrics.",
+                "Accessing other users' accounts without authorization."
               ]
             }
           ]
         },
         {
           "id": "prohibited-items",
-          "title": "Prohibited items and services",
+          "title": "Prohibited Items and Services",
           "content": [
             {
-              "intro": "Do not trade or promote regulated or restricted items, including:",
+              "intro": "Trading or promoting regulated or restricted items is strictly prohibited, including:",
               "items": [
                 "Alcohol, tobacco, or recreational drugs.",
                 "Pharmaceuticals or sexual services.",
-                "Goods that require government authorisation."
+                "Goods requiring government authorization."
               ]
             }
           ]
         },
         {
           "id": "national-symbols",
-          "title": "National symbols",
+          "title": "National Symbols and Security",
           "content": [
-            "Respect national emblems, including the Indian flag and national anthem. Content that disrespects or misuses them is prohibited."
+            "Respect national emblems, including the Indian flag and anthem. Content that disrespects or misuses these symbols is prohibited."
           ]
         }
       ]
     },
     {
       "id": "responsibility",
-      "title": "Responsibility for content",
+      "title": "Responsibility for Content",
       "content": [
-        "As an intermediary under Indian law, we are not directly liable for user-generated content. We enforce these Guidelines to keep the community safe and compliant."
+        "As an intermediary under Indian law, we are not directly liable for user-generated content. However, we enforce these Guidelines to ensure a safe and compliant community."
       ]
     },
     {
       "id": "updates",
-      "title": "Updates to these Guidelines",
+      "title": "Updates to Guidelines",
       "content": [
-        "We review these Guidelines regularly and will announce significant changes through official channels. Continuing to use Cheebo means you accept the updated Guidelines."
+        "We regularly review and update these Guidelines. Significant changes will be communicated through official channels. Continued use of Cheebo constitutes acceptance of the updated Guidelines."
       ]
     },
     {
@@ -288,9 +277,10 @@
         {
           "intro": "You agree to indemnify and hold Cheebo harmless from any claims, damages, or expenses arising from:",
           "items": [
-            "Your use of the Platform.",
-            "Your breach of these Guidelines.",
-            "Your violation of third-party rights or applicable law."
+            "Your use of the platform.",
+            "Breaches of these Guidelines.",
+            "Violations of third-party rights or applicable laws.",
+            "Let's build a safe and vibrant community together!"
           ]
         }
       ]
